@@ -212,12 +212,9 @@ function BackgroundMusic({ enabled }) {
     return React.createElement("div", { className: "bg-music-holder", "aria-hidden": "true" },
         React.createElement("iframe", { key: musicEmbed, title: "Background wedding song", src: musicEmbed, allow: "autoplay; encrypted-media; picture-in-picture", referrerPolicy: "strict-origin-when-cross-origin" }));
 }
-function Bg({ scene, old }) {
+function Bg({ scene }) {
     return React.createElement("div", { className: "background-host" },
-        old && React.createElement("picture", { key: 'old' + old, className: "bg-layer bg-previous" },
-            React.createElement("source", { media: "(max-width:700px)", srcSet: asset('/media/new-scenes/' + old + '-mobile.webp') }),
-            React.createElement("img", { src: asset('/media/new-scenes/' + old + '-desktop.webp'), alt: "" })),
-        React.createElement("picture", { key: scene, className: "bg-layer bg-current" },
+        React.createElement("picture", { className: "bg-layer bg-current" },
             React.createElement("source", { media: "(max-width:700px)", srcSet: asset('/media/new-scenes/' + scene + '-mobile.webp') }),
             React.createElement("img", { src: asset('/media/new-scenes/' + scene + '-desktop.webp'), alt: "" })),
         React.createElement("div", { className: 'bg-tonal bg-' + scene }));
@@ -242,20 +239,20 @@ export default function App() {
         const left = strip.scrollLeft + (a.left - b.left) - (strip.clientWidth - active.clientWidth) / 2;
         strip.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
     }, [index]);
-    const change = useCallback((next) => {
+    const change = useCallback((next, forcedDirection) => {
         const clamped = Math.min(scenes.length - 1, Math.max(0, next));
-        if (clamped === index)
+        if (clamped === index || Date.now() - cooldown.current < 755)
             return;
-        setMotionDirection(clamped > index ? 'forward' : 'reverse');
+        setMotionDirection(forcedDirection || (clamped > index ? 'forward' : 'reverse'));
         setPrior(scenes[index]);
         setIndex(clamped);
         sum.current = 0;
         cooldown.current = Date.now();
         if (clear.current)
             clearTimeout(clear.current);
-        clear.current = setTimeout(() => setPrior(null), 770);
+        clear.current = setTimeout(() => setPrior(null), 780);
     }, [index]);
-    const step = useCallback((delta) => { if (Date.now() - cooldown.current < 720)
+    const step = useCallback((delta) => { if (Date.now() - cooldown.current < 755)
         return; change(index + delta); }, [change, index]);
     const share = useCallback(async () => {
         const url = invitation.website.siteUrl || location.origin + location.pathname;
@@ -276,10 +273,10 @@ export default function App() {
     useEffect(() => { if (!message)
         return; const t = setTimeout(() => setMessage(''), 2800); return () => clearTimeout(t); }, [message]);
     useEffect(() => { if (autoPaused)
-        return; const timer = setTimeout(() => change(index === scenes.length - 1 ? 0 : index + 1), 5800); return () => clearTimeout(timer); }, [autoPaused, index, change]);
+        return; const timer = setTimeout(() => change(index === scenes.length - 1 ? 0 : index + 1, 'forward'), 5800); return () => clearTimeout(timer); }, [autoPaused, index, change]);
     useEffect(() => { function wheel(e) { if (e.target?.closest('iframe,video'))
         return; e.preventDefault(); if (Math.abs(e.deltaY) < 3)
-        return; sum.current += e.deltaY; if (Math.abs(sum.current) > 115) {
+        return; sum.current += e.deltaY; if (Math.abs(sum.current) >= 90) {
         const dir = sum.current > 0 ? 1 : -1;
         sum.current = 0;
         step(dir);
@@ -305,11 +302,22 @@ export default function App() {
                         React.createElement(Ceremony, { scene: current }), [beginInvitation, change, share]);
     const element = useMemo(() => renderScene(scene), [scene, renderScene]);
     const previousElement = useMemo(() => prior ? renderScene(prior) : null, [prior, renderScene]);
-    return React.createElement("div", { className: 'sangam-app scene-' + scene + ' motion-' + motionDirection, onPointerDown: () => setAutoPaused(true), onPointerUp: () => setAutoPaused(false), onPointerCancel: () => setAutoPaused(false), onTouchStart: e => { setAutoPaused(true); if (e.touches.length === 1)
+    return React.createElement("div", { className: 'sangam-app motion-' + motionDirection, onPointerDown: () => setAutoPaused(true), onPointerUp: () => setAutoPaused(false), onPointerCancel: () => setAutoPaused(false), onTouchStart: e => { setAutoPaused(true); if (e.touches.length === 1)
             touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, onTouchEnd: e => { setAutoPaused(false); const t = touch.current; touch.current = null; if (!t)
             return; const dy = t.y - e.changedTouches[0].clientY, dx = t.x - e.changedTouches[0].clientX; if (Math.abs(dy) > 65 && Math.abs(dy) > Math.abs(dx) * 1.15)
             step(dy > 0 ? 1 : -1); } },
-        React.createElement(Bg, { scene: scene, old: prior }),
+        React.createElement("main", { className: "reels-world", "aria-label": "Wedding invitation experience" },
+            prior && React.createElement("section", { className: 'reel-slide scene-' + prior + ' reel-leaving', key: 'previous-' + prior, "aria-hidden": "true" },
+                React.createElement(Bg, { scene: prior }),
+                React.createElement("div", { className: "cinema-stage" },
+                    React.createElement("div", { className: "stage-inner" }, previousElement))),
+            React.createElement("section", { className: 'reel-slide scene-' + scene + ' ' + (prior ? 'reel-entering' : 'reel-settled'), key: scene },
+                React.createElement(Bg, { scene: scene }),
+                React.createElement("div", { className: "cinema-stage" },
+                    React.createElement("div", { className: "stage-inner" }, element),
+                    index === 0 && React.createElement("span", { className: "scroll-discovery", "aria-hidden": "true" },
+                        "SCROLL OR SWIPE UP ",
+                        React.createElement("span", null, "\u2191"))))),
         React.createElement("header", { className: "topline" },
             React.createElement("button", { className: "brand", onClick: () => change(0), title: "Back to beginning" },
                 "D ",
@@ -319,12 +327,6 @@ export default function App() {
             React.createElement("div", { className: "top-actions" },
                 React.createElement("button", { className: "sound-link", onClick: toggleMusic, "aria-label": musicEnabled ? 'Mute wedding song' : 'Play wedding song from 20 seconds' }, musicEnabled ? 'MUSIC ON' : 'MUSIC OFF'),
                 React.createElement("button", { className: "share-link", onClick: share }, "SHARE \u2197"))),
-        React.createElement("main", { className: "cinema-stage", "aria-label": "Wedding invitation experience" },
-            prior && React.createElement("div", { className: "stage-inner stage-outgoing", key: 'previous-' + prior, "aria-hidden": "true" }, previousElement),
-            React.createElement("div", { className: 'stage-inner ' + (prior ? 'stage-incoming' : 'stage-settled'), key: scene }, element),
-            index === 0 && React.createElement("span", { className: "scroll-discovery", "aria-hidden": "true" },
-                "SCROLL OR SWIPE UP ",
-                React.createElement("span", null, "\u2191"))),
         React.createElement("nav", { className: "chapter-nav", "aria-label": "Wedding invitation chapters" },
             React.createElement("button", { className: "nav-arrow", disabled: index === 0, onClick: () => change(index - 1), "aria-label": "Previous chapter" }, "\u2039"),
             React.createElement("div", { className: "chapter-items" }, scenes.map((s, i) => React.createElement("button", { key: s, onClick: () => change(i), className: scene === s ? 'selected' : '', "aria-label": 'Go to ' + titles[s], "aria-current": scene === s ? 'step' : undefined },

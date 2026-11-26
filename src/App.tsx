@@ -83,8 +83,8 @@ function BackgroundMusic({enabled}:{enabled:boolean}){
   return <div className="bg-music-holder" aria-hidden="true"><iframe key={musicEmbed} title="Background wedding song" src={musicEmbed} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/></div>;
 }
 
-function Bg({scene,old}:{scene:Scene;old:Scene|null}){
-  return <div className="background-host">{old&&<picture key={'old'+old} className="bg-layer bg-previous"><source media="(max-width:700px)" srcSet={asset('/media/new-scenes/'+old+'-mobile.webp')}/><img src={asset('/media/new-scenes/'+old+'-desktop.webp')} alt=""/></picture>}<picture key={scene} className="bg-layer bg-current"><source media="(max-width:700px)" srcSet={asset('/media/new-scenes/'+scene+'-mobile.webp')}/><img src={asset('/media/new-scenes/'+scene+'-desktop.webp')} alt=""/></picture><div className={'bg-tonal bg-'+scene}/></div>;
+function Bg({scene}:{scene:Scene}){
+  return <div className="background-host"><picture className="bg-layer bg-current"><source media="(max-width:700px)" srcSet={asset('/media/new-scenes/'+scene+'-mobile.webp')}/><img src={asset('/media/new-scenes/'+scene+'-desktop.webp')} alt=""/></picture><div className={'bg-tonal bg-'+scene}/></div>;
 }
 
 export default function App(){
@@ -106,17 +106,17 @@ export default function App(){
     strip.scrollTo({left:Math.max(0,left),behavior:'auto'});
   },[index]);
 
-  const change=useCallback((next:number)=>{
+  const change=useCallback((next:number,forcedDirection?:'forward'|'reverse')=>{
     const clamped=Math.min(scenes.length-1,Math.max(0,next));
-    if(clamped===index)return;
-    setMotionDirection(clamped>index?'forward':'reverse');
+    if(clamped===index || Date.now()-cooldown.current<755)return;
+    setMotionDirection(forcedDirection || (clamped>index?'forward':'reverse'));
     setPrior(scenes[index]);
     setIndex(clamped);
     sum.current=0;cooldown.current=Date.now();
     if(clear.current)clearTimeout(clear.current);
-    clear.current=setTimeout(()=>setPrior(null),770);
+    clear.current=setTimeout(()=>setPrior(null),780);
   },[index]);
-  const step=useCallback((delta:number)=>{if(Date.now()-cooldown.current<720)return;change(index+delta)},[change,index]);
+  const step=useCallback((delta:number)=>{if(Date.now()-cooldown.current<755)return;change(index+delta)},[change,index]);
   const share=useCallback(async()=>{
     const url=invitation.website.siteUrl || location.origin+location.pathname;
     try{
@@ -127,8 +127,8 @@ export default function App(){
   const toggleMusic=useCallback(()=>setMusicEnabled(v=>!v),[]);
   const beginInvitation=useCallback(()=>change(1),[change]);
   useEffect(()=>{if(!message)return;const t=setTimeout(()=>setMessage(''),2800);return()=>clearTimeout(t)},[message]);
-  useEffect(()=>{if(autoPaused)return;const timer=setTimeout(()=>change(index===scenes.length-1?0:index+1),5800);return()=>clearTimeout(timer)},[autoPaused,index,change]);
-  useEffect(()=>{function wheel(e:WheelEvent){if((e.target as HTMLElement)?.closest('iframe,video'))return;e.preventDefault();if(Math.abs(e.deltaY)<3)return;sum.current+=e.deltaY;if(Math.abs(sum.current)>115){const dir=sum.current>0?1:-1;sum.current=0;step(dir)}}function key(e:KeyboardEvent){if((e.target as HTMLElement)?.closest('input,textarea,iframe,video'))return;if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();step(1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}if(e.key==='Home'){e.preventDefault();change(0)}if(e.key==='End'){e.preventDefault();change(scenes.length-1)}}window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('keydown',key);return()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key)}} ,[step,change]);
+  useEffect(()=>{if(autoPaused)return;const timer=setTimeout(()=>change(index===scenes.length-1?0:index+1,'forward'),5800);return()=>clearTimeout(timer)},[autoPaused,index,change]);
+  useEffect(()=>{function wheel(e:WheelEvent){if((e.target as HTMLElement)?.closest('iframe,video'))return;e.preventDefault();if(Math.abs(e.deltaY)<3)return;sum.current+=e.deltaY;if(Math.abs(sum.current)>=90){const dir=sum.current>0?1:-1;sum.current=0;step(dir)}}function key(e:KeyboardEvent){if((e.target as HTMLElement)?.closest('input,textarea,iframe,video'))return;if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();step(1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}if(e.key==='Home'){e.preventDefault();change(0)}if(e.key==='End'){e.preventDefault();change(scenes.length-1)}}window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('keydown',key);return()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key)}} ,[step,change]);
 
   const renderScene=useCallback((current:Scene)=>
     current==='arrival'?<Arrive next={beginInvitation}/>:
@@ -142,14 +142,18 @@ export default function App(){
   const element=useMemo(()=>renderScene(scene),[scene,renderScene]);
   const previousElement=useMemo(()=>prior?renderScene(prior):null,[prior,renderScene]);
 
-  return <div className={'sangam-app scene-'+scene+' motion-'+motionDirection} onPointerDown={()=>setAutoPaused(true)} onPointerUp={()=>setAutoPaused(false)} onPointerCancel={()=>setAutoPaused(false)} onTouchStart={e=>{setAutoPaused(true);if(e.touches.length===1)touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{setAutoPaused(false);const t=touch.current;touch.current=null;if(!t)return;const dy=t.y-e.changedTouches[0].clientY,dx=t.x-e.changedTouches[0].clientX;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.15)step(dy>0?1:-1)}}>
-    <Bg scene={scene} old={prior}/>
-    <header className="topline"><button className="brand" onClick={()=>change(0)} title="Back to beginning">D <span>·</span> R</button><span className="top-caption">A WEDDING INVITATION</span><div className="top-actions"><button className="sound-link" onClick={toggleMusic} aria-label={musicEnabled?'Mute wedding song':'Play wedding song from 20 seconds'}>{musicEnabled?'MUSIC ON':'MUSIC OFF'}</button><button className="share-link" onClick={share}>SHARE ↗</button></div></header>
-    <main className="cinema-stage" aria-label="Wedding invitation experience">
-      {prior&&<div className="stage-inner stage-outgoing" key={'previous-'+prior} aria-hidden="true">{previousElement}</div>}
-      <div className={'stage-inner '+(prior?'stage-incoming':'stage-settled')} key={scene}>{element}</div>
-      {index===0&&<span className="scroll-discovery" aria-hidden="true">SCROLL OR SWIPE UP <span>↑</span></span>}
+  return <div className={'sangam-app motion-'+motionDirection} onPointerDown={()=>setAutoPaused(true)} onPointerUp={()=>setAutoPaused(false)} onPointerCancel={()=>setAutoPaused(false)} onTouchStart={e=>{setAutoPaused(true);if(e.touches.length===1)touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{setAutoPaused(false);const t=touch.current;touch.current=null;if(!t)return;const dy=t.y-e.changedTouches[0].clientY,dx=t.x-e.changedTouches[0].clientX;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.15)step(dy>0?1:-1)}}>
+    <main className="reels-world" aria-label="Wedding invitation experience">
+      {prior&&<section className={'reel-slide scene-'+prior+' reel-leaving'} key={'previous-'+prior} aria-hidden="true">
+        <Bg scene={prior}/>
+        <div className="cinema-stage"><div className="stage-inner">{previousElement}</div></div>
+      </section>}
+      <section className={'reel-slide scene-'+scene+' '+(prior?'reel-entering':'reel-settled')} key={scene}>
+        <Bg scene={scene}/>
+        <div className="cinema-stage"><div className="stage-inner">{element}</div>{index===0&&<span className="scroll-discovery" aria-hidden="true">SCROLL OR SWIPE UP <span>↑</span></span>}</div>
+      </section>
     </main>
+    <header className="topline"><button className="brand" onClick={()=>change(0)} title="Back to beginning">D <span>·</span> R</button><span className="top-caption">A WEDDING INVITATION</span><div className="top-actions"><button className="sound-link" onClick={toggleMusic} aria-label={musicEnabled?'Mute wedding song':'Play wedding song from 20 seconds'}>{musicEnabled?'MUSIC ON':'MUSIC OFF'}</button><button className="share-link" onClick={share}>SHARE ↗</button></div></header>
     <nav className="chapter-nav" aria-label="Wedding invitation chapters"><button className="nav-arrow" disabled={index===0} onClick={()=>change(index-1)} aria-label="Previous chapter">‹</button><div className="chapter-items">{scenes.map((s,i)=><button key={s} onClick={()=>change(i)} className={scene===s?'selected':''} aria-label={'Go to '+titles[s]} aria-current={scene===s?'step':undefined}><Glyph type={s}/><span>{titles[s]}</span></button>)}</div><button className="nav-arrow" disabled={index===scenes.length-1} onClick={()=>change(index+1)} aria-label="Next chapter">›</button></nav>
     <BackgroundMusic enabled={musicEnabled}/>
     {message&&<div className="toast" role="status">{message}</div>}
