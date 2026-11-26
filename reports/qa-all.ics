@@ -1,0 +1,67 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Temple of Five Invitations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:haldi-temple-five-invitations@invitation
+DTSTAMP:20261126T095225Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Haldi
+LOCATION:The Tamarind Tree\, Bengaluru\, Karnataka
+DESCRIPTION:Join us for a joyful gathering of turmeric\, blessings\, laugh
+ ter and the warmth of family. · Time to be announced
+END:VEVENT
+BEGIN:VEVENT
+UID:mehendi-temple-five-invitations@invitation
+DTSTAMP:20261126T095225Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Mehendi
+LOCATION:The Tamarind Tree\, Bengaluru\, Karnataka
+DESCRIPTION:Join us for a beautiful celebration of henna\, flowers\, laugh
+ ter and cherished company. · Time to be announced
+END:VEVENT
+BEGIN:VEVENT
+UID:bangles-temple-five-invitations@invitation
+DTSTAMP:20261126T095225Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Bangle Ceremony
+LOCATION:The Tamarind Tree\, Bengaluru\, Karnataka
+DESCRIPTION:Together\, let us celebrate this cherished tradition with colo
+ ur\, warm wishes and blessings. · Time to be announced
+END:VEVENT
+BEGIN:VEVENT
+UID:sangeet-temple-five-invitations@invitation
+DTSTAMP:20261126T095225Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Sangeet
+LOCATION:The Tamarind Tree\, Bengaluru\, Karnataka
+DESCRIPTION:An evening of music\, fond memories and joyful celebration awa
+ its. Join us. · Time to be announced
+END:VEVENT
+BEGIN:VEVENT
+UID:wedding-temple-five-invitations@invitation
+DTSTAMP:20261126T095225Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:The Wedding
+LOCATION:The Tamarind Tree\, 88\, Avalahalli\, Anjanapura Post\, JP Nagar 
+ 9th Phase\, Kanakapura Road\, Bengaluru\, Karnataka 560108
+DESCRIPTION:With the blessings of our families\, we request the honour of 
+ your presence as we begin our new chapter together. · Time to be announc
+ ed
+END:VEVENT
+END:VCALENDAR

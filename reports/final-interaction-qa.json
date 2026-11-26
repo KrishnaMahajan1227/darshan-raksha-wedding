@@ -1,0 +1,51 @@
+{
+  "total": 11,
+  "passed": 11,
+  "results": [
+    {
+      "test": "initials",
+      "passed": true
+    },
+    {
+      "test": "10 chapters",
+      "passed": true
+    },
+    {
+      "test": "Haldi ICS",
+      "passed": true
+    },
+    {
+      "test": "Wedding names",
+      "passed": true
+    },
+    {
+      "test": "All 5 ICS",
+      "passed": true
+    },
+    {
+      "test": "No closing chapter",
+      "passed": true
+    },
+    {
+      "test": "Hidden media artwork",
+      "passed": true
+    },
+    {
+      "test": "Ambient iframe start=20",
+      "passed": true
+    },
+    {
+      "test": "Mute playback",
+      "passed": true
+    },
+    {
+      "test": "Resume playback",
+      "passed": true
+    },
+    {
+      "test": "No JS errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

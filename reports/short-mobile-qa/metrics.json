@@ -1,0 +1,2882 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 0,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".arrival-act h1",
+          "r": {
+            "x": 14,
+            "y": 143.46875,
+            "w": 292,
+            "h": 93.5,
+            "cx": 160,
+            "cy": 190.21875,
+            "left": 14,
+            "right": 306,
+            "top": 143.46875,
+            "bottom": 236.96875
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", Georgia, serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 1,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".palm-arch",
+          "r": {
+            "x": 14,
+            "y": 83.984375,
+            "w": 292,
+            "h": 356.03125,
+            "cx": 160,
+            "cy": 262,
+            "left": 14,
+            "right": 306,
+            "top": 83.984375,
+            "bottom": 440.015625
+          }
+        },
+        {
+          "sel": ".paper-content",
+          "r": {
+            "x": 31,
+            "y": 106.984375,
+            "w": 258,
+            "h": 317.03125,
+            "cx": 160,
+            "cy": 265.5,
+            "left": 31,
+            "right": 289,
+            "top": 106.984375,
+            "bottom": 424.015625
+          }
+        },
+        {
+          "sel": ".paper-date",
+          "r": {
+            "x": 31,
+            "y": 331.828125,
+            "w": 258,
+            "h": 54.1875,
+            "cx": 160,
+            "cy": 358.921875,
+            "left": 31,
+            "right": 289,
+            "top": 331.828125,
+            "bottom": 386.015625
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", Georgia, serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 2,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".intro-label",
+          "r": {
+            "x": 14,
+            "y": 73.78125,
+            "w": 292,
+            "h": 112.4375,
+            "cx": 160,
+            "cy": 130,
+            "left": 14,
+            "right": 306,
+            "top": 73.78125,
+            "bottom": 186.21875
+          }
+        },
+        {
+          "sel": ".portrait-gallery",
+          "r": {
+            "x": 14,
+            "y": 192.21875,
+            "w": 292,
+            "h": 258,
+            "cx": 160,
+            "cy": 321.21875,
+            "left": 14,
+            "right": 306,
+            "top": 192.21875,
+            "bottom": 450.21875
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 3,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 321
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".film-screen",
+          "r": {
+            "x": 14,
+            "y": 247.875,
+            "w": 307.1875,
+            "h": 172.78125,
+            "cx": 167.59375,
+            "cy": 334.265625,
+            "left": 14,
+            "right": 321.1875,
+            "top": 247.875,
+            "bottom": 420.65625
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 4,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 126.65625,
+            "w": 292,
+            "h": 270.671875,
+            "cx": 160,
+            "cy": 261.9921875,
+            "left": 14,
+            "right": 306,
+            "top": 126.65625,
+            "bottom": 397.328125
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 164.53125,
+            "w": 292,
+            "h": 49.546875,
+            "cx": 160,
+            "cy": 189.3046875,
+            "left": 14,
+            "right": 306,
+            "top": 164.53125,
+            "bottom": 214.078125
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 221.078125,
+            "w": 292,
+            "h": 24.140625,
+            "cx": 160,
+            "cy": 233.1484375,
+            "left": 14,
+            "right": 306,
+            "top": 221.078125,
+            "bottom": 245.21875
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 32,
+            "y": 251.21875,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 160,
+            "cy": 280.7265625,
+            "left": 32,
+            "right": 288,
+            "top": 251.21875,
+            "bottom": 310.234375
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 14,
+            "y": 319.234375,
+            "w": 292,
+            "h": 45.09375,
+            "cx": 160,
+            "cy": 341.78125,
+            "left": 14,
+            "right": 306,
+            "top": 319.234375,
+            "bottom": 364.328125
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 14,
+            "y": 319.234375,
+            "w": 146,
+            "h": 45.09375,
+            "cx": 87,
+            "cy": 341.78125,
+            "left": 14,
+            "right": 160,
+            "top": 319.234375,
+            "bottom": 364.328125
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 372.328125,
+            "w": 292,
+            "h": 25,
+            "cx": 160,
+            "cy": 384.828125,
+            "left": 14,
+            "right": 306,
+            "top": 372.328125,
+            "bottom": 397.328125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 5,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 126.65625,
+            "w": 292,
+            "h": 270.671875,
+            "cx": 160,
+            "cy": 261.9921875,
+            "left": 14,
+            "right": 306,
+            "top": 126.65625,
+            "bottom": 397.328125
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 164.53125,
+            "w": 292,
+            "h": 49.546875,
+            "cx": 160,
+            "cy": 189.3046875,
+            "left": 14,
+            "right": 306,
+            "top": 164.53125,
+            "bottom": 214.078125
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 221.078125,
+            "w": 292,
+            "h": 24.140625,
+            "cx": 160,
+            "cy": 233.1484375,
+            "left": 14,
+            "right": 306,
+            "top": 221.078125,
+            "bottom": 245.21875
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 32,
+            "y": 251.21875,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 160,
+            "cy": 280.7265625,
+            "left": 32,
+            "right": 288,
+            "top": 251.21875,
+            "bottom": 310.234375
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 14,
+            "y": 319.234375,
+            "w": 292,
+            "h": 45.09375,
+            "cx": 160,
+            "cy": 341.78125,
+            "left": 14,
+            "right": 306,
+            "top": 319.234375,
+            "bottom": 364.328125
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 14,
+            "y": 319.234375,
+            "w": 146,
+            "h": 45.09375,
+            "cx": 87,
+            "cy": 341.78125,
+            "left": 14,
+            "right": 160,
+            "top": 319.234375,
+            "bottom": 364.328125
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 372.328125,
+            "w": 292,
+            "h": 25,
+            "cx": 160,
+            "cy": 384.828125,
+            "left": 14,
+            "right": 306,
+            "top": 372.328125,
+            "bottom": 397.328125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 6,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 98.890625,
+            "w": 292,
+            "h": 326.21875,
+            "cx": 160,
+            "cy": 262,
+            "left": 14,
+            "right": 306,
+            "top": 98.890625,
+            "bottom": 425.109375
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 136.765625,
+            "w": 292,
+            "h": 99.09375,
+            "cx": 160,
+            "cy": 186.3125,
+            "left": 14,
+            "right": 306,
+            "top": 136.765625,
+            "bottom": 235.859375
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 242.859375,
+            "w": 292,
+            "h": 24.140625,
+            "cx": 160,
+            "cy": 254.9296875,
+            "left": 14,
+            "right": 306,
+            "top": 242.859375,
+            "bottom": 267
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 32,
+            "y": 273,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 160,
+            "cy": 302.5078125,
+            "left": 32,
+            "right": 288,
+            "top": 273,
+            "bottom": 332.015625
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 14,
+            "y": 345.015625,
+            "w": 292,
+            "h": 45.09375,
+            "cx": 160,
+            "cy": 367.5625,
+            "left": 14,
+            "right": 306,
+            "top": 345.015625,
+            "bottom": 390.109375
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 14,
+            "y": 345.015625,
+            "w": 146,
+            "h": 45.09375,
+            "cx": 87,
+            "cy": 367.5625,
+            "left": 14,
+            "right": 160,
+            "top": 345.015625,
+            "bottom": 390.109375
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 400.109375,
+            "w": 292,
+            "h": 25,
+            "cx": 160,
+            "cy": 412.609375,
+            "left": 14,
+            "right": 306,
+            "top": 400.109375,
+            "bottom": 425.109375
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 7,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 126.65625,
+            "w": 292,
+            "h": 270.671875,
+            "cx": 160,
+            "cy": 261.9921875,
+            "left": 14,
+            "right": 306,
+            "top": 126.65625,
+            "bottom": 397.328125
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 164.53125,
+            "w": 292,
+            "h": 49.546875,
+            "cx": 160,
+            "cy": 189.3046875,
+            "left": 14,
+            "right": 306,
+            "top": 164.53125,
+            "bottom": 214.078125
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 221.078125,
+            "w": 292,
+            "h": 24.140625,
+            "cx": 160,
+            "cy": 233.1484375,
+            "left": 14,
+            "right": 306,
+            "top": 221.078125,
+            "bottom": 245.21875
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 32,
+            "y": 251.21875,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 160,
+            "cy": 280.7265625,
+            "left": 32,
+            "right": 288,
+            "top": 251.21875,
+            "bottom": 310.234375
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 14,
+            "y": 319.234375,
+            "w": 292,
+            "h": 45.09375,
+            "cx": 160,
+            "cy": 341.78125,
+            "left": 14,
+            "right": 306,
+            "top": 319.234375,
+            "bottom": 364.328125
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 14,
+            "y": 319.234375,
+            "w": 146,
+            "h": 45.09375,
+            "cx": 87,
+            "cy": 341.78125,
+            "left": 14,
+            "right": 160,
+            "top": 319.234375,
+            "bottom": 364.328125
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 372.328125,
+            "w": 292,
+            "h": 25,
+            "cx": 160,
+            "cy": 384.828125,
+            "left": 14,
+            "right": 306,
+            "top": 372.328125,
+            "bottom": 397.328125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 8,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 70.25,
+            "w": 292,
+            "h": 383.484375,
+            "cx": 160,
+            "cy": 261.9921875,
+            "left": 14,
+            "right": 306,
+            "top": 70.25,
+            "bottom": 453.734375
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 108.125,
+            "w": 292,
+            "h": 89.640625,
+            "cx": 160,
+            "cy": 152.9453125,
+            "left": 14,
+            "right": 306,
+            "top": 108.125,
+            "bottom": 197.765625
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 205.765625,
+            "w": 292,
+            "h": 24.140625,
+            "cx": 160,
+            "cy": 217.8359375,
+            "left": 14,
+            "right": 306,
+            "top": 205.765625,
+            "bottom": 229.90625
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 32,
+            "y": 235.90625,
+            "w": 256,
+            "h": 78.6875,
+            "cx": 160,
+            "cy": 275.25,
+            "left": 32,
+            "right": 288,
+            "top": 235.90625,
+            "bottom": 314.59375
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 14,
+            "y": 327.59375,
+            "w": 292,
+            "h": 91.140625,
+            "cx": 160,
+            "cy": 373.1640625,
+            "left": 14,
+            "right": 306,
+            "top": 327.59375,
+            "bottom": 418.734375
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 14,
+            "y": 327.59375,
+            "w": 146,
+            "h": 45.09375,
+            "cx": 87,
+            "cy": 350.140625,
+            "left": 14,
+            "right": 160,
+            "top": 327.59375,
+            "bottom": 372.6875
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 428.734375,
+            "w": 292,
+            "h": 25,
+            "cx": 160,
+            "cy": 441.234375,
+            "left": 14,
+            "right": 306,
+            "top": 428.734375,
+            "bottom": 453.734375
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scene": 9,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 320,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 320,
+        "h": 432,
+        "cx": 160,
+        "cy": 262,
+        "left": 0,
+        "right": 320,
+        "top": 46,
+        "bottom": 478
+      },
+      "chapter": {
+        "x": 0,
+        "y": 479,
+        "w": 320,
+        "h": 89,
+        "cx": 160,
+        "cy": 523.5,
+        "left": 0,
+        "right": 320,
+        "top": 479,
+        "bottom": 568
+      },
+      "inner": {
+        "clientHeight": 432,
+        "scrollHeight": 432,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      },
+      "docWidth": 320,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 320,
+            "h": 432,
+            "cx": 160,
+            "cy": 262,
+            "left": 0,
+            "right": 320,
+            "top": 46,
+            "bottom": 478
+          }
+        },
+        {
+          "sel": ".venue-links",
+          "r": {
+            "x": 14,
+            "y": 339.625,
+            "w": 292,
+            "h": 77,
+            "cx": 160,
+            "cy": 378.125,
+            "left": 14,
+            "right": 306,
+            "top": 339.625,
+            "bottom": 416.625
+          }
+        },
+        {
+          "sel": ".venue-act address",
+          "r": {
+            "x": 14,
+            "y": 301.375,
+            "w": 292,
+            "h": 26.25,
+            "cx": 160,
+            "cy": 314.5,
+            "left": 14,
+            "right": 306,
+            "top": 301.375,
+            "bottom": 327.625
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 0,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".arrival-act h1",
+          "r": {
+            "x": 14,
+            "y": 192.96875,
+            "w": 347,
+            "h": 93.5,
+            "cx": 187.5,
+            "cy": 239.71875,
+            "left": 14,
+            "right": 361,
+            "top": 192.96875,
+            "bottom": 286.46875
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", Georgia, serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 1,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".palm-arch",
+          "r": {
+            "x": 14,
+            "y": 138.03125,
+            "w": 347,
+            "h": 346.9375,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 14,
+            "right": 361,
+            "top": 138.03125,
+            "bottom": 484.96875
+          }
+        },
+        {
+          "sel": ".paper-content",
+          "r": {
+            "x": 31,
+            "y": 161.03125,
+            "w": 313,
+            "h": 307.9375,
+            "cx": 187.5,
+            "cy": 315,
+            "left": 31,
+            "right": 344,
+            "top": 161.03125,
+            "bottom": 468.96875
+          }
+        },
+        {
+          "sel": ".paper-date",
+          "r": {
+            "x": 31,
+            "y": 385.875,
+            "w": 313,
+            "h": 45.09375,
+            "cx": 187.5,
+            "cy": 408.421875,
+            "left": 31,
+            "right": 344,
+            "top": 385.875,
+            "bottom": 430.96875
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", Georgia, serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 2,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".intro-label",
+          "r": {
+            "x": 14,
+            "y": 130.96875,
+            "w": 347,
+            "h": 97.046875,
+            "cx": 187.5,
+            "cy": 179.4921875,
+            "left": 14,
+            "right": 361,
+            "top": 130.96875,
+            "bottom": 228.015625
+          }
+        },
+        {
+          "sel": ".portrait-gallery",
+          "r": {
+            "x": 14,
+            "y": 234.015625,
+            "w": 347,
+            "h": 258,
+            "cx": 187.5,
+            "cy": 363.015625,
+            "left": 14,
+            "right": 361,
+            "top": 234.015625,
+            "bottom": 492.015625
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 3,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".film-screen",
+          "r": {
+            "x": 14,
+            "y": 282.515625,
+            "w": 360,
+            "h": 202.5,
+            "cx": 194,
+            "cy": 383.765625,
+            "left": 14,
+            "right": 374,
+            "top": 282.515625,
+            "bottom": 485.015625
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 4,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 175.15625,
+            "w": 347,
+            "h": 272.671875,
+            "cx": 187.5,
+            "cy": 311.4921875,
+            "left": 14,
+            "right": 361,
+            "top": 175.15625,
+            "bottom": 447.828125
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 213.03125,
+            "w": 347,
+            "h": 49.546875,
+            "cx": 187.5,
+            "cy": 237.8046875,
+            "left": 14,
+            "right": 361,
+            "top": 213.03125,
+            "bottom": 262.578125
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 269.578125,
+            "w": 347,
+            "h": 24.140625,
+            "cx": 187.5,
+            "cy": 281.6484375,
+            "left": 14,
+            "right": 361,
+            "top": 269.578125,
+            "bottom": 293.71875
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 59.5,
+            "y": 299.71875,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 187.5,
+            "cy": 329.2265625,
+            "left": 59.5,
+            "right": 315.5,
+            "top": 299.71875,
+            "bottom": 358.734375
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 27.5,
+            "y": 367.734375,
+            "w": 320,
+            "h": 47.09375,
+            "cx": 187.5,
+            "cy": 391.28125,
+            "left": 27.5,
+            "right": 347.5,
+            "top": 367.734375,
+            "bottom": 414.828125
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 27.5,
+            "y": 367.734375,
+            "w": 160,
+            "h": 47.09375,
+            "cx": 107.5,
+            "cy": 391.28125,
+            "left": 27.5,
+            "right": 187.5,
+            "top": 367.734375,
+            "bottom": 414.828125
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 422.828125,
+            "w": 347,
+            "h": 25,
+            "cx": 187.5,
+            "cy": 435.328125,
+            "left": 14,
+            "right": 361,
+            "top": 422.828125,
+            "bottom": 447.828125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 5,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 175.15625,
+            "w": 347,
+            "h": 272.671875,
+            "cx": 187.5,
+            "cy": 311.4921875,
+            "left": 14,
+            "right": 361,
+            "top": 175.15625,
+            "bottom": 447.828125
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 213.03125,
+            "w": 347,
+            "h": 49.546875,
+            "cx": 187.5,
+            "cy": 237.8046875,
+            "left": 14,
+            "right": 361,
+            "top": 213.03125,
+            "bottom": 262.578125
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 269.578125,
+            "w": 347,
+            "h": 24.140625,
+            "cx": 187.5,
+            "cy": 281.6484375,
+            "left": 14,
+            "right": 361,
+            "top": 269.578125,
+            "bottom": 293.71875
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 59.5,
+            "y": 299.71875,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 187.5,
+            "cy": 329.2265625,
+            "left": 59.5,
+            "right": 315.5,
+            "top": 299.71875,
+            "bottom": 358.734375
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 27.5,
+            "y": 367.734375,
+            "w": 320,
+            "h": 47.09375,
+            "cx": 187.5,
+            "cy": 391.28125,
+            "left": 27.5,
+            "right": 347.5,
+            "top": 367.734375,
+            "bottom": 414.828125
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 27.5,
+            "y": 367.734375,
+            "w": 160,
+            "h": 47.09375,
+            "cx": 107.5,
+            "cy": 391.28125,
+            "left": 27.5,
+            "right": 187.5,
+            "top": 367.734375,
+            "bottom": 414.828125
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 422.828125,
+            "w": 347,
+            "h": 25,
+            "cx": 187.5,
+            "cy": 435.328125,
+            "left": 14,
+            "right": 361,
+            "top": 422.828125,
+            "bottom": 447.828125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 6,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 147.390625,
+            "w": 347,
+            "h": 328.21875,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 14,
+            "right": 361,
+            "top": 147.390625,
+            "bottom": 475.609375
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 185.265625,
+            "w": 347,
+            "h": 99.09375,
+            "cx": 187.5,
+            "cy": 234.8125,
+            "left": 14,
+            "right": 361,
+            "top": 185.265625,
+            "bottom": 284.359375
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 291.359375,
+            "w": 347,
+            "h": 24.140625,
+            "cx": 187.5,
+            "cy": 303.4296875,
+            "left": 14,
+            "right": 361,
+            "top": 291.359375,
+            "bottom": 315.5
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 59.5,
+            "y": 321.5,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 187.5,
+            "cy": 351.0078125,
+            "left": 59.5,
+            "right": 315.5,
+            "top": 321.5,
+            "bottom": 380.515625
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 27.5,
+            "y": 393.515625,
+            "w": 320,
+            "h": 47.09375,
+            "cx": 187.5,
+            "cy": 417.0625,
+            "left": 27.5,
+            "right": 347.5,
+            "top": 393.515625,
+            "bottom": 440.609375
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 27.5,
+            "y": 393.515625,
+            "w": 160,
+            "h": 47.09375,
+            "cx": 107.5,
+            "cy": 417.0625,
+            "left": 27.5,
+            "right": 187.5,
+            "top": 393.515625,
+            "bottom": 440.609375
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 450.609375,
+            "w": 347,
+            "h": 25,
+            "cx": 187.5,
+            "cy": 463.109375,
+            "left": 14,
+            "right": 361,
+            "top": 450.609375,
+            "bottom": 475.609375
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 7,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 175.15625,
+            "w": 347,
+            "h": 272.671875,
+            "cx": 187.5,
+            "cy": 311.4921875,
+            "left": 14,
+            "right": 361,
+            "top": 175.15625,
+            "bottom": 447.828125
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 213.03125,
+            "w": 347,
+            "h": 49.546875,
+            "cx": 187.5,
+            "cy": 237.8046875,
+            "left": 14,
+            "right": 361,
+            "top": 213.03125,
+            "bottom": 262.578125
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 269.578125,
+            "w": 347,
+            "h": 24.140625,
+            "cx": 187.5,
+            "cy": 281.6484375,
+            "left": 14,
+            "right": 361,
+            "top": 269.578125,
+            "bottom": 293.71875
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 59.5,
+            "y": 299.71875,
+            "w": 256,
+            "h": 59.015625,
+            "cx": 187.5,
+            "cy": 329.2265625,
+            "left": 59.5,
+            "right": 315.5,
+            "top": 299.71875,
+            "bottom": 358.734375
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 27.5,
+            "y": 367.734375,
+            "w": 320,
+            "h": 47.09375,
+            "cx": 187.5,
+            "cy": 391.28125,
+            "left": 27.5,
+            "right": 347.5,
+            "top": 367.734375,
+            "bottom": 414.828125
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 27.5,
+            "y": 367.734375,
+            "w": 160,
+            "h": 47.09375,
+            "cx": 107.5,
+            "cy": 391.28125,
+            "left": 27.5,
+            "right": 187.5,
+            "top": 367.734375,
+            "bottom": 414.828125
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 422.828125,
+            "w": 347,
+            "h": 25,
+            "cx": 187.5,
+            "cy": 435.328125,
+            "left": 14,
+            "right": 361,
+            "top": 422.828125,
+            "bottom": 447.828125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 8,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".ceremony-copy",
+          "r": {
+            "x": 14,
+            "y": 116.171875,
+            "w": 347,
+            "h": 390.65625,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 14,
+            "right": 361,
+            "top": 116.171875,
+            "bottom": 506.828125
+          }
+        },
+        {
+          "sel": ".ceremony-copy h2",
+          "r": {
+            "x": 14,
+            "y": 154.046875,
+            "w": 347,
+            "h": 93.8125,
+            "cx": 187.5,
+            "cy": 200.953125,
+            "left": 14,
+            "right": 361,
+            "top": 154.046875,
+            "bottom": 247.859375
+          }
+        },
+        {
+          "sel": ".ceremony-copy .scriptline",
+          "r": {
+            "x": 14,
+            "y": 255.859375,
+            "w": 347,
+            "h": 24.140625,
+            "cx": 187.5,
+            "cy": 267.9296875,
+            "left": 14,
+            "right": 361,
+            "top": 255.859375,
+            "bottom": 280
+          }
+        },
+        {
+          "sel": ".ceremony-copy .bodycopy",
+          "r": {
+            "x": 59.5,
+            "y": 286,
+            "w": 256,
+            "h": 78.6875,
+            "cx": 187.5,
+            "cy": 325.34375,
+            "left": 59.5,
+            "right": 315.5,
+            "top": 286,
+            "bottom": 364.6875
+          }
+        },
+        {
+          "sel": ".details-inline",
+          "r": {
+            "x": 27.5,
+            "y": 377.6875,
+            "w": 320,
+            "h": 94.140625,
+            "cx": 187.5,
+            "cy": 424.7578125,
+            "left": 27.5,
+            "right": 347.5,
+            "top": 377.6875,
+            "bottom": 471.828125
+          }
+        },
+        {
+          "sel": ".details-inline span",
+          "r": {
+            "x": 27.5,
+            "y": 377.6875,
+            "w": 160,
+            "h": 47.09375,
+            "cx": 107.5,
+            "cy": 401.234375,
+            "left": 27.5,
+            "right": 187.5,
+            "top": 377.6875,
+            "bottom": 424.78125
+          }
+        },
+        {
+          "sel": ".ceremony-links",
+          "r": {
+            "x": 14,
+            "y": 481.828125,
+            "w": 347,
+            "h": 25,
+            "cx": 187.5,
+            "cy": 494.328125,
+            "left": 14,
+            "right": 361,
+            "top": 481.828125,
+            "bottom": 506.828125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "scene": 9,
+    "errors": [],
+    "data": {
+      "vp": {
+        "width": 375,
+        "height": 667
+      },
+      "stage": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "act": {
+        "x": 0,
+        "y": 46,
+        "w": 375,
+        "h": 531,
+        "cx": 187.5,
+        "cy": 311.5,
+        "left": 0,
+        "right": 375,
+        "top": 46,
+        "bottom": 577
+      },
+      "chapter": {
+        "x": 0,
+        "y": 578,
+        "w": 375,
+        "h": 89,
+        "cx": 187.5,
+        "cy": 622.5,
+        "left": 0,
+        "right": 375,
+        "top": 578,
+        "bottom": 667
+      },
+      "inner": {
+        "clientHeight": 531,
+        "scrollHeight": 531,
+        "clientWidth": 375,
+        "scrollWidth": 375
+      },
+      "docWidth": 375,
+      "loaded": true,
+      "parts": [
+        {
+          "sel": ".act",
+          "r": {
+            "x": 0,
+            "y": 46,
+            "w": 375,
+            "h": 531,
+            "cx": 187.5,
+            "cy": 311.5,
+            "left": 0,
+            "right": 375,
+            "top": 46,
+            "bottom": 577
+          }
+        },
+        {
+          "sel": ".venue-links",
+          "r": {
+            "x": 37.5,
+            "y": 373.125,
+            "w": 300,
+            "h": 77,
+            "cx": 187.5,
+            "cy": 411.625,
+            "left": 37.5,
+            "right": 337.5,
+            "top": 373.125,
+            "bottom": 450.125
+          }
+        },
+        {
+          "sel": ".venue-act address",
+          "r": {
+            "x": 14,
+            "y": 334.875,
+            "w": 347,
+            "h": 26.25,
+            "cx": 187.5,
+            "cy": 348,
+            "left": 14,
+            "right": 361,
+            "top": 334.875,
+            "bottom": 361.125
+          }
+        }
+      ],
+      "bg": {
+        "naturalWidth": 900,
+        "naturalHeight": 1600
+      },
+      "font": "\"Cormorant Garamond\", serif"
+    }
+  }
+]

@@ -1,0 +1,41 @@
+import json, subprocess, os, re
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+subprocess.run(['node','scripts/inmemory-qa.cjs'],cwd=root,check=True,env={**os.environ,'NODE_PATH':'/opt/nvm/versions/node/v22.16.0/lib/node_modules'})
+css=re.sub(r'@import url\([^;]+;', '',(root/'src/styles.css').read_text())
+react=(root/'public/vendor/react.min.js').read_text();dom=(root/'public/vendor/react-dom.min.js').read_text();bundle=(root/'reports/inmemory-bundle.js').read_text()
+results=[]
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-background-networking'])
+ page=browser.new_page(viewport={'width':390,'height':844},accept_downloads=True)
+ errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.goto('about:blank');page.set_content('<div id="root"></div>')
+ page.add_style_tag(content=css)
+ page.add_script_tag(content=react);page.add_script_tag(content=dom);page.add_script_tag(content=bundle)
+ page.wait_for_selector('.sangam-app',timeout=15000)
+ results.append(['initials',page.locator('.brand').inner_text().replace(' ','')=='D·R'])
+ results.append(['10 chapters',page.locator('.chapter-items button').count()==10])
+ page.evaluate('document.querySelectorAll(".chapter-items button")[4].click()')
+ with page.expect_download(timeout=10000) as dw:page.get_by_role('button',name='Add to calendar').click()
+ path=root/'reports'/'qa-haldi.ics';dw.value.save_as(path);ics=path.read_text()
+ results.append(['Haldi ICS', 'DTSTART;VALUE=DATE:20270221' in ics and 'DTEND;VALUE=DATE:20270222' in ics])
+ page.evaluate('document.querySelectorAll(".chapter-items button")[8].click()')
+ results.append(['Wedding names',page.locator('.wedding-names').inner_text().replace('\n',' ').find('Darshan')>=0])
+ page.evaluate('document.querySelectorAll(".chapter-items button")[9].click()')
+ with page.expect_download(timeout=10000) as dw:page.get_by_role('button',name='Add to calendar').click()
+ path=root/'reports'/'qa-all.ics';dw.value.save_as(path);ics=path.read_text()
+ results.append(['All 5 ICS',ics.count('BEGIN:VEVENT')==5 and '20270222' in ics])
+ results.append(['No closing chapter',page.locator('.chapter-items button').count()==10 and page.locator('.chapter-items button').last.inner_text().lower().find('venue')>=0])
+ results.append(['Hidden media artwork',page.locator('.music-popup').count()==0])
+ results.append(['Ambient iframe start=20', 'start=20' in (page.locator('.bg-music-holder iframe').get_attribute('src') or '')])
+ page.get_by_role('button',name='Mute wedding song').click()
+ results.append(['Mute playback',page.locator('.bg-music-holder iframe').count()==0])
+ page.get_by_role('button',name='Play wedding song from 20 seconds').click()
+ results.append(['Resume playback',page.locator('.bg-music-holder iframe').count()==1])
+ results.append(['No JS errors',not errors])
+ browser.close()
+report={'total':len(results),'passed':sum(good for _,good in results),'results':[{'test':name,'passed':passed} for name,passed in results], 'errors':errors}
+(root/'reports'/'final-interaction-qa.json').write_text(json.dumps(report,indent=2))
+print(json.dumps(report,indent=2))
+if report['passed']!=report['total']:raise SystemExit(1)

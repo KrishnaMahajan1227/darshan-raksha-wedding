@@ -1,0 +1,10 @@
+export const showDate = (date) => date ? new Date(`${date}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Date to be announced';
+export const showTime = (e) => e.startTime ? `${e.startTime}${e.endTime ? ' – ' + e.endTime : ''} IST` : 'Time to be announced';
+export const showVenue = (e) => e.venue || 'Venue to be announced';
+export const safeMaps = (s) => { try {
+    const u = new URL(s);
+    return u.protocol === 'https:' && (u.hostname.endsWith('google.com') || u.hostname.endsWith('goo.gl') || u.hostname.endsWith('google.co.in')) ? u.toString() : '';
+}
+catch {
+    return '';
+} };

@@ -1,0 +1,1074 @@
+{
+  "total": 110,
+  "passed": 110,
+  "failed": [],
+  "results": [
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 233.15625,
+        "bottom": 395.15625,
+        "left": 16,
+        "right": 304,
+        "width": 288,
+        "height": 162
+      },
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 259.03125,
+        "bottom": 441.28125,
+        "left": 18,
+        "right": 342,
+        "width": 324,
+        "height": 182.25
+      },
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 335.15625,
+        "bottom": 537.65625,
+        "left": 18,
+        "right": 342,
+        "width": 324,
+        "height": 202.5
+      },
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 338.078125,
+        "bottom": 549.015625,
+        "left": 18.75,
+        "right": 356.25,
+        "width": 337.5,
+        "height": 210.9375
+      },
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 351.890625,
+        "bottom": 571.265625,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 219.375
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 390.046875,
+        "bottom": 631.921875,
+        "left": 21.5,
+        "right": 408.5,
+        "width": 387,
+        "height": 241.875
+      },
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 401.171875,
+        "bottom": 759.71875,
+        "left": 65.28125,
+        "right": 702.71875,
+        "width": 637.4375,
+        "height": 358.546875
+      },
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 254.78125,
+        "bottom": 631.09375,
+        "left": 132,
+        "right": 892,
+        "width": 760,
+        "height": 376.3125
+      },
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 265.046875,
+        "bottom": 641.359375,
+        "left": 303,
+        "right": 1063,
+        "width": 760,
+        "height": 376.3125
+      },
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 316.90625,
+        "bottom": 744.40625,
+        "left": 340,
+        "right": 1100,
+        "width": 760,
+        "height": 427.5
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 0,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 1,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 2,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 3,
+      "pass": true,
+      "overflow": 0,
+      "film": {
+        "top": 410.96875,
+        "bottom": 838.46875,
+        "left": 580,
+        "right": 1340,
+        "width": 760,
+        "height": 427.5
+      },
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 4,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 5,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 6,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 7,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 8,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scene": 9,
+      "pass": true,
+      "overflow": 0,
+      "film": null,
+      "errors": []
+    }
+  ]
+}

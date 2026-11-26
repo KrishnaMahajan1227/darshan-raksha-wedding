@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Temple of Five Invitations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:haldi-temple-five-invitations@invitation
+DTSTAMP:20261126T095224Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Haldi
+LOCATION:The Tamarind Tree\, Bengaluru\, Karnataka
+DESCRIPTION:Join us for a joyful gathering of turmeric\, blessings\, laugh
+ ter and the warmth of family. · Time to be announced
+END:VEVENT
+END:VCALENDAR
