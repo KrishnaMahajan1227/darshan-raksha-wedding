@@ -5,9 +5,9 @@ import {downloadICS,hasValidDate,googleCalendarUrl} from './lib/calendar';
 import {showDate,showTime,safeMaps} from './lib/format';
 import './styles.css';
 
-type Scene='arrival'|'invitation'|'couple'|'film'|'haldi'|'mehendi'|'bangles'|'sangeet'|'wedding'|'venue';
-const scenes:Scene[]=['arrival','invitation','couple','film','haldi','mehendi','bangles','sangeet','wedding','venue'];
-const titles:Record<Scene,string>={arrival:'Welcome',invitation:'The Invitation',couple:'The Couple',film:'Our Film',haldi:'Haldi',mehendi:'Mehendi',bangles:'Bangle Ceremony',sangeet:'Sangeet',wedding:'The Wedding',venue:'The Venue'};
+type Scene='arrival'|'invitation'|'couple'|'haldi'|'mehendi'|'bangles'|'sangeet'|'wedding'|'venue';
+const scenes:Scene[]=['arrival','invitation','couple','haldi','mehendi','bangles','sangeet','wedding','venue'];
+const titles:Record<Scene,string>={arrival:'Welcome',invitation:'The Invitation',couple:'The Couple',haldi:'Haldi',mehendi:'Mehendi',bangles:'Bangle Ceremony',sangeet:'Sangeet',wedding:'The Wedding',venue:'The Venue'};
 const sub:Record<'haldi'|'mehendi'|'bangles'|'sangeet'|'wedding',{eyebrow:string,line:string,copy:string,detail:string,mark:string}>= {
   haldi:{eyebrow:'THE TURMERIC INVITATION',line:'A golden beginning',copy:'A joyful gathering of turmeric, blessings and laughter as we begin the celebrations in warmth and gold.',detail:'Sunlit marigolds · turmeric · blessings',mark:'✺'},
   mehendi:{eyebrow:'THE BOTANICAL INVITATION',line:'Patterns of joy',copy:'An intimate celebration of henna, florals and beautiful conversations, marked with artistry, fragrance and joy.',detail:'Henna artistry · jasmine · garden',mark:'❧'},
@@ -23,24 +23,10 @@ const venue=invitation.wedding.weddingVenue || 'The Tamarind Tree';
 const locationUrl=safeMaps(invitation.wedding.weddingMapsUrl);
 const getEvent=(id:string)=>sortedEvents.find(e=>e.id===id)!;
 const asset=(p:string)=> (typeof window!=='undefined' && (window as any).__assetMap?.[p]) || p;
-const youtube=(invitation.media as any).coupleYoutubeWatchUrl || (invitation.media as any).coupleYoutubeEmbed || '';
 const backgroundSongUrl=invitation.media.backgroundSongYoutubeUrl;
 const backgroundSongStart=invitation.media.backgroundSongStartSeconds;
 const musicVideoId=(()=>{try{const u=new URL(backgroundSongUrl);return u.searchParams.get('v')||''}catch{return ''}})();
-const musicEmbed=musicVideoId ? `https://www.youtube-nocookie.com/embed/${musicVideoId}?autoplay=1&start=${backgroundSongStart}&playsinline=1&rel=0&controls=0&modestbranding=1&loop=1&playlist=${musicVideoId}&enablejsapi=1` : '';
-const musicWatch=musicVideoId ? `https://www.youtube.com/watch?v=${musicVideoId}&t=${backgroundSongStart}s` : backgroundSongUrl;
-
-function youtubeEmbed(input:string):string{
-  try{
-    if(!input)return '';
-    const u=new URL(input);let id='';
-    if(u.hostname.includes('youtu.be')) id=u.pathname.slice(1).split('/')[0];
-    else if(u.pathname.startsWith('/embed/')) id=u.pathname.split('/')[2];
-    else id=u.searchParams.get('v')||'';
-    return /^[\w-]{11}$/.test(id)?`https://www.youtube-nocookie.com/embed/${id}?rel=0`:'';
-  }catch{return ''}
-}
-const embed=youtubeEmbed(youtube);
+const musicEmbed=musicVideoId ? `https://www.youtube-nocookie.com/embed/${musicVideoId}?autoplay=1&start=${backgroundSongStart}&playsinline=1&rel=0&controls=0&loop=1&playlist=${musicVideoId}` : '';
 
 function Glyph({type}:{type?:string}){
   return <span className="glyph" aria-hidden="true">{type==='haldi'?'✺':type==='mehendi'?'❧':type==='bangles'?'◎':type==='sangeet'?'♫':type==='wedding'?'✥':'✧'}</span>;
@@ -59,19 +45,15 @@ function Ceremony({scene}:{scene:'haldi'|'mehendi'|'bangles'|'sangeet'|'wedding'
 }
 
 function Arrive({next}:{next:()=>void}){
-  return <div className="act arrival-act"><div className="monogram" aria-label="D and R">D <span>✧</span> R</div><p className="eyebrow">THE WEDDING CELEBRATION OF</p><h1>{leadName} <em>&amp;</em> {partnerName}</h1><div className="filigree">— ✥ —</div><p className="arrival-copy">Together with their families invite you to celebrate a beautiful new beginning.</p><div className="date-pair"><span><small>THE CELEBRATIONS</small><strong>21 FEB 2027</strong></span><i/><span><small>THE WEDDING</small><strong>22 FEB 2027</strong></span></div><p className="arrival-venue">{venue} <b>·</b> Bengaluru</p><button className="invitation-cta" onClick={next}>Open invitation <span>→</span></button></div>;
+  return <div className="act arrival-act"><img className="hero-logo" src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Raksha" fetchPriority="high"/><p className="eyebrow">THE WEDDING CELEBRATION OF</p><h1>{leadName} <em>&amp;</em> {partnerName}</h1><div className="filigree">— ✥ —</div><p className="arrival-copy">Together with their families invite you to celebrate a beautiful new beginning.</p><div className="date-pair"><span><small>THE CELEBRATIONS</small><strong>21 FEB 2027</strong></span><i/><span><small>THE WEDDING</small><strong>22 FEB 2027</strong></span></div><p className="arrival-venue">{venue} <b>·</b> Bengaluru</p><button className="invitation-cta" onClick={next}>Open invitation <span>→</span></button></div>;
 }
 
 function Family(){
-  return <div className="act family-act"><div className="palm-arch"><div className="paper-content"><span className="eyebrow dark-label">WITH THE BLESSINGS OF BOTH FAMILIES</span><div className="small-seal">✥</div><h2>{leadName}<em>&amp;</em>{partnerName}</h2><p>request the honour of your presence as they celebrate their wedding and begin a beautiful new chapter together.</p><div className="paper-date"><div>21 FEBRUARY 2027 <small>PRE-WEDDING CELEBRATIONS</small></div><div>22 FEBRUARY 2027 <small>THE WEDDING</small></div></div><h3>{venue}</h3><p className="paper-venue">Bengaluru · Ceremony timings to be announced</p></div></div></div>;
+  return <div className="act family-act"><div className="palm-arch"><div className="paper-content"><span className="eyebrow dark-label">WITH THE BLESSINGS OF BOTH FAMILIES</span><h2>{leadName}<em>&amp;</em>{partnerName}</h2><p>request the honour of your presence as they celebrate their wedding and begin a beautiful new chapter together.</p><div className="paper-date"><div>21 FEBRUARY 2027 <small>PRE-WEDDING CELEBRATIONS</small></div><div>22 FEBRUARY 2027 <small>THE WEDDING</small></div></div><h3>{venue}</h3><p className="paper-venue">Bengaluru · Ceremony timings to be announced</p></div></div></div>;
 }
 
 function Couple(){
   return <div className="act couple-act"><div className="intro-label"><span className="eyebrow">THE PEOPLE AT THE HEART OF OUR STORY</span><h2>Two hearts, one beginning.</h2><p className="couple-note">A meeting of traditions, families and a shared future.</p></div><div className="portrait-gallery"><figure className="portrait-card"><div className="portrait-frame"><div className="portrait-arch"><img src={asset(invitation.media.bridePhoto)} alt={`${bride}, the bride`} style={{objectPosition:invitation.media.photoFocalPoints.bride}}/></div></div><figcaption><small>THE BRIDE</small><b>{bride}</b></figcaption></figure><div className="portrait-divider"><span className="portrait-amp">&amp;</span><i>celebrating together</i></div><figure className="portrait-card"><div className="portrait-frame"><div className="portrait-arch"><img src={asset(invitation.media.groomPhoto)} alt={`${groom}, the groom`} style={{objectPosition:invitation.media.photoFocalPoints.groom}}/></div></div><figcaption><small>THE GROOM</small><b>{groom}</b></figcaption></figure></div></div>;
-}
-
-function Film(){
-  return <div className="act film-act"><div className="film-copy"><span className="eyebrow">A MOMENT IN MOTION</span><h2>Our film</h2><p>A little story of us, told in moments worth keeping.</p></div><div className="film-screen">{embed?<iframe title="Darshan and Raksha pre-wedding film" src={embed} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/>:invitation.media.coupleFilm?<video controls playsInline preload="metadata" poster={invitation.media.coupleFilmPoster||undefined} src={invitation.media.coupleFilm}/>:<div className="film-poster"><span className="film-play">▷</span><strong>Our story, coming to the screen.</strong><small>Ready for the couple's YouTube or pre-wedding film.</small></div>}</div></div>;
 }
 
 function Venue({share,start}:{share:()=>void;start:()=>void}){
@@ -93,9 +75,14 @@ export default function App(){
   const [motionDirection,setMotionDirection]=useState<'forward'|'reverse'>('forward');
   const [message,setMessage]=useState('');
   const [musicEnabled,setMusicEnabled]=useState(true);
-  const [autoPaused,setAutoPaused]=useState(false);
+
   const cooldown=useRef(0),sum=useRef(0),touch=useRef<{x:number;y:number}|null>(null),clear=useRef<ReturnType<typeof setTimeout>|null>(null);
   const scene=scenes[index];
+  useEffect(()=>{
+    const next=scenes[index+1];if(!next)return;
+    const mobile=window.matchMedia('(max-width:700px)').matches;
+    const image=new Image();image.decoding='async';image.src=`/media/new-scenes/${next}-${mobile?'mobile':'desktop'}.webp`;
+  },[index]);
   // Keep the active chapter visible in the existing single navigation strip on mobile.
   useEffect(()=>{
     const strip=document.querySelector<HTMLElement>('.chapter-items');
@@ -127,14 +114,13 @@ export default function App(){
   const toggleMusic=useCallback(()=>setMusicEnabled(v=>!v),[]);
   const beginInvitation=useCallback(()=>change(1),[change]);
   useEffect(()=>{if(!message)return;const t=setTimeout(()=>setMessage(''),2800);return()=>clearTimeout(t)},[message]);
-  useEffect(()=>{if(autoPaused)return;const timer=setTimeout(()=>change(index===scenes.length-1?0:index+1,'forward'),5800);return()=>clearTimeout(timer)},[autoPaused,index,change]);
+
   useEffect(()=>{function wheel(e:WheelEvent){if((e.target as HTMLElement)?.closest('iframe,video'))return;e.preventDefault();if(Math.abs(e.deltaY)<3)return;sum.current+=e.deltaY;if(Math.abs(sum.current)>=90){const dir=sum.current>0?1:-1;sum.current=0;step(dir)}}function key(e:KeyboardEvent){if((e.target as HTMLElement)?.closest('input,textarea,iframe,video'))return;if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();step(1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}if(e.key==='Home'){e.preventDefault();change(0)}if(e.key==='End'){e.preventDefault();change(scenes.length-1)}}window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('keydown',key);return()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key)}} ,[step,change]);
 
   const renderScene=useCallback((current:Scene)=>
     current==='arrival'?<Arrive next={beginInvitation}/>:
     current==='invitation'?<Family/>:
     current==='couple'?<Couple/>:
-    current==='film'?<Film/>:
     current==='venue'?<Venue start={()=>change(0)} share={share}/>:
     <Ceremony scene={current as 'haldi'|'mehendi'|'bangles'|'sangeet'|'wedding'}/> ,
     [beginInvitation,change,share]
@@ -142,7 +128,7 @@ export default function App(){
   const element=useMemo(()=>renderScene(scene),[scene,renderScene]);
   const previousElement=useMemo(()=>prior?renderScene(prior):null,[prior,renderScene]);
 
-  return <div className={'sangam-app motion-'+motionDirection} onPointerDown={()=>setAutoPaused(true)} onPointerUp={()=>setAutoPaused(false)} onPointerCancel={()=>setAutoPaused(false)} onTouchStart={e=>{setAutoPaused(true);if(e.touches.length===1)touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{setAutoPaused(false);const t=touch.current;touch.current=null;if(!t)return;const dy=t.y-e.changedTouches[0].clientY,dx=t.x-e.changedTouches[0].clientX;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.15)step(dy>0?1:-1)}}>
+  return <div className={'sangam-app motion-'+motionDirection+' active-'+scene} onTouchStart={e=>{if(e.touches.length===1)touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{const t=touch.current;touch.current=null;if(!t)return;const dy=t.y-e.changedTouches[0].clientY,dx=t.x-e.changedTouches[0].clientX;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.15)step(dy>0?1:-1)}}>
     <main className="reels-world" aria-label="Wedding invitation experience">
       {prior&&<section className={'reel-slide scene-'+prior+' reel-leaving'} key={'previous-'+prior} aria-hidden="true">
         <Bg scene={prior}/>
@@ -153,8 +139,9 @@ export default function App(){
         <div className="cinema-stage"><div className="stage-inner">{element}</div>{index===0&&<span className="scroll-discovery" aria-hidden="true">SCROLL OR SWIPE UP <span>↑</span></span>}</div>
       </section>
     </main>
-    <header className="topline"><button className="brand" onClick={()=>change(0)} title="Back to beginning">D <span>·</span> R</button><span className="top-caption">A WEDDING INVITATION</span><div className="top-actions"><button className="sound-link" onClick={toggleMusic} aria-label={musicEnabled?'Mute wedding song':'Play wedding song from 20 seconds'}>{musicEnabled?'MUSIC ON':'MUSIC OFF'}</button><button className="share-link" onClick={share}>SHARE ↗</button></div></header>
+    <header className="topline"><button className="brand" onClick={()=>change(0)} title="Back to beginning"><img src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Raksha"/></button><span className="top-caption">A WEDDING INVITATION</span><div className="top-actions"><button className="sound-link" onClick={toggleMusic} aria-label={musicEnabled?'Mute wedding song':'Play wedding song from 20 seconds'}>{musicEnabled?'MUSIC ON':'MUSIC OFF'}</button><button className="share-link" onClick={share}>SHARE ↗</button></div></header>
     <nav className="chapter-nav" aria-label="Wedding invitation chapters"><button className="nav-arrow" disabled={index===0} onClick={()=>change(index-1)} aria-label="Previous chapter">‹</button><div className="chapter-items">{scenes.map((s,i)=><button key={s} onClick={()=>change(i)} className={scene===s?'selected':''} aria-label={'Go to '+titles[s]} aria-current={scene===s?'step':undefined}><Glyph type={s}/><span>{titles[s]}</span></button>)}</div><button className="nav-arrow" disabled={index===scenes.length-1} onClick={()=>change(index+1)} aria-label="Next chapter">›</button></nav>
+    {scene==='venue'&&<a className="alottt-credit" href="https://alottt.com" target="_blank" rel="noopener noreferrer"><span className="credit-line"></span><strong>DESIGNED BY <b>Alottt</b></strong><span className="credit-line"></span></a>}
     <BackgroundMusic enabled={musicEnabled}/>
     {message&&<div className="toast" role="status">{message}</div>}
   </div>;

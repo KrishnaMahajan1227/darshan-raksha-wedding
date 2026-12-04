@@ -3,8 +3,8 @@ import { invitation, sortedEvents } from './config/invitation.js';
 import { downloadICS, hasValidDate, googleCalendarUrl } from './lib/calendar.js';
 import { showDate, showTime, safeMaps } from './lib/format.js';
 
-const scenes = ['arrival', 'invitation', 'couple', 'film', 'haldi', 'mehendi', 'bangles', 'sangeet', 'wedding', 'venue'];
-const titles = { arrival: 'Welcome', invitation: 'The Invitation', couple: 'The Couple', film: 'Our Film', haldi: 'Haldi', mehendi: 'Mehendi', bangles: 'Bangle Ceremony', sangeet: 'Sangeet', wedding: 'The Wedding', venue: 'The Venue' };
+const scenes = ['arrival', 'invitation', 'couple', 'haldi', 'mehendi', 'bangles', 'sangeet', 'wedding', 'venue'];
+const titles = { arrival: 'Welcome', invitation: 'The Invitation', couple: 'The Couple', haldi: 'Haldi', mehendi: 'Mehendi', bangles: 'Bangle Ceremony', sangeet: 'Sangeet', wedding: 'The Wedding', venue: 'The Venue' };
 const sub = {
     haldi: { eyebrow: 'THE TURMERIC INVITATION', line: 'A golden beginning', copy: 'A joyful gathering of turmeric, blessings and laughter as we begin the celebrations in warmth and gold.', detail: 'Sunlit marigolds · turmeric · blessings', mark: '✺' },
     mehendi: { eyebrow: 'THE BOTANICAL INVITATION', line: 'Patterns of joy', copy: 'An intimate celebration of henna, florals and beautiful conversations, marked with artistry, fragrance and joy.', detail: 'Henna artistry · jasmine · garden', mark: '❧' },
@@ -20,7 +20,6 @@ const venue = invitation.wedding.weddingVenue || 'The Tamarind Tree';
 const locationUrl = safeMaps(invitation.wedding.weddingMapsUrl);
 const getEvent = (id) => sortedEvents.find(e => e.id === id);
 const asset = (p) => (typeof window !== 'undefined' && window.__assetMap?.[p]) || p;
-const youtube = invitation.media.coupleYoutubeWatchUrl || invitation.media.coupleYoutubeEmbed || '';
 const backgroundSongUrl = invitation.media.backgroundSongYoutubeUrl;
 const backgroundSongStart = invitation.media.backgroundSongStartSeconds;
 const musicVideoId = (() => { try {
@@ -30,27 +29,7 @@ const musicVideoId = (() => { try {
 catch {
     return '';
 } })();
-const musicEmbed = musicVideoId ? `https://www.youtube-nocookie.com/embed/${musicVideoId}?autoplay=1&start=${backgroundSongStart}&playsinline=1&rel=0&controls=0&modestbranding=1&loop=1&playlist=${musicVideoId}&enablejsapi=1` : '';
-const musicWatch = musicVideoId ? `https://www.youtube.com/watch?v=${musicVideoId}&t=${backgroundSongStart}s` : backgroundSongUrl;
-function youtubeEmbed(input) {
-    try {
-        if (!input)
-            return '';
-        const u = new URL(input);
-        let id = '';
-        if (u.hostname.includes('youtu.be'))
-            id = u.pathname.slice(1).split('/')[0];
-        else if (u.pathname.startsWith('/embed/'))
-            id = u.pathname.split('/')[2];
-        else
-            id = u.searchParams.get('v') || '';
-        return /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : '';
-    }
-    catch {
-        return '';
-    }
-}
-const embed = youtubeEmbed(youtube);
+const musicEmbed = musicVideoId ? `https://www.youtube-nocookie.com/embed/${musicVideoId}?autoplay=1&start=${backgroundSongStart}&playsinline=1&rel=0&controls=0&loop=1&playlist=${musicVideoId}` : '';
 function Glyph({ type }) {
     return React.createElement("span", { className: "glyph", "aria-hidden": "true" }, type === 'haldi' ? '✺' : type === 'mehendi' ? '❧' : type === 'bangles' ? '◎' : type === 'sangeet' ? '♫' : type === 'wedding' ? '✥' : '✧');
 }
@@ -97,10 +76,7 @@ function Ceremony({ scene }) {
 }
 function Arrive({ next }) {
     return React.createElement("div", { className: "act arrival-act" },
-        React.createElement("div", { className: "monogram", "aria-label": "D and R" },
-            "D ",
-            React.createElement("span", null, "\u2727"),
-            " R"),
+        React.createElement("img", { className: "hero-logo", src: "/media/brand/darshan-raksha-mark.webp", alt: "Darshan Raksha", fetchPriority: "high" }),
         React.createElement("p", { className: "eyebrow" }, "THE WEDDING CELEBRATION OF"),
         React.createElement("h1", null,
             leadName,
@@ -132,7 +108,6 @@ function Family() {
         React.createElement("div", { className: "palm-arch" },
             React.createElement("div", { className: "paper-content" },
                 React.createElement("span", { className: "eyebrow dark-label" }, "WITH THE BLESSINGS OF BOTH FAMILIES"),
-                React.createElement("div", { className: "small-seal" }, "\u2725"),
                 React.createElement("h2", null,
                     leadName,
                     React.createElement("em", null, "&"),
@@ -172,17 +147,6 @@ function Couple() {
                 React.createElement("figcaption", null,
                     React.createElement("small", null, "THE GROOM"),
                     React.createElement("b", null, groom)))));
-}
-function Film() {
-    return React.createElement("div", { className: "act film-act" },
-        React.createElement("div", { className: "film-copy" },
-            React.createElement("span", { className: "eyebrow" }, "A MOMENT IN MOTION"),
-            React.createElement("h2", null, "Our film"),
-            React.createElement("p", null, "A little story of us, told in moments worth keeping.")),
-        React.createElement("div", { className: "film-screen" }, embed ? React.createElement("iframe", { title: "Darshan and Raksha pre-wedding film", src: embed, allow: "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share", allowFullScreen: true }) : invitation.media.coupleFilm ? React.createElement("video", { controls: true, playsInline: true, preload: "metadata", poster: invitation.media.coupleFilmPoster || undefined, src: invitation.media.coupleFilm }) : React.createElement("div", { className: "film-poster" },
-            React.createElement("span", { className: "film-play" }, "\u25B7"),
-            React.createElement("strong", null, "Our story, coming to the screen."),
-            React.createElement("small", null, "Ready for the couple's YouTube or pre-wedding film."))));
 }
 function Venue({ share, start }) {
     return React.createElement("div", { className: "act venue-act" },
@@ -226,9 +190,17 @@ export default function App() {
     const [motionDirection, setMotionDirection] = useState('forward');
     const [message, setMessage] = useState('');
     const [musicEnabled, setMusicEnabled] = useState(true);
-    const [autoPaused, setAutoPaused] = useState(false);
     const cooldown = useRef(0), sum = useRef(0), touch = useRef(null), clear = useRef(null);
     const scene = scenes[index];
+    useEffect(() => {
+        const next = scenes[index + 1];
+        if (!next)
+            return;
+        const mobile = window.matchMedia('(max-width:700px)').matches;
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = `/media/new-scenes/${next}-${mobile ? 'mobile' : 'desktop'}.webp`;
+    }, [index]);
     // Keep the active chapter visible in the existing single navigation strip on mobile.
     useEffect(() => {
         const strip = document.querySelector('.chapter-items');
@@ -272,8 +244,6 @@ export default function App() {
     const beginInvitation = useCallback(() => change(1), [change]);
     useEffect(() => { if (!message)
         return; const t = setTimeout(() => setMessage(''), 2800); return () => clearTimeout(t); }, [message]);
-    useEffect(() => { if (autoPaused)
-        return; const timer = setTimeout(() => change(index === scenes.length - 1 ? 0 : index + 1, 'forward'), 5800); return () => clearTimeout(timer); }, [autoPaused, index, change]);
     useEffect(() => { function wheel(e) { if (e.target?.closest('iframe,video'))
         return; e.preventDefault(); if (Math.abs(e.deltaY) < 3)
         return; sum.current += e.deltaY; if (Math.abs(sum.current) >= 90) {
@@ -297,13 +267,12 @@ export default function App() {
     const renderScene = useCallback((current) => current === 'arrival' ? React.createElement(Arrive, { next: beginInvitation }) :
         current === 'invitation' ? React.createElement(Family, null) :
             current === 'couple' ? React.createElement(Couple, null) :
-                current === 'film' ? React.createElement(Film, null) :
-                    current === 'venue' ? React.createElement(Venue, { start: () => change(0), share: share }) :
-                        React.createElement(Ceremony, { scene: current }), [beginInvitation, change, share]);
+                current === 'venue' ? React.createElement(Venue, { start: () => change(0), share: share }) :
+                    React.createElement(Ceremony, { scene: current }), [beginInvitation, change, share]);
     const element = useMemo(() => renderScene(scene), [scene, renderScene]);
     const previousElement = useMemo(() => prior ? renderScene(prior) : null, [prior, renderScene]);
-    return React.createElement("div", { className: 'sangam-app motion-' + motionDirection, onPointerDown: () => setAutoPaused(true), onPointerUp: () => setAutoPaused(false), onPointerCancel: () => setAutoPaused(false), onTouchStart: e => { setAutoPaused(true); if (e.touches.length === 1)
-            touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, onTouchEnd: e => { setAutoPaused(false); const t = touch.current; touch.current = null; if (!t)
+    return React.createElement("div", { className: 'sangam-app motion-' + motionDirection + ' active-' + scene, onTouchStart: e => { if (e.touches.length === 1)
+            touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, onTouchEnd: e => { const t = touch.current; touch.current = null; if (!t)
             return; const dy = t.y - e.changedTouches[0].clientY, dx = t.x - e.changedTouches[0].clientX; if (Math.abs(dy) > 65 && Math.abs(dy) > Math.abs(dx) * 1.15)
             step(dy > 0 ? 1 : -1); } },
         React.createElement("main", { className: "reels-world", "aria-label": "Wedding invitation experience" },
@@ -320,9 +289,7 @@ export default function App() {
                         React.createElement("span", null, "\u2191"))))),
         React.createElement("header", { className: "topline" },
             React.createElement("button", { className: "brand", onClick: () => change(0), title: "Back to beginning" },
-                "D ",
-                React.createElement("span", null, "\u00B7"),
-                " R"),
+                React.createElement("img", { src: "/media/brand/darshan-raksha-mark.webp", alt: "Darshan Raksha" })),
             React.createElement("span", { className: "top-caption" }, "A WEDDING INVITATION"),
             React.createElement("div", { className: "top-actions" },
                 React.createElement("button", { className: "sound-link", onClick: toggleMusic, "aria-label": musicEnabled ? 'Mute wedding song' : 'Play wedding song from 20 seconds' }, musicEnabled ? 'MUSIC ON' : 'MUSIC OFF'),
@@ -333,6 +300,12 @@ export default function App() {
                 React.createElement(Glyph, { type: s }),
                 React.createElement("span", null, titles[s])))),
             React.createElement("button", { className: "nav-arrow", disabled: index === scenes.length - 1, onClick: () => change(index + 1), "aria-label": "Next chapter" }, "\u203A")),
+        scene === 'venue' && React.createElement("a", { className: "alottt-credit", href: "https://alottt.com", target: "_blank", rel: "noopener noreferrer" },
+            React.createElement("span", { className: "credit-line" }),
+            React.createElement("strong", null,
+                "DESIGNED BY ",
+                React.createElement("b", null, "Alottt")),
+            React.createElement("span", { className: "credit-line" })),
         React.createElement(BackgroundMusic, { enabled: musicEnabled }),
         message && React.createElement("div", { className: "toast", role: "status" }, message));
 }
