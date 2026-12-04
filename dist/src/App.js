@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from '/vendor/react-shim.mjs';
-import { invitation, sortedEvents } from './config/invitation.js';
-import { downloadICS, hasValidDate, googleCalendarUrl } from './lib/calendar.js';
-import { showDate, showTime, safeMaps } from './lib/format.js';
-
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { invitation, sortedEvents } from './config/invitation';
+import { downloadICS, hasValidDate, googleCalendarUrl } from './lib/calendar';
+import { showDate, showTime, safeMaps } from './lib/format';
+import './styles.css';
 const scenes = ['arrival', 'invitation', 'couple', 'haldi', 'mehendi', 'bangles', 'sangeet', 'wedding', 'venue'];
 const titles = { arrival: 'Welcome', invitation: 'The Invitation', couple: 'The Couple', haldi: 'Haldi', mehendi: 'Mehendi', bangles: 'Bangle Ceremony', sangeet: 'Sangeet', wedding: 'The Wedding', venue: 'The Venue' };
 const sub = {
@@ -30,6 +30,9 @@ catch {
     return '';
 } })();
 const musicEmbed = musicVideoId ? `https://www.youtube-nocookie.com/embed/${musicVideoId}?autoplay=1&start=${backgroundSongStart}&playsinline=1&rel=0&controls=0&loop=1&playlist=${musicVideoId}` : '';
+const SCENE_LOCK_MS = 820;
+const TRANSITION_SETTLE_MS = 860;
+const WHEEL_TRIGGER = 72;
 function Glyph({ type }) {
     return React.createElement("span", { className: "glyph", "aria-hidden": "true" }, type === 'haldi' ? '✺' : type === 'mehendi' ? '❧' : type === 'bangles' ? '◎' : type === 'sangeet' ? '♫' : type === 'wedding' ? '✥' : '✧');
 }
@@ -105,6 +108,10 @@ function Arrive({ next }) {
 }
 function Family() {
     return React.createElement("div", { className: "act family-act" },
+        React.createElement("div", { className: "invitation-aura", "aria-hidden": "true" },
+            React.createElement("span", null, "\u274B"),
+            React.createElement("span", null, "\u273F"),
+            React.createElement("span", null, "\u274B")),
         React.createElement("div", { className: "palm-arch" },
             React.createElement("div", { className: "paper-content" },
                 React.createElement("span", { className: "eyebrow dark-label" }, "WITH THE BLESSINGS OF BOTH FAMILIES"),
@@ -124,29 +131,53 @@ function Family() {
                 React.createElement("p", { className: "paper-venue" }, "Bengaluru \u00B7 Ceremony timings to be announced"))));
 }
 function Couple() {
-    return React.createElement("div", { className: "act couple-act" },
-        React.createElement("div", { className: "intro-label" },
-            React.createElement("span", { className: "eyebrow" }, "THE PEOPLE AT THE HEART OF OUR STORY"),
-            React.createElement("h2", null, "Two hearts, one beginning."),
-            React.createElement("p", { className: "couple-note" }, "A meeting of traditions, families and a shared future.")),
-        React.createElement("div", { className: "portrait-gallery" },
-            React.createElement("figure", { className: "portrait-card" },
-                React.createElement("div", { className: "portrait-frame" },
-                    React.createElement("div", { className: "portrait-arch" },
-                        React.createElement("img", { src: asset(invitation.media.bridePhoto), alt: `${bride}, the bride`, style: { objectPosition: invitation.media.photoFocalPoints.bride } }))),
-                React.createElement("figcaption", null,
-                    React.createElement("small", null, "THE BRIDE"),
-                    React.createElement("b", null, bride))),
-            React.createElement("div", { className: "portrait-divider" },
-                React.createElement("span", { className: "portrait-amp" }, "&"),
-                React.createElement("i", null, "celebrating together")),
-            React.createElement("figure", { className: "portrait-card" },
-                React.createElement("div", { className: "portrait-frame" },
-                    React.createElement("div", { className: "portrait-arch" },
-                        React.createElement("img", { src: asset(invitation.media.groomPhoto), alt: `${groom}, the groom`, style: { objectPosition: invitation.media.photoFocalPoints.groom } }))),
-                React.createElement("figcaption", null,
-                    React.createElement("small", null, "THE GROOM"),
-                    React.createElement("b", null, groom)))));
+    const photo = invitation.media.togetherPhoto;
+    return React.createElement("div", { className: "act couple-act couple-editorial royal-couple" },
+        React.createElement("div", { className: "couple-heading" },
+            React.createElement("span", { className: "eyebrow" }, "A SIGNATURE PORTRAIT EXPERIENCE"),
+            React.createElement("div", { className: "heading-rule", "aria-hidden": "true" }, "\u2727 \u2014 \u2727"),
+            React.createElement("h2", null,
+                "One celebration.",
+                React.createElement("br", null),
+                React.createElement("em", null, "One forever.")),
+            React.createElement("p", null, "A grand keepsake portrait, styled like an heirloom invitation in itself."),
+            React.createElement("div", { className: "couple-signature" },
+                leadName,
+                " ",
+                React.createElement("i", null, "&"),
+                " ",
+                partnerName)),
+        React.createElement("figure", { className: "couple-feature royal-portrait" },
+            React.createElement("span", { className: "portrait-crown", "aria-hidden": "true" }, "\u274B"),
+            React.createElement("span", { className: "portrait-side-flourish flourish-left", "aria-hidden": "true" }, "\u273F"),
+            React.createElement("span", { className: "portrait-side-flourish flourish-right", "aria-hidden": "true" }, "\u273F"),
+            React.createElement("div", { className: "portrait-plaque" },
+                React.createElement("span", null, "THE COUPLE"),
+                React.createElement("strong", null,
+                    leadName,
+                    " ",
+                    React.createElement("i", null, "&"),
+                    " ",
+                    partnerName)),
+            React.createElement("div", { className: "portrait-border" },
+                React.createElement("div", { className: "couple-photo-window" }, photo ? React.createElement("img", { src: asset(photo), alt: `${leadName} and ${partnerName} together`, style: { objectPosition: invitation.media.photoFocalPoints.together } }) : React.createElement("div", { className: "couple-photo-placeholder", role: "img", "aria-label": "Space reserved for a single couple photograph" },
+                    React.createElement("span", { className: "portrait-initials" },
+                        "D ",
+                        React.createElement("i", null, "&"),
+                        " R"),
+                    React.createElement("span", { className: "placeholder-divider" }, "\u2726"),
+                    React.createElement("span", { className: "placeholder-label" }, "A BESPOKE COUPLE PORTRAIT"),
+                    React.createElement("span", { className: "placeholder-instruction" }, "Your signature photograph will live here")))),
+            React.createElement("figcaption", null,
+                React.createElement("span", null, "AN HEIRLOOM PORTRAIT"),
+                React.createElement("strong", null,
+                    leadName,
+                    " ",
+                    React.createElement("i", null, "&"),
+                    " ",
+                    partnerName),
+                React.createElement("span", null, "FEBRUARY \u00B7 2027 \u00B7 BENGALURU")),
+            React.createElement("span", { className: "portrait-bottom-mark", "aria-hidden": "true" }, "\u2767")));
 }
 function Venue({ share, start }) {
     return React.createElement("div", { className: "act venue-act" },
@@ -176,6 +207,14 @@ function BackgroundMusic({ enabled }) {
     return React.createElement("div", { className: "bg-music-holder", "aria-hidden": "true" },
         React.createElement("iframe", { key: musicEmbed, title: "Background wedding song", src: musicEmbed, allow: "autoplay; encrypted-media; picture-in-picture", referrerPolicy: "strict-origin-when-cross-origin" }));
 }
+function Atmosphere() { return React.createElement("div", { className: "atmosphere", "aria-hidden": "true" },
+    React.createElement("span", { className: "floral-sway floral-left" }),
+    React.createElement("span", { className: "floral-sway floral-right" }),
+    React.createElement("span", { className: "bloom-glow bloom-left" }),
+    React.createElement("span", { className: "bloom-glow bloom-right" }),
+    Array.from({ length: 6 }, (_, i) => React.createElement("span", { key: i, className: 'floating-petal petal-' + i }, "\u273F")),
+    React.createElement("span", { className: "light-glimmer light-one" }),
+    React.createElement("span", { className: "light-glimmer light-two" })); }
 function Bg({ scene }) {
     return React.createElement("div", { className: "background-host" },
         React.createElement("picture", { className: "bg-layer bg-current" },
@@ -213,7 +252,7 @@ export default function App() {
     }, [index]);
     const change = useCallback((next, forcedDirection) => {
         const clamped = Math.min(scenes.length - 1, Math.max(0, next));
-        if (clamped === index || Date.now() - cooldown.current < 755)
+        if (clamped === index || Date.now() - cooldown.current < SCENE_LOCK_MS)
             return;
         setMotionDirection(forcedDirection || (clamped > index ? 'forward' : 'reverse'));
         setPrior(scenes[index]);
@@ -222,9 +261,9 @@ export default function App() {
         cooldown.current = Date.now();
         if (clear.current)
             clearTimeout(clear.current);
-        clear.current = setTimeout(() => setPrior(null), 780);
+        clear.current = setTimeout(() => setPrior(null), TRANSITION_SETTLE_MS);
     }, [index]);
-    const step = useCallback((delta) => { if (Date.now() - cooldown.current < 755)
+    const step = useCallback((delta) => { if (Date.now() - cooldown.current < SCENE_LOCK_MS)
         return; change(index + delta); }, [change, index]);
     const share = useCallback(async () => {
         const url = invitation.website.siteUrl || location.origin + location.pathname;
@@ -246,7 +285,7 @@ export default function App() {
         return; const t = setTimeout(() => setMessage(''), 2800); return () => clearTimeout(t); }, [message]);
     useEffect(() => { function wheel(e) { if (e.target?.closest('iframe,video'))
         return; e.preventDefault(); if (Math.abs(e.deltaY) < 3)
-        return; sum.current += e.deltaY; if (Math.abs(sum.current) >= 90) {
+        return; sum.current += e.deltaY; if (Math.abs(sum.current) >= WHEEL_TRIGGER) {
         const dir = sum.current > 0 ? 1 : -1;
         sum.current = 0;
         step(dir);
@@ -278,10 +317,12 @@ export default function App() {
         React.createElement("main", { className: "reels-world", "aria-label": "Wedding invitation experience" },
             prior && React.createElement("section", { className: 'reel-slide scene-' + prior + ' reel-leaving', key: 'previous-' + prior, "aria-hidden": "true" },
                 React.createElement(Bg, { scene: prior }),
+                React.createElement(Atmosphere, null),
                 React.createElement("div", { className: "cinema-stage" },
                     React.createElement("div", { className: "stage-inner" }, previousElement))),
             React.createElement("section", { className: 'reel-slide scene-' + scene + ' ' + (prior ? 'reel-entering' : 'reel-settled'), key: scene },
                 React.createElement(Bg, { scene: scene }),
+                React.createElement(Atmosphere, null),
                 React.createElement("div", { className: "cinema-stage" },
                     React.createElement("div", { className: "stage-inner" }, element),
                     index === 0 && React.createElement("span", { className: "scroll-discovery", "aria-hidden": "true" },
@@ -303,8 +344,9 @@ export default function App() {
         scene === 'venue' && React.createElement("a", { className: "alottt-credit", href: "https://alottt.com", target: "_blank", rel: "noopener noreferrer" },
             React.createElement("span", { className: "credit-line" }),
             React.createElement("strong", null,
-                "DESIGNED BY ",
-                React.createElement("b", null, "Alottt")),
+                "AN INVITATION EXPERIENCE BY ",
+                React.createElement("b", null, "Alottt"),
+                React.createElement("small", null, "alottt.com \u2197")),
             React.createElement("span", { className: "credit-line" })),
         React.createElement(BackgroundMusic, { enabled: musicEnabled }),
         message && React.createElement("div", { className: "toast", role: "status" }, message));

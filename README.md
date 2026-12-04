@@ -87,3 +87,12 @@ Artifacts and checks are in `reports/` and `screenshots/`. No RSVP or attendance
 - **Autoplay limitation:** browsers commonly block audible autoplay without a guest gesture. YouTube also requires that embedded players remain visible, so there is no hidden audio-only YouTube player. Guests can press **MUSIC ▷** to play, or use the “Listen on YouTube” link if embedding is restricted. Actual third-party YouTube availability depends on the video's permissions and connection.
 - **Responsive:** on narrow screens the existing bottom navigation scrolls to center the selected event. There is no second event navigation.
 - **Testing:** `reports/targeted-qa.json` contains 62 passing in-memory Chromium checks across 360, 390, 768, 1440 and 1920 pixel viewport widths, including calendar export and music-player visibility. This is not a real-device guarantee or proof of YouTube stream playback.
+
+## Atelier edition update — enlarged folio and one couple photograph
+
+- The main invitation still uses the **same scalloped-folio.svg artwork** and silhouette. The folio now fills much more of the available screen, with larger editorial typography and an adaptive internal text grid.
+- The Couple chapter uses **one editorial heirloom portrait frame** instead of separate bride and groom portraits. The placeholder is intentional.
+- When your shared couple portrait is ready, copy it into `public/media/couple/together.jpg` and set `media.togetherPhoto:'/media/couple/together.jpg'` in `src/config/invitation.ts`. The placeholder will be replaced automatically. For a 2:3 or 4:5 portrait, keep the faces close to the center and edit `media.photoFocalPoints.together` if necessary.
+- No RSVP feature, no additional video chapter, and no duplicate centered logo were added. Alottt stays at the very bottom of the Venue chapter.
+
+Run `npm install && npm run build` for the standard production build after you have working npm access. `dist/` also includes an updated offline preview in this ZIP. Browser visual validation was attempted but could not be completed in this execution environment; test on your actual devices before publishing.

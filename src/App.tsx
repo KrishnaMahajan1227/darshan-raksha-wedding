@@ -27,6 +27,9 @@ const backgroundSongUrl=invitation.media.backgroundSongYoutubeUrl;
 const backgroundSongStart=invitation.media.backgroundSongStartSeconds;
 const musicVideoId=(()=>{try{const u=new URL(backgroundSongUrl);return u.searchParams.get('v')||''}catch{return ''}})();
 const musicEmbed=musicVideoId ? `https://www.youtube-nocookie.com/embed/${musicVideoId}?autoplay=1&start=${backgroundSongStart}&playsinline=1&rel=0&controls=0&loop=1&playlist=${musicVideoId}` : '';
+const SCENE_LOCK_MS=820;
+const TRANSITION_SETTLE_MS=860;
+const WHEEL_TRIGGER=72;
 
 function Glyph({type}:{type?:string}){
   return <span className="glyph" aria-hidden="true">{type==='haldi'?'✺':type==='mehendi'?'❧':type==='bangles'?'◎':type==='sangeet'?'♫':type==='wedding'?'✥':'✧'}</span>;
@@ -49,11 +52,25 @@ function Arrive({next}:{next:()=>void}){
 }
 
 function Family(){
-  return <div className="act family-act"><div className="palm-arch"><div className="paper-content"><span className="eyebrow dark-label">WITH THE BLESSINGS OF BOTH FAMILIES</span><h2>{leadName}<em>&amp;</em>{partnerName}</h2><p>request the honour of your presence as they celebrate their wedding and begin a beautiful new chapter together.</p><div className="paper-date"><div>21 FEBRUARY 2027 <small>PRE-WEDDING CELEBRATIONS</small></div><div>22 FEBRUARY 2027 <small>THE WEDDING</small></div></div><h3>{venue}</h3><p className="paper-venue">Bengaluru · Ceremony timings to be announced</p></div></div></div>;
+  return <div className="act family-act"><div className="invitation-aura" aria-hidden="true"><span>❋</span><span>✿</span><span>❋</span></div><div className="palm-arch"><div className="paper-content"><span className="eyebrow dark-label">WITH THE BLESSINGS OF BOTH FAMILIES</span><h2>{leadName}<em>&amp;</em>{partnerName}</h2><p>request the honour of your presence as they celebrate their wedding and begin a beautiful new chapter together.</p><div className="paper-date"><div>21 FEBRUARY 2027 <small>PRE-WEDDING CELEBRATIONS</small></div><div>22 FEBRUARY 2027 <small>THE WEDDING</small></div></div><h3>{venue}</h3><p className="paper-venue">Bengaluru · Ceremony timings to be announced</p></div></div></div>;
 }
 
 function Couple(){
-  return <div className="act couple-act"><div className="intro-label"><span className="eyebrow">THE PEOPLE AT THE HEART OF OUR STORY</span><h2>Two hearts, one beginning.</h2><p className="couple-note">A meeting of traditions, families and a shared future.</p></div><div className="portrait-gallery"><figure className="portrait-card"><div className="portrait-frame"><div className="portrait-arch"><img src={asset(invitation.media.bridePhoto)} alt={`${bride}, the bride`} style={{objectPosition:invitation.media.photoFocalPoints.bride}}/></div></div><figcaption><small>THE BRIDE</small><b>{bride}</b></figcaption></figure><div className="portrait-divider"><span className="portrait-amp">&amp;</span><i>celebrating together</i></div><figure className="portrait-card"><div className="portrait-frame"><div className="portrait-arch"><img src={asset(invitation.media.groomPhoto)} alt={`${groom}, the groom`} style={{objectPosition:invitation.media.photoFocalPoints.groom}}/></div></div><figcaption><small>THE GROOM</small><b>{groom}</b></figcaption></figure></div></div>;
+  const photo=invitation.media.togetherPhoto;
+  return <div className="act couple-act couple-editorial royal-couple">
+    <div className="couple-heading"><span className="eyebrow">A SIGNATURE PORTRAIT EXPERIENCE</span><div className="heading-rule" aria-hidden="true">✧ — ✧</div><h2>One celebration.<br/><em>One forever.</em></h2><p>A grand keepsake portrait, styled like an heirloom invitation in itself.</p><div className="couple-signature">{leadName} <i>&amp;</i> {partnerName}</div></div>
+    <figure className="couple-feature royal-portrait">
+      <span className="portrait-crown" aria-hidden="true">❋</span>
+      <span className="portrait-side-flourish flourish-left" aria-hidden="true">✿</span>
+      <span className="portrait-side-flourish flourish-right" aria-hidden="true">✿</span>
+      <div className="portrait-plaque"><span>THE COUPLE</span><strong>{leadName} <i>&amp;</i> {partnerName}</strong></div>
+      <div className="portrait-border"><div className="couple-photo-window">
+        {photo?<img src={asset(photo)} alt={`${leadName} and ${partnerName} together`} style={{objectPosition:invitation.media.photoFocalPoints.together}}/>:<div className="couple-photo-placeholder" role="img" aria-label="Space reserved for a single couple photograph"><span className="portrait-initials">D <i>&amp;</i> R</span><span className="placeholder-divider">✦</span><span className="placeholder-label">A BESPOKE COUPLE PORTRAIT</span><span className="placeholder-instruction">Your signature photograph will live here</span></div>}
+      </div></div>
+      <figcaption><span>AN HEIRLOOM PORTRAIT</span><strong>{leadName} <i>&amp;</i> {partnerName}</strong><span>FEBRUARY · 2027 · BENGALURU</span></figcaption>
+      <span className="portrait-bottom-mark" aria-hidden="true">❧</span>
+    </figure>
+  </div>;
 }
 
 function Venue({share,start}:{share:()=>void;start:()=>void}){
@@ -64,6 +81,8 @@ function BackgroundMusic({enabled}:{enabled:boolean}){
   if(!enabled || !musicEmbed)return null;
   return <div className="bg-music-holder" aria-hidden="true"><iframe key={musicEmbed} title="Background wedding song" src={musicEmbed} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/></div>;
 }
+
+function Atmosphere(){return <div className="atmosphere" aria-hidden="true"><span className="floral-sway floral-left"/><span className="floral-sway floral-right"/><span className="bloom-glow bloom-left"/><span className="bloom-glow bloom-right"/>{Array.from({length:6},(_,i)=><span key={i} className={'floating-petal petal-'+i}>✿</span>)}<span className="light-glimmer light-one"/><span className="light-glimmer light-two"/></div>}
 
 function Bg({scene}:{scene:Scene}){
   return <div className="background-host"><picture className="bg-layer bg-current"><source media="(max-width:700px)" srcSet={asset('/media/new-scenes/'+scene+'-mobile.webp')}/><img src={asset('/media/new-scenes/'+scene+'-desktop.webp')} alt=""/></picture><div className={'bg-tonal bg-'+scene}/></div>;
@@ -95,15 +114,15 @@ export default function App(){
 
   const change=useCallback((next:number,forcedDirection?:'forward'|'reverse')=>{
     const clamped=Math.min(scenes.length-1,Math.max(0,next));
-    if(clamped===index || Date.now()-cooldown.current<755)return;
+    if(clamped===index || Date.now()-cooldown.current<SCENE_LOCK_MS)return;
     setMotionDirection(forcedDirection || (clamped>index?'forward':'reverse'));
     setPrior(scenes[index]);
     setIndex(clamped);
     sum.current=0;cooldown.current=Date.now();
     if(clear.current)clearTimeout(clear.current);
-    clear.current=setTimeout(()=>setPrior(null),780);
+    clear.current=setTimeout(()=>setPrior(null),TRANSITION_SETTLE_MS);
   },[index]);
-  const step=useCallback((delta:number)=>{if(Date.now()-cooldown.current<755)return;change(index+delta)},[change,index]);
+  const step=useCallback((delta:number)=>{if(Date.now()-cooldown.current<SCENE_LOCK_MS)return;change(index+delta)},[change,index]);
   const share=useCallback(async()=>{
     const url=invitation.website.siteUrl || location.origin+location.pathname;
     try{
@@ -115,7 +134,7 @@ export default function App(){
   const beginInvitation=useCallback(()=>change(1),[change]);
   useEffect(()=>{if(!message)return;const t=setTimeout(()=>setMessage(''),2800);return()=>clearTimeout(t)},[message]);
 
-  useEffect(()=>{function wheel(e:WheelEvent){if((e.target as HTMLElement)?.closest('iframe,video'))return;e.preventDefault();if(Math.abs(e.deltaY)<3)return;sum.current+=e.deltaY;if(Math.abs(sum.current)>=90){const dir=sum.current>0?1:-1;sum.current=0;step(dir)}}function key(e:KeyboardEvent){if((e.target as HTMLElement)?.closest('input,textarea,iframe,video'))return;if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();step(1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}if(e.key==='Home'){e.preventDefault();change(0)}if(e.key==='End'){e.preventDefault();change(scenes.length-1)}}window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('keydown',key);return()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key)}} ,[step,change]);
+  useEffect(()=>{function wheel(e:WheelEvent){if((e.target as HTMLElement)?.closest('iframe,video'))return;e.preventDefault();if(Math.abs(e.deltaY)<3)return;sum.current+=e.deltaY;if(Math.abs(sum.current)>=WHEEL_TRIGGER){const dir=sum.current>0?1:-1;sum.current=0;step(dir)}}function key(e:KeyboardEvent){if((e.target as HTMLElement)?.closest('input,textarea,iframe,video'))return;if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();step(1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}if(e.key==='Home'){e.preventDefault();change(0)}if(e.key==='End'){e.preventDefault();change(scenes.length-1)}}window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('keydown',key);return()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key)}} ,[step,change]);
 
   const renderScene=useCallback((current:Scene)=>
     current==='arrival'?<Arrive next={beginInvitation}/>:
@@ -131,17 +150,17 @@ export default function App(){
   return <div className={'sangam-app motion-'+motionDirection+' active-'+scene} onTouchStart={e=>{if(e.touches.length===1)touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{const t=touch.current;touch.current=null;if(!t)return;const dy=t.y-e.changedTouches[0].clientY,dx=t.x-e.changedTouches[0].clientX;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.15)step(dy>0?1:-1)}}>
     <main className="reels-world" aria-label="Wedding invitation experience">
       {prior&&<section className={'reel-slide scene-'+prior+' reel-leaving'} key={'previous-'+prior} aria-hidden="true">
-        <Bg scene={prior}/>
+        <Bg scene={prior}/><Atmosphere/>
         <div className="cinema-stage"><div className="stage-inner">{previousElement}</div></div>
       </section>}
       <section className={'reel-slide scene-'+scene+' '+(prior?'reel-entering':'reel-settled')} key={scene}>
-        <Bg scene={scene}/>
+        <Bg scene={scene}/><Atmosphere/>
         <div className="cinema-stage"><div className="stage-inner">{element}</div>{index===0&&<span className="scroll-discovery" aria-hidden="true">SCROLL OR SWIPE UP <span>↑</span></span>}</div>
       </section>
     </main>
     <header className="topline"><button className="brand" onClick={()=>change(0)} title="Back to beginning"><img src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Raksha"/></button><span className="top-caption">A WEDDING INVITATION</span><div className="top-actions"><button className="sound-link" onClick={toggleMusic} aria-label={musicEnabled?'Mute wedding song':'Play wedding song from 20 seconds'}>{musicEnabled?'MUSIC ON':'MUSIC OFF'}</button><button className="share-link" onClick={share}>SHARE ↗</button></div></header>
     <nav className="chapter-nav" aria-label="Wedding invitation chapters"><button className="nav-arrow" disabled={index===0} onClick={()=>change(index-1)} aria-label="Previous chapter">‹</button><div className="chapter-items">{scenes.map((s,i)=><button key={s} onClick={()=>change(i)} className={scene===s?'selected':''} aria-label={'Go to '+titles[s]} aria-current={scene===s?'step':undefined}><Glyph type={s}/><span>{titles[s]}</span></button>)}</div><button className="nav-arrow" disabled={index===scenes.length-1} onClick={()=>change(index+1)} aria-label="Next chapter">›</button></nav>
-    {scene==='venue'&&<a className="alottt-credit" href="https://alottt.com" target="_blank" rel="noopener noreferrer"><span className="credit-line"></span><strong>DESIGNED BY <b>Alottt</b></strong><span className="credit-line"></span></a>}
+    {scene==='venue'&&<a className="alottt-credit" href="https://alottt.com" target="_blank" rel="noopener noreferrer"><span className="credit-line"></span><strong>AN INVITATION EXPERIENCE BY <b>Alottt</b><small>alottt.com ↗</small></strong><span className="credit-line"></span></a>}
     <BackgroundMusic enabled={musicEnabled}/>
     {message&&<div className="toast" role="status">{message}</div>}
   </div>;
