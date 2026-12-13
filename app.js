@@ -6,7 +6,6 @@ const names = c.groom+' & '+c.bride, place = c.venue+', '+c.city;
 const format = (date,long=false)=>new Date(date+'T12:00:00').toLocaleDateString('en-GB',{
   day:'numeric',month:'long',year:'numeric',weekday:long?'long':undefined
 });
-const scenes={haldi:['The morning light','Discover the Haldi thali','Turmeric, marigolds & blessings','24% 75%'],mehendi:['In the garden','Discover the henna tray','Henna & intricate patterns','67% 67%'],bangles:['An intimate tradition','Discover the heirloom bangles','Silk & traditional bangles','27% 75%'],sangeet:['As evening falls','Discover the musical setting','Strings, tabla & lantern light','76% 74%'],wedding:['The sacred mandap','Discover the wedding mandap','Sacred fire & golden temple lamps','50% 43%']};
 const directions = '<a class="action" href="'+c.maps+'" target="_blank" rel="noopener">Get directions ↗</a>';
 document.title = names+' | Wedding invitation';
 document.querySelectorAll('.names').forEach(n=>n.textContent=names);
@@ -17,7 +16,6 @@ $('article').innerHTML = `<p>Together with their families</p>
  <div><small>Wedding</small>${format(wedding.date)}</div></div>
  <a href="#venue">${place}</a>`;
 $('#date h2').textContent = format(wedding.date);
-$('#pull span').innerHTML='Pull to reveal our special day <small>'+format(wedding.date)+'</small>'; 
 const photo = $('.photo');
 
 photo.onerror=()=>{
@@ -30,19 +28,24 @@ photo.alt=c.photo?names:'Sunlight in the wedding courtyard';
 photo.style.objectPosition=c.position;
 
 for (const e of events) {
-  const art=scenes[e.id];
   const section = document.createElement('section');
   section.id=section.dataset.scene=e.id;
   section.className='event';
-  section.innerHTML=`<div class="scene-inspect"><button class="inspect" aria-pressed="false"><span class="lens" aria-hidden="true"></span><span>${art[1]}</span></button><span class="detail-note" aria-hidden="true">${art[2]}</span></div><div class="copy"><div class="chapter-kicker"><span>0${events.indexOf(e)+1} / 05</span><span>${art[0]}</span></div>${engraving(e.id)}<small>${e.subtitle}</small><h2>${e.title}</h2>
+  const title=e.title.split(' ').map((word,i)=>{
+    const parts=e.id==='sangeet'?[...word]:[word];
+    return parts.map((part,j)=>`<span style="--n:${i+j}">${part}</span>`).join('');
+  }).join(' ');
+  section.innerHTML=`<button class="look" aria-label="Explore ${e.title} scene">
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>Explore</button>
+    <div class="copy">${engraving(e.id)}<small>${e.subtitle}</small><h2 aria-label="${e.title}">${title}</h2>
     <time datetime="${e.date}">${format(e.date,true)}${e.start?' · '+e.start+(e.end?' – '+e.end:'')+' IST':''}</time>
     ${e.dress?'<p><i style="background:'+e.colour+'"></i> '+e.dress+'</p>':''}
     <p>${e.line}</p>${e===wedding?'<strong>'+place+'</strong>':''}
     <div class="actions"><button data-save="${e.id}">Add to calendar</button>${e===wedding?directions:''}</div></div>`;
-  section.style.setProperty('--focus-origin',art[3]);
+  const next=events[events.indexOf(e)+1];
+  section.querySelector('.copy').insertAdjacentHTML('beforeend',`<a class="next" href="#${next?.id||'venue'}">${next?.title||'The venue'} <span aria-hidden="true">↓</span></a>`);
+  section.querySelector('.look').onclick=()=>exploreScene(e);
   $('#venue').before(section);
-  const inspect=section.querySelector('.inspect');
-  inspect.onclick=()=>{const open=section.classList.toggle('inspect-open');inspect.setAttribute('aria-pressed',String(open));inspect.querySelector('span:last-child').textContent=open?'Return to the scene':art[1]};
 }
 $('.destination').innerHTML=`<small>The venue · ${c.city}</small><h2>${c.venue}</h2>
   <address>${c.address}</address><div class="actions">${directions}<button id="copy">Copy address</button>
@@ -50,7 +53,6 @@ $('.destination').innerHTML=`<small>The venue · ${c.city}</small><h2>${c.venue}
   <p>We can’t wait to celebrate with you.</p><a href="#invitation">↺　Return to beginning</a>`;
 const sections=[...document.querySelectorAll('section')];
 const labels=['Invitation','Save the date','The couple',...events.map(e=>e.title),'Venue'];
-const trail=document.createElement('div');trail.className='journey-trail';trail.innerHTML='<span id="chapter-count">01 / 09</span><span class="trail-line"><i></i></span><span id="chapter-name">Invitation</span>';trail.setAttribute('aria-hidden','true');$('header').after(trail);
 $('nav').innerHTML=sections.map((s,i)=>`<a href="#${s.id}"><span>0${i+1}</span>${labels[i]}</a>`).join('');
 
 const body=document.body, chapters=$('#chapters'), cover=$('#cover'), skip=$('#skip');
@@ -65,6 +67,20 @@ function setupSong(){
   const link=new URL(c.song);
   link.searchParams.set('t', c.startSeconds+'s');
   song.href=link.href;
+  const player=$('#player');
+  $('#player a').href=link.href;
+  $('#player button').onclick=()=>player.close();
+  player.onclose=()=>$('#player div').replaceChildren();
+  song.onclick=e=>{
+    if(!/^https?:$/.test(location.protocol))return;
+    e.preventDefault();
+    const frame=document.createElement('iframe');
+    frame.title='Our song';
+    frame.allow='autoplay; encrypted-media; fullscreen';
+    frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(link.searchParams.get('v'))+'?autoplay=1&playsinline=1&start='+Number(c.startSeconds);
+    player.showModal();
+    $('#player div').replaceChildren(frame);
+  };
   if(!c.audio) return ()=>{};
   const audio=new Audio();
   let manualPause=false, failed=false, fadeTimer, attempt=0;
@@ -142,6 +158,7 @@ function reveal(){
   finishDrag();
   if(parchment.classList.contains('unrolled'))return;
   parchment.classList.add('unrolled');
+  tick();
   $('.paper').inert=false;
   pull.setAttribute('aria-expanded','true');
   $('.paper button').focus({preventScroll:true});
@@ -165,6 +182,36 @@ pull.onpointerup=e=>{
 pull.onpointercancel=finishDrag;
 pull.onclick=reveal;
 
+// Native horizontal panning keeps the detail view responsive on touch screens.
+const gallery=$('#gallery'), pan=$('.pan'), detail=$('.pan img');
+$('#gallery button').onclick=()=>gallery.close();
+function exploreScene(event){
+  $('#sceneName').textContent=event.title;
+  const preview=$('#'+event.id+' picture img');
+  detail.src=preview.currentSrc||preview.src;
+  detail.alt=event.title+' · '+event.subtitle;
+  gallery.showModal();
+  const centre=()=>pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)*({haldi:.28,bangles:.26,mehendi:.74,sangeet:.76}[event.id]??.5);
+  centre();
+  const wide=new Image();
+  wide.src=asset('assets/'+event.id+'-desktop.webp');
+  wide.decode().then(()=>{
+    if(!gallery.open||gallery.dataset.scene!==event.id)return;
+    detail.src=wide.src;
+    centre();
+  }).catch(()=>{});
+  gallery.dataset.scene=event.id;
+}
+let grab;
+pan.onpointerdown=e=>{
+  if(e.pointerType!=='mouse')return;
+  pan.setPointerCapture(e.pointerId);
+  grab=e.clientX+pan.scrollLeft;
+};
+pan.onpointermove=e=>{if(grab!=null)pan.scrollLeft=grab-e.clientX};
+pan.onlostpointercapture=()=>grab=null;
+detail.draggable=false;
+
 // Every scene keeps its own crop and lighting. Defer the costly picture decode.
 const pending=new WeakMap();
 function prepare(section) {
@@ -182,7 +229,7 @@ function prepare(section) {
   const scene=document.createElement('div');
   scene.className='vista';
   scene.setAttribute('aria-hidden','true');
-  scene.innerHTML='<div class="window"><div class="scenery"><picture></picture>'+lighting(section.id)+'</div></div>';
+  scene.innerHTML='<div class="window"><div class="drift"><div class="scenery"><picture></picture>'+lighting(section.id)+'</div></div></div>';
   const picture=scene.querySelector('picture'), source=document.createElement('source'), image=new Image();
   const path='assets/'+section.dataset.scene;
   let done;
@@ -213,25 +260,23 @@ const nearby=new IntersectionObserver(entries=>{
     nearby.unobserve(entry.target);
     prepare(entry.target);
   }
-},{rootMargin:'125% 0px'});
+},{rootMargin:'75% 0px'});
 const stage=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
     target.classList.toggle('active',isIntersecting);
-    if(!isIntersecting&&target.classList.contains('inspect-open')){target.classList.remove('inspect-open');const b=target.querySelector('.inspect');b.setAttribute('aria-pressed','false');b.querySelector('span:last-child').textContent=scenes[target.id][1]}
   }
-},{rootMargin:'0px'});
+},{rootMargin:'10% 0px'});
 // Trigger the gold linework when the actual heading enters, even on short screens.
 const show=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
     if(isIntersecting)target.closest('section').classList.add('seen');
   }
-},{rootMargin:'0px 0px 2% 0px'});
-const currentChapter=new IntersectionObserver(entries=>{for(const {target,isIntersecting} of entries)if(isIntersecting){const i=sections.indexOf(target);$('#chapter-count').textContent=String(i+1).padStart(2,'0')+' / 09';$('#chapter-name').textContent=labels[i];trail.style.setProperty('--progress',(i+1)/sections.length);trail.dataset.chapter=target.id;if(sections[i+1])prepare(sections[i+1])}},{rootMargin:'-48% 0px -48% 0px'});
+},{rootMargin:'0px 0px -12% 0px'});
 prepare(intro);
-for(const s of sections){currentChapter.observe(s);
+for(const s of sections){
   nearby.observe(s);
   stage.observe(s);
-  show.observe(s.querySelector('.copy,figure,.scroll,.destination')||s);
+  show.observe(s.querySelector('.copy h2,figure,.scroll,.destination')||s);
 }
 document.onvisibilitychange=()=>body.classList.toggle('paused',document.hidden);
 
@@ -239,7 +284,7 @@ function unveil(instant=false,focus=true){
   if(cover.inert)return;
   body.classList.toggle('instant',instant);
   body.classList.add('opened');
-  if(scrollY<innerHeight&&!simple())prepare($('#couple'));
+  if(scrollY<innerHeight&&!simple())setTimeout(()=>prepare($('#couple')),850);
   cover.inert=true;
   $('article').inert=false;
   if(focus)$('article').focus({preventScroll:true});
@@ -248,9 +293,8 @@ cover.onclick=()=>unveil();
 skip.onclick=()=>unveil(true);
 
 let away=false;
-let lastReset=0;
 function resetJourney(focus=false){
-  lastReset=performance.now();away=false;
+  away=false;
   body.classList.remove('instant','opened');
   cover.inert=false;
   $('article').inert=true;
@@ -258,8 +302,8 @@ function resetJourney(focus=false){
   parchment.classList.remove('unrolled');
   pull.setAttribute('aria-expanded','false');
   $('.paper').inert=true;
-  for(const s of sections){s.classList.remove('seen','inspect-open');const b=s.querySelector('.inspect');if(b){b.setAttribute('aria-pressed','false');b.querySelector('span:last-child').textContent=scenes[s.id][1]}}
-  intro.classList.add('seen');trail.dataset.chapter='invitation';trail.style.setProperty('--progress',1/sections.length);$('#chapter-count').textContent='01 / 09';$('#chapter-name').textContent='Invitation';
+  for(const s of sections)s.classList.remove('seen');
+  intro.classList.add('seen');
   if(focus)cover.focus({preventScroll:true});
   restartSong();
 }
@@ -268,8 +312,7 @@ function setAddress(id){
   try {history.replaceState(null,'',current+(id?'#'+id:''))} catch {}
 }
 function onScroll(){
-  if(performance.now()-lastReset<150)return;
-  if(scrollY>innerHeight*.58){
+  if(scrollY>innerHeight*.38){
     away=true;
     if(!cover.inert)unveil(true,false);
   } else if(away&&scrollY<=3){
@@ -289,11 +332,41 @@ $('#menu').onclick=()=>{
   chapters.showModal();
 };
 chapters.onclick=e=>{if(e.target===chapters||e.target.closest('.close'))chapters.close()};
+let journey=0;
 function visit(section){
-  if(chapters.open)chapters.close();const home=section===intro;prepare(section);setAddress(home?'':section.id);
-  if(home){window.scrollTo({top:0,behavior:'instant'});resetJourney(true);return}
-  away=true;unveil(true,false);const distance=Math.abs(section.getBoundingClientRect().top);
-  section.scrollIntoView({behavior:!simple()&&distance<innerHeight*1.25?'smooth':'instant',block:'start'});section.tabIndex=-1;section.focus({preventScroll:true});
+  const number=++journey;
+  prepare(section);
+  if(chapters.open)chapters.close();
+  const home=section===intro;
+  const commit=()=>{
+    if(number!==journey)return;
+    setAddress(home?'':section.id);
+    section.scrollIntoView({behavior:'instant',block:'start'});
+    if(home)resetJourney(true);
+    else {
+      away=true;
+      unveil(true,false);
+      section.tabIndex=-1;
+      section.focus({preventScroll:true});
+    }
+  };
+  const distance=Math.abs(section.getBoundingClientRect().top);
+  if(simple()||distance<8){commit();return}
+  if(!home && distance<=innerHeight*1.25){
+    setAddress(section.id);
+    section.scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  const transition=()=>{
+    if(number!==journey)return;
+    commit();
+    const veil=$('.veil');
+    veil.getAnimations().forEach(animation=>animation.cancel());
+    veil.animate([{opacity:.55},{opacity:0}],{duration:340,easing:'ease-out'});
+  };
+  // Don't queue a long scroll through unrelated chapters on a distant jump.
+  if((home||section.querySelector('.vista.ready')))transition();
+  else Promise.race([prepare(section),new Promise(r=>setTimeout(r,150))]).then(transition);
 }
 $('#replay').onclick=()=>visit(intro);
 document.addEventListener('click',e=>{
@@ -311,8 +384,19 @@ if(linked&&linked!==intro){
 }
 
 const midnight=Date.parse(wedding.date+'T00:00:00+05:30');
-const clock=$('#clock');clock.innerHTML=['Days','Hours','Minutes','Seconds'].map(label=>'<div><span>00</span><small>'+label+'</small></div>').join('');const digits=[...clock.querySelectorAll('span')];
-function tick(){const t=Math.ceil((midnight-Date.now())/1000);if(t<=0){clock.textContent=t>-86400?'Today is our wedding day!':'Thank you for celebrating with us.';$('#date p').hidden=true;return}const values=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60];digits.forEach((node,i)=>{const value=String(values[i]).padStart(2,'0');if(node.textContent!==value)node.textContent=value});setTimeout(tick,1000-Date.now()%1000)}tick();
+function tick(){
+  const t=Math.ceil((midnight-Date.now())/1000);
+  if(t<=0){
+    $('#clock').textContent=t>-86400?'Today is our wedding day!':'Thank you for celebrating with us.';
+    $('#date p').hidden=true;
+    return;
+  }
+  if(!document.hidden && (!$('#clock').children.length || parchment.classList.contains('unrolled'))) $('#clock').innerHTML=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60]
+    .map((v,i)=>'<div>'+String(v).padStart(2,'0')+'<small>'+['Days','Hours','Minutes','Seconds'][i]+'</small></div>').join('');
+  clearTimeout(clockTimer);clockTimer=setTimeout(tick,1000);
+}
+let clockTimer;
+tick();
 
 function calendar(id){
   const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
@@ -365,3 +449,26 @@ $('#share').onclick=async()=>{
   copy(url||text+' '+c.maps,url?'Invitation link copied':'Invitation details copied');
 };
 
+
+// Tilt only the object under the pointer. Vertical touch movement remains native.
+for(const node of [$('.book'),$('figure')]){
+  let bounds,draw=0;
+  function settle(){
+    cancelAnimationFrame(draw);
+    node.style.removeProperty('transform');
+    node.classList.remove('handling');
+    bounds=null;
+  }
+  node.addEventListener('pointerenter',()=>{bounds=node.getBoundingClientRect()});
+  node.addEventListener('pointermove',event=>{
+    if(simple()||!event.isPrimary||!bounds||(node.contains(cover)&&cover.inert))return;
+    const x=(event.clientX-bounds.left)/bounds.width-.5;
+    const y=(event.clientY-bounds.top)/bounds.height-.5;
+    cancelAnimationFrame(draw);
+    draw=requestAnimationFrame(()=>{
+      node.classList.add('handling');
+      node.style.transform=`perspective(1300px) rotateY(${x*9}deg) rotateX(${-y*7}deg)`;
+    });
+  },{passive:true});
+  for(const type of ['pointercancel','pointerleave','pointerup','click'])node.addEventListener(type,settle);
+}
