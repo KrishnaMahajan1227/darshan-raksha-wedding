@@ -7,16 +7,18 @@ const invitation = {
   photo:"assets/couple.jpg", position:"50% 45%", siteUrl:"",
   audio:"assets/audio/song.mp3", localStartSeconds:20, // Example path "assets/audio/song.mp3". Use 0 for a trimmed track.
   song:"https://music.youtube.com/watch?v=xOieuWZmhYc", startSeconds:20,
+  // Seconds to linger on each chapter. The venue stays open.
+  autoplay:true, timing:{doors:4.2,invitation:6.6,letter:10,date:8,couple:8,haldi:8,mehendi:8,bangles:8,sangeet:8,wedding:10},
   events:[
     {id:"haldi", title:"Haldi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"Bring your blessings and leave with a little haldi on your hands."},
+     line:"A little turmeric on our cheeks, a little on yours, and laughter all around."},
     {id:"mehendi", title:"Mehendi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"Stay for the stories we’ll share while the henna dries."},
+     line:"While the henna dries, there’s time for the stories only our families can tell."},
     {id:"bangles", title:"Bangle Ceremony", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"Join our families as Raksha slips on her wedding bangles."},
+     line:"A blessing for Raksha with every bangle, a little music with every turn of her wrist."},
     {id:"sangeet", title:"Sangeet", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"We’ve saved a place for you on the dance floor."},
+     line:"We’ve saved you a spot right beside us on the dance floor."},
     {id:"wedding", title:"The Wedding", date:"2027-02-22", start:"", end:"", dress:"", colour:"",
-     line:"Please bless us as we take our vows by the sacred fire."}
+     line:"As we make our promises by the sacred fire, we’d love to look up and see you there."}
   ]
 };
