@@ -1,98 +1,44 @@
-# Sacred Sangam Atelier · Darshan & Raksha
+# Darshan & Raksha · The Courtyard
 
-A bespoke, one-viewport React + TypeScript wedding invitation for **Darshan & Raksha**. All five celebrations have independent scene artwork, typography, and transition styling. The event list is the **only navigation system** (one chapter strip). There is **no RSVP**.
+The invitation is a static website. Its source files are the deployable version. All visuals, fonts and the included instrumental are local. The invitation ends at the venue, with a single Alottt credit.
 
-## Dates and location
+## Preview
 
-- **21 February 2027:** Haldi, Mehendi, Bangle Ceremony, Sangeet.
-- **22 February 2027:** The Wedding.
-- **Venue:** The Tamarind Tree, Bengaluru, India.
-- **Timings:** deliberately empty — the site displays “Time to be announced.” Calendar downloads remain available as **all-day placeholders** on the correct dates. Once start and end times are provided, they become accurately timed calendar entries.
+Extract the ZIP and open index.html in a current browser. For a local server, run `python -m http.server 8000` in this folder and open http://localhost:8000/. No npm install, database or build command is required.
 
-## Run on Windows / VS Code
+Tap the doors to enter, or choose Skip opening. Scroll at your own pace. Pull or tap the tassel to unroll the wedding date. The top-right menu opens a list of chapters. The top-left monogram and the return link at the venue replay the invitation. Scrolling to the very top after leaving the entrance also resets the gates, paper and music position. Deliberately pausing the music keeps it paused through replay.
 
-The ZIP includes a **precompiled static preview** so it can be opened without an npm install.
+## Personalise before you share
 
-1. Extract the entire project ZIP into a new folder.
-2. Double-click `PREVIEW_NO_INSTALL.bat`, or run `node scripts/serve.mjs` in VS Code.
-3. Visit `http://localhost:4173/` and leave that terminal open.
+The separate Darshan_Raksha_Courtyard_Personalise.html utility creates a new deployable ZIP from this edition. Open it in a browser to add one shared portrait, a permitted song or both. It works offline. Check the crop in the frame. Select the music start time, then download the ZIP. The selected files are copied as supplied, so choose web-sized copies with any private metadata removed. The utility starts with the original settings each time. Make manual edits to the resulting ZIP after using it.
 
-To develop using React + TypeScript / Vite:
+For changes by hand, edit config.js in a text editor.
 
-```powershell
-npm install
-npm run dev
-```
+- The first four celebrations are on Sunday 21 February 2027. The wedding is on Monday 22 February 2027. No start times or dress codes were confirmed. Each calendar download uses an all-day entry until you set a time. The countdown runs to the start of 22 February in Asia/Kolkata.
+- Set each event's start and end as 24-hour Indian local times in HH:MM format. Use an end time later on the same date. Fill dress and colour together if a dress code is confirmed. Keep the event IDs and order unchanged. Use trusted plain text for the copy.
+- The swing with two flower garlands stands in for the final portrait. To replace it, put one joint portrait inside assets/photos/ and set `photo` to its path, for example `"assets/photos/together.jpg"`. Create the folder if needed. A vertical composition around 4:5, with space above both heads, fits best. Adjust `position` to control the crop. Keep the swing file as the fallback.
+- The wedding chapter and the venue use the supplied Google Maps link. Directions leave the invitation. A hosted invitation shares the current page without the chapter fragment. Set `siteUrl` to the full public HTTPS address to override it. A local preview shares the wedding details and map when a public URL is absent.
+- The combined calendar includes all five ceremonies. The wedding contains the venue and the map. Individual celebrations only include their own details. If you change names or dates, also check the static description in index.html.
 
-Visit `http://localhost:5173/`.
+## Audio
 
-Production:
+This edition uses a short original instrumental, courtyard.mp3, unless you exported a personalised version with your own track. It attempts playback on load and tries again on interaction where a gesture is required. The sound control pauses or resumes the loop. Music playback depends on the browser, device and format.
 
-```powershell
-npm run check
-npm run build
-npm run preview
-```
+The supplied YouTube Music track is available through “Our song on YouTube Music” in the menu with a 20-second start hint. Opening it pauses the local music. The destination app decides whether to honour that hint. There is no embedded video player. If the local audio fails to play because the source is missing or unsupported, a song link replaces its control.
 
-The Vite production build requires npm packages installed locally. The included static preview was transpiled separately with an offline React compatibility adapter.
-
-## Edit wedding information
-
-Only edit **`src/config/invitation.ts`** for most changes. It contains:
-
-- `couple.brideName`, `couple.groomName`, family details and image paths.
-- `wedding.weddingDate`, `wedding.weddingStartTime`, `wedding.weddingEndTime`, venue/address/Maps URL.
-- `events[]` — each ceremony's date, title, time, venue, dress code and notes.
-- `media.bridePhoto`, `media.groomPhoto`, `media.coupleFilm`, `media.coupleFilmPoster`.
-- `media.coupleYoutubeWatchUrl` — paste a normal `https://www.youtube.com/watch?v=...` or `https://youtu.be/...` URL.
-- `website.siteUrl` — put your final **HTTPS** public URL here to generate an absolute Open Graph URL.
-
-**Video:** When a YouTube URL is configured, the *Our Film* scene embeds the video using `youtube-nocookie.com`. Alternatively add `public/media/couple/prewedding.mp4` and set `media.coupleFilm` to `/media/couple/prewedding.mp4`. If both are set, YouTube takes priority. Until a real video exists, a deliberate visual placeholder is shown, not an imaginary video. The couple film does not autoplay.
-
-**Photos:** Your supplied bride and groom JPEGs are included unchanged at `public/media/couple/bride.jpg` and `groom.jpg`. CSS `object-position` focal points are configurable; the original JPEG bytes are not modified.
-
-**Calendar:** All five invitations can be saved now, without invented timings. Until times are set, exports use an all-day event with “Time to be announced” in its description. When valid start and end times are added, downloads use actual Asia/Kolkata ceremony times. The final Venue screen also offers “Add to calendar” for all five events.
-
-**Maps:** The provided Google Maps search link is present. Confirm final venue address/directions independently with the venue before guest sharing.
-
-## Art direction & media
-
-- `public/media/new-scenes/` has **20 optimized WebP backgrounds** (10 chapters × desktop/portrait).
-- `assets/source-visuals/` preserves the main scene art sources used for output, including user-supplied temple stills.
-- `src/styles.css` contains the editorial layouts, scene palette and mobile styles. No persistent full-page card overlay or repeated event-navigation sidebar.
-- Stage artwork is **illustrative/venue-inspired**, not a verified photograph of The Tamarind Tree. The venue scene says this explicitly.
-- The experience works using native HTML/CSS transitions without requiring heavy scrubbed video loops.
-- The media-generation helper is optional; the ready-made assets are already included and the website does not require Python.
-
-## Sharing on WhatsApp
-
-Once hosted, configure `website.siteUrl` as your actual HTTPS URL, then rebuild. The build runs `scripts/generate-meta.mjs` and writes static Open Graph tags plus `public/og-image.jpg`. WhatsApp may cache previews; share a link with a version query like `?v=2` after an update. The generic URL is the same for everyone.
+To change the audio by hand, put your authorised MP3 or AAC-encoded M4A in assets/audio/. Set `audio` to its relative path and `localStartSeconds` to 20 for the preferred start or 0 for pre-trimmed audio. Remove unused tracks from the folder before publishing. A guest can download any public asset you host.
 
 ## Deployment
 
-Upload the contents of the separate **static deployment ZIP** to Cloudflare Pages or Netlify, or deploy the Vite `dist` directory after `npm run build`. Configure the public site URL before the final build for share-preview metadata.
+1. Extract the website ZIP. Keep index.html, style.css, the four JavaScript files and the assets directory together, preserving their names and case.
+2. On Netlify, use the extracted directory as the site folder. On Vercel, choose a static project and serve this folder directly with no build command. On conventional hosting, copy the same contents into the intended web directory. The Markdown documents can stay private.
+3. Open the HTTPS address in a new tab and on a phone. Check the preferred song, opening, portrait crop, dates, directions, downloads and share link. Keep the separate preview, walkthrough and personalisation page off the guest site.
 
-## Quality assurance & caveats
+## Files
 
-Actual Chromium screenshots were rendered with an in-memory test harness because this hosted testing environment prevents browser URL navigation to localhost. Source/content checks and the offline static compiler pass. This is useful evidence for component rendering and responsive layout, **not proof of a real-device performance benchmark**. The normal Vite production build and physical iOS/Android testing were not completed here due environment limitations. Review on your own devices before sending the invitation broadly.
-
-Artifacts and checks are in `reports/` and `screenshots/`. No RSVP or attendance tracking is implemented.
-
-
-## Latest targeted update — Bangles, Sangeet, Place labels and music
-
-- **Bangles & Sangeet:** only these two desktop/portrait backgrounds were replaced with single full-frame scene images. The rest of the site's approved artwork and wording remain unchanged.
-- **Place:** hidden on the Haldi, Mehendi, Bangle Ceremony and Sangeet invitations. It remains on the main family invitation, Wedding invitation and final Venue scene. Wedding directions and Venue directions remain.
-- **Music:** the existing header Music button opens a *visible* YouTube player linked to `media.backgroundSongYoutubeUrl`, starting at `media.backgroundSongStartSeconds` (20 seconds). The old local ambient soundtrack is no longer used.
-- **Autoplay limitation:** browsers commonly block audible autoplay without a guest gesture. YouTube also requires that embedded players remain visible, so there is no hidden audio-only YouTube player. Guests can press **MUSIC ▷** to play, or use the “Listen on YouTube” link if embedding is restricted. Actual third-party YouTube availability depends on the video's permissions and connection.
-- **Responsive:** on narrow screens the existing bottom navigation scrolls to center the selected event. There is no second event navigation.
-- **Testing:** `reports/targeted-qa.json` contains 62 passing in-memory Chromium checks across 360, 390, 768, 1440 and 1920 pixel viewport widths, including calendar export and music-player visibility. This is not a real-device guarantee or proof of YouTube stream playback.
-
-## Atelier edition update — enlarged folio and one couple photograph
-
-- The main invitation still uses the **same scalloped-folio.svg artwork** and silhouette. The folio now fills much more of the available screen, with larger editorial typography and an adaptive internal text grid.
-- The Couple chapter uses **one editorial heirloom portrait frame** instead of separate bride and groom portraits. The placeholder is intentional.
-- When your shared couple portrait is ready, copy it into `public/media/couple/together.jpg` and set `media.togetherPhoto:'/media/couple/together.jpg'` in `src/config/invitation.ts`. The placeholder will be replaced automatically. For a 2:3 or 4:5 portrait, keep the faces close to the center and edit `media.photoFocalPoints.together` if necessary.
-- No RSVP feature, no additional video chapter, and no duplicate centered logo were added. Alottt stays at the very bottom of the Venue chapter.
-
-Run `npm install && npm run build` for the standard production build after you have working npm access. `dist/` also includes an updated offline preview in this ZIP. Browser visual validation was attempted but could not be completed in this execution environment; test on your actual devices before publishing.
+- index.html and style.css define the page, stationery artwork, perspective doors and responsive layouts.
+- config.js holds the editable invitation data.
+- details.js draws the engraving, ceremony marks and points of light.
+- invitation.js renders the copy, music, countdown, parchment, calendar and share actions.
+- journey.js controls responsive image loading, chapter navigation, motion and replay.
+- ASSET_CREDITS.md records sources and artwork status. TEST_REPORT.md records the release checks and their limits.
