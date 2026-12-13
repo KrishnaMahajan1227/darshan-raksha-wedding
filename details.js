@@ -12,32 +12,6 @@ function device(id){
   return `<svg class="device" viewBox="0 0 60 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2">${marks[id]}</svg>`;
 }
 
-// Custom double ogee with a chased rim and hand-drawn lotus finial.
-function arch(){
-  const frame="M200 19 C219 51 259 43 275 74 Q374 72 376 168 V453 Q356 455 354 477 H46 Q44 455 24 453 V168 Q26 72 125 74 C141 43 181 51 200 19Z";
-  const petal='M0 0 Q-14 -9 0 -27 Q14 -9 0 0Z';
-  const fan=Array.from({length:7},(_,n)=>`<path d="${petal}" transform="rotate(${(n-3)*24})"/>`).join('');
-  return `<svg viewBox="0 0 400 510" aria-hidden="true">
-   <defs>
-    <linearGradient id="metal" x1="0" y1=".14" x2=".95" y2="1">
-      <stop stop-color="#896031"/><stop offset=".14" stop-color="#fff2bb"/><stop offset=".4" stop-color="#c99852"/><stop offset=".55" stop-color="#ffefbf"/><stop offset=".82" stop-color="#b0772e"/><stop offset="1" stop-color="#fae3a6"/>
-    </linearGradient>
-    <clipPath id="aperture" clipPathUnits="objectBoundingBox"><path d="${frame}" transform="scale(.0025 .001960784)"/></clipPath>
-   </defs>
-   <g fill="none" stroke="url(#metal)">
-    <path d="${frame}" stroke="#28190b" stroke-width="18"/>
-    <path d="${frame}" stroke-width="16"/>
-    <path d="${frame}" stroke-width="11" stroke="#67401d"/>
-    <path d="${frame}" stroke-width="9"/>
-    <path d="${frame}" stroke-width="6" stroke="#855421"/>
-    <path d="${frame}" stroke-width="3.4" stroke-dasharray=".1 5.2" stroke-linecap="round" stroke="#ffe3a3"/>
-    <path d="M40 486H360M47 492H353M28 466Q32 475 25 483Q11 476 20 470M372 466Q368 475 375 483Q389 476 380 470" stroke-width="2"/>
-    <path d="M12 170Q15 59 121 62Q162 33 168 37M388 170Q385 59 279 62Q238 33 232 37" stroke-width="1.5"/>
-    <g fill="#48200f" stroke="#dbaf68" stroke-width="1.3" transform="translate(200 31)">${fan}</g>
-    <g fill="#48200f" stroke="#dbaf68" transform="translate(200 481) scale(.78 -.78)">${fan}</g>
-   </g>
-  </svg>`;
-}
 function lights(id){
   const points={
     invitation:[[24,61,12],[75,61,11],[11,64,12],[90,64,13]],
@@ -47,4 +21,38 @@ function lights(id){
     wedding:[[50,47,16],[29,42,7],[71,42,7]]
   };
   return (points[id]||[]).map(([x,y,r],i)=>`<i style="left:${x}%;top:${y}%;width:${r}%;--i:${i}"></i>`).join('');
+}
+
+// A lobed miniature painting mount with a rope edge and ruby lotus settings.
+function arch(){
+ const rim='M200 27 Q236 5 275 40 Q329 27 344 78 Q385 85 381 136 L381 394 Q382 432 346 438 Q340 477 291 467 Q252 505 200 481 Q148 505 109 467 Q60 477 54 438 Q18 432 19 394 L19 136 Q15 85 56 78 Q71 27 125 40 Q164 5 200 27Z';
+ const flower=Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0 -3 Q-8 -11 0 -19 Q8 -11 0 -3Z" fill="url(#alloy)" stroke="#59310d" stroke-width=".6"/>`).join('');
+ return `<svg viewBox="0 0 400 510">
+ <defs><clipPath id="aperture" clipPathUnits="objectBoundingBox"><path d="${rim}" transform="scale(.0025 .001960784)"/></clipPath>
+ <linearGradient id="alloy" x2=".72" y2="1"><stop stop-color="#91612e"/><stop offset=".22" stop-color="#fff5c9"/><stop offset=".39" stop-color="#ae6c23"/><stop offset=".55" stop-color="#ffdf83"/><stop offset=".8" stop-color="#a46420"/><stop offset="1" stop-color="#fff3bd"/></linearGradient>
+ <radialGradient id="ruby" cx=".3" cy=".25" r=".75"><stop stop-color="#ffe2cb"/><stop offset=".25" stop-color="#bd3031"/><stop offset="1" stop-color="#40051a"/></radialGradient>
+ <g id="jewel">${flower}<circle r="6" stroke="#ffdf98" stroke-width="2" fill="url(#ruby)"/></g></defs>
+ <g fill="none"><path d="${rim}" stroke="#210803" stroke-width="22"/><path d="${rim}" stroke="url(#alloy)" stroke-width="20"/><path d="${rim}" stroke="#532410" stroke-width="13"/><path d="${rim}" stroke="url(#alloy)" stroke-width="11"/><path d="${rim}" stroke="#462414" stroke-width="7"/><path d="${rim}" stroke="url(#alloy)" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6"/></g>
+ <use href="#jewel" x="200" y="24"/><use href="#jewel" x="200" y="484"/>
+ ${[[55,78],[345,78],[54,438],[346,438],[19,260],[381,260]].map(([x,y])=>`<use href="#jewel" transform="translate(${x} ${y}) scale(.74)"/>`).join('')}</svg>`;
+}
+function knocker(i){
+ const gold='brass'+i;
+ return `<svg class="knocker" viewBox="0 0 64 92"><defs><linearGradient id="${gold}" x2=".32" y2="1"><stop stop-color="#89612b"/><stop offset=".28" stop-color="#fff1aa"/><stop offset=".56" stop-color="#b17938"/><stop offset=".85" stop-color="#edc779"/><stop offset="1" stop-color="#693510"/></linearGradient></defs>
+ <g fill="url(#${gold})" stroke="#50220c">${Array.from({length:16},(_,j)=>`<path transform="rotate(${22.5*j} 32 32)" d="M32 32Q20 14 32 3Q44 14 32 32"/>`).join('')}
+ <circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="11"/>
+ <circle cx="32" cy="59" r="22" fill="none" stroke-width="9"/><circle cx="32" cy="59" r="22" fill="none" stroke="url(#${gold})" stroke-width="7"/><rect x="24" y="26" width="16" height="17" rx="6"/></g></svg>`;
+}
+
+// A guest's touch plays the ornament in place in the scene.
+function ritualArt(id){
+ const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+ const designs={
+ haldi:()=>repeat(22,i=>`<g transform="rotate(${i*137.5} 100 100)"><path style="--d:${i*28}ms" d="M99 98q-7 -7 0 -12q8 5 0 12" fill="url(#petal)"/></g>`),
+ mehendi:()=>repeat(12,i=>`<g transform="rotate(${i*30} 100 100)"><path pathLength="1" d="M100 100Q78 76 100 47Q122 76 100 100M100 64Q88 78 100 84Q109 75 100 64M100 46Q85 34 100 22Q115 34 100 46M100 35V16M86 56Q79 52 81 43Q89 46 86 56Z" fill="none" stroke="#ffdf98" stroke-width="1.4"/><circle cx="100" cy="12" r="2" fill="#ffdf98"/></g>`),
+ bangles:()=>repeat(3,i=>`<g style="--d:${i*130}ms;--x:${(i-1)*40}px" fill="none"><circle cx="100" cy="100" r="49" stroke="#713708" stroke-width="9"/><circle cx="100" cy="100" r="49" stroke="#ffd587" stroke-width="7"/><circle cx="100" cy="100" r="49" stroke="${['#9e2130','#ae7822','#085237'][i]}" stroke-width="4" stroke-dasharray="5 3"/></g>`),
+ sangeet:()=>repeat(14,i=>`<g transform="translate(${9+i*14} 0)"><g style="--d:${i*85}ms"><circle cx="0" cy="${90+30*Math.sin(i)}" r="19" fill="url(#halo)"/><circle cy="${90+30*Math.sin(i)}" r="2" fill="#fff7db"/></g></g>`),
+ wedding:()=>`<circle cx="100" cy="85" r="88" fill="url(#halo)"/><path d="M100 103Q72 93 100 43C96 65 135 88 100 103" fill="url(#petal)"/><path d="M100 102Q89 95 100 72Q114 95 100 102" fill="#fffbd3"/><path d="M44 106H156Q100 170 44 106M92 136Q100 144 76 151H124Q100 144 108 136" fill="url(#petal)" stroke="#ffedbc"/>`
+ };
+ return `<svg class="offering" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="petal" x2=".4" y2="1"><stop stop-color="#fffaca"/><stop offset=".42" stop-color="#ffcb43"/><stop offset="1" stop-color="#ac4811"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffefad"/><stop offset=".26" stop-color="#ffa62c" stop-opacity=".74"/><stop offset="1" stop-color="#ed7000" stop-opacity="0"/></radialGradient></defs>${designs[id]()}</svg>`;
 }

@@ -33,6 +33,7 @@ $('.ivory').innerHTML=`<p>Together with their families</p>
  <a href="#venue">${place}</a>`;
 $('#date h2').textContent=format(wedding.date);
 $('.engraving').innerHTML=arch();
+document.querySelectorAll('.wing').forEach((w,i)=>w.innerHTML=knocker(i));
 const photo=$('.photo');
 function portrait(){
  if(photo.getAttribute('src'))return;
@@ -143,6 +144,7 @@ function finishDrag(){
   parchment.style.removeProperty('--pull');
 }
 function reveal(){
+  lock(1090);
   finishDrag();
   if(parchment.classList.contains('unrolled'))return;
   parchment.classList.add('unrolled');
@@ -234,3 +236,8 @@ $('#share').onclick=async()=>{
   copy(url||text+' '+c.maps,url?'Invitation link copied':'Invitation details copied');
 };
 
+for(const group of document.querySelectorAll('.ivory,.event .content,.destination,.date-text,footer')){
+ [...group.children].forEach((el,i)=>el.style.setProperty('--delay',Math.min(470,70+i*95)+'ms'));
+}
+$('figcaption').style.setProperty('--delay','330ms');
+$('#couple p').style.setProperty('--delay','470ms');

@@ -1,10 +1,9 @@
-# Royal invitation QA
-Headless Chromium 131.0.6778.0 on Linux with Playwright and a local static HTTP server. No physical phone, Safari, Firefox, WhatsApp browser or public deployment was tested.
+# Courtyard verification
 
-- Inspected chapter screenshots at 390×844 and 1366×768. Rechecked all five event scenes in the standalone mobile preview after layout adjustments. The preview loaded local images and returned to the cover.
-- Checked document width and bounds of headings, dates, buttons and action groups at 320×568, 360×740, 375×812, 390×844, 430×932, 768×1024, 1024×768, 1366×768, 1440×900 and 1920×1080. No horizontal overflow detected for the supplied copy.
-- Tested touch emulation for opening, skip, chapter menu, parchment tap, Explore and logo reset. Tested pointer drag for the tassel. Verified a horizontally scrollable wedding panorama, Escape to close, reduced motion with zero active animations, and reset after returning to the top. Replaced a full-page transition that delayed replay and retested.
-- Downloaded six ICS files. The complete calendar contained five events and each ceremony file contained one. Calendar app import was not tested. Verified both direction hrefs, address clipboard contents and share fallback URL. Native device share and external navigation were not exercised.
-- Verified the YouTube iframe URL, 20-second start and external fallback with the embed request stubbed. External playback was not tested. A temporary seekable 25-second silent WAV reached 21 seconds after opening, faded to volume 0.8 and paused/resumed. A simulated non-seekable response started at zero. Invalid audio restored Our song. No recording is distributed.
-- One cold mobile run at 390×844 with CDP 4× CPU slowdown, 100 ms latency and 4 Mbps down / 1.2 Mbps up recorded about 533 KB in resource transfers excluding the HTML document, LCP 793 ms and initial layout shifts totalling 0.0038. Two startup long tasks took 100 and 139 ms. Maximum observed event duration was 56 ms. This is not field INP.
-- A scripted 10.8 s forward/reverse scroll yielded 647 animation frame intervals, two above 25 ms, maximum 33.4 ms. No additional long tasks recorded. These callback intervals cannot measure every missed display refresh. Five rapid jumps settled on the last requested chapter. No uncaught page errors or broken local requests observed in normal tests.
+Tested in headless Chromium 131 on Linux with Playwright. Static HTTP and local file checks. Physical phones, iOS Safari, WhatsApp, live hosting, native share and calendar-app imports were not tested.
+
+- Inspected entrance, landing, ivory invitation, date reveal, portrait, five ceremonies and venue screenshots at 390×844 and 1366×768 during development. Checked the final scene effects with emulated touch at 390×844.
+- Checked heading width and ceremony control bounds at 320×568, 360×740, 375×812, 390×844, 430×932, 768×1024, 1024×768, 1366×768, 1440×900 and 1920×1080 in reduced motion. No tested collisions flagged.
+- Tapped the doors and advanced during the invitation reveal. The invitation remained active and the date appeared afterwards. Tapped the tassel, advanced through the portrait, triggered all five ceremony effects and returned from the venue. Verified closed doors and rolled parchment.
+- The supplied MP3 reported 331.39 seconds duration. In the local browser test its playback clock advanced from 21.67 to 36.74 seconds through the chapters and returned to 20.68 after replay. This checks playback state, not physical speaker output. Autoplay and accurate seeking depend on the browser and host.
+- Inspected the downloaded Haldi ICS all-day entry for 21 February 2027. No JavaScript exceptions observed in the journey test.
