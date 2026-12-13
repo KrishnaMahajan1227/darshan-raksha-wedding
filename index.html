@@ -13,11 +13,11 @@
 <script defer src="config.js"></script>
 <script defer src="details.js"></script>
 <script defer src="invitation.js"></script>
+<script defer src="atmosphere.js"></script>
 <script defer src="journey.js"></script>
 </head>
 <body class="warming">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="down" viewBox="0 0 20 32"><path d="M10 1v27M3 21l7 8 7-8"/></symbol>
   <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v5m8-5v5M4 11h16m-8 2v5m-2.5-2.5h5"/></symbol>
   <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/></symbol>
@@ -28,7 +28,9 @@
 <header>
   <a class="mark" href="#invitation" aria-label="Return to the beginning"><img src="assets/darshan-raksha-mark.webp" alt=""></a>
   <div class="tools">
-    <button id="skip">Skip opening</button>
+    <button id="flow" aria-label="Pause automatic chapters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5V19M16 5V19"/><path class="play" d="M6 4L19 12L6 20Z"/></svg>
+    </button>
     <button id="music" class="tune" aria-label="Play music" hidden>
       <svg viewBox="0 0 24 24" class="note" aria-hidden="true"><path d="M9 16V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="17.3" rx="3" ry="2.35"/><ellipse cx="17" cy="14.9" rx="3" ry="2.35"/></svg>
       <span aria-hidden="true" class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="sr" id="musicLabel">Play music</span>
@@ -45,13 +47,10 @@
     <div class="more"><a id="track" target="_blank" rel="noopener">Our song on YouTube Music ↗</a><button id="replay">Replay invitation</button></div>
   </div>
 </dialog>
-<main>
+<main aria-label="Wedding invitation">
   <section id="invitation" data-name="The entrance" aria-label="The wedding of Darshan and Raksha">
     <div class="content landing" inert>
-      <small class="where"></small>
-      <h1 class="names"></h1>
-      <p class="when"></p>
-      <a href="#letter" id="begin">The invitation <svg aria-hidden="true"><use href="#down"/></svg></a>
+      <h1>Some days are meant<br>to be shared.</h1>
     </div>
     <button id="cover" aria-label="Open Darshan and Raksha’s invitation">
       <span class="portal" aria-hidden="true">
@@ -63,7 +62,6 @@
         <small>The wedding of</small>
         <span class="signature"></span>
         <span class="cover-date"></span>
-        <span class="enter">Tap to open the doors</span>
       </span>
     </button>
   </section>
@@ -82,7 +80,7 @@
         </div>
         <div class="roller"><div class="rod"></div>
           <button id="pull" aria-label="Pull or tap to reveal our wedding date" aria-controls="parchment" aria-expanded="false">
-            <i></i><span>Pull to reveal our special day</span>
+            <i></i>
           </button>
         </div>
       </div>
@@ -94,15 +92,14 @@
         <div class="portrait"><img class="photo" alt=""><div class="engraving" aria-hidden="true"></div></div>
         <figcaption><span class="names"></span></figcaption>
       </figure>
-      <p>It would mean so much to us<br>to have you by our side.</p>
+      <p>We’ve pictured this day so often.<br>You’ve always been in it.</p>
     </div>
   </section>
   <section id="venue" data-name="The venue" aria-label="The venue">
     <div class="content destination"></div>
-    <footer><p>We can’t wait to celebrate with you.</p><a href="https://alottt.com" target="_blank" rel="noopener">Designed by Alottt <span>alottt.com</span><svg aria-hidden="true"><use href="#ne"/></svg></a></footer>
+    <footer><p>We can’t wait to see you there.</p><a href="https://alottt.com" target="_blank" rel="noopener">Designed by Alottt <span>alottt.com</span><svg aria-hidden="true"><use href="#ne"/></svg></a></footer>
   </section>
 </main>
-<div class="turn"><button id="back" aria-label="Previous chapter">↑</button><button id="forward"></button></div>
 <output role="status"></output>
 <noscript>Please enable JavaScript to open the invitation.</noscript>
 </body>

@@ -13,7 +13,7 @@ const range=events[0].date.slice(0,7)===wedding.date.slice(0,7)
  : format(events[0].date)+' – '+format(wedding.date);
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const directions=`<a class="action line" href="${c.maps}" target="_blank" rel="noopener">Get directions${icon('ne')}</a>`;
-const body=document.body,chapters=$('#contents'),cover=$('#cover'),skip=$('#skip');
+const body=document.body,chapters=$('#contents'),cover=$('#cover');
 const pull=$('#pull'),parchment=$('.scroll'), intro=$('#invitation');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(navigator.hardwareConcurrency<=2||navigator.connection?.saveData)body.classList.add('light');
@@ -23,11 +23,9 @@ document.title=names+' · Wedding invitation';
 document.querySelectorAll('.names,#contents-title').forEach(el=>el.textContent=names);
 $('.signature').innerHTML=`<span>${c.groom}</span><i>&amp;</i><span>${c.bride}</span>`;
 $('.cover-date').textContent=range;
-$('.when').textContent=range;
-$('.where').textContent=place;
 $('.ivory').innerHTML=`<p>Together with their families</p>
  <h2>${c.groom} <i>&amp;</i> ${c.bride}</h2>
- <p>invite you to join them<br>in celebrating their marriage.</p>
+ <p>request the joy of your company<br>at their wedding.</p>
  <div class="dates"><div><small>Celebrations</small>${format(events[0].date)}</div>
  <div><small>Wedding</small>${format(wedding.date)}</div></div>
  <a href="#venue">${place}</a>`;
@@ -51,7 +49,6 @@ for(const e of events){
     e===wedding?e.title.replace('The ','<em>The</em> '):e.title;
  const when=format(e.date,true).replace(' ',' · ')+(e.start?' · '+e.start+(e.end?' – '+e.end:'')+' IST':'');
  s.innerHTML=`<div class="content">
-  <div class="ritual">${device(e.id)}</div>
   <h2 id="${e.id}Title">${title}</h2>
   <time datetime="${e.date}">${when}</time>
   <p>${e.line}</p>
@@ -128,7 +125,7 @@ function setupSong(){
  document.addEventListener('touchend',e=>{
    if(!e.target.closest('.tune,#track'))play();
  },{passive:true});
- audio.volume=.08;audio.preload='none';audio.src=asset(c.audio);play();
+ audio.volume=.08;audio.preload='metadata';audio.src=asset(c.audio);play();
  return ()=>{
    if(unavailable)return;
    rewind();
@@ -144,13 +141,13 @@ function finishDrag(){
   parchment.style.removeProperty('--pull');
 }
 function reveal(){
-  lock(1090);
+
   finishDrag();
   if(parchment.classList.contains('unrolled'))return;
   parchment.classList.add('unrolled');
   $('.paper').inert=false;
   pull.setAttribute('aria-expanded','true');
-  $('.paper button').focus({preventScroll:true});
+  if(document.activeElement===pull)$('.paper button').focus({preventScroll:true});
 }
 pull.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
@@ -236,8 +233,10 @@ $('#share').onclick=async()=>{
   copy(url||text+' '+c.maps,url?'Invitation link copied':'Invitation details copied');
 };
 
+// The delay is set on each element, never on a container that blocks its controls.
 for(const group of document.querySelectorAll('.ivory,.event .content,.destination,.date-text,footer')){
- [...group.children].forEach((el,i)=>el.style.setProperty('--delay',Math.min(470,70+i*95)+'ms'));
+ const introDelay=group.matches('.ivory')?680:group.matches('footer')?1300:group.matches('.date-text')?160:320;
+ [...group.children].forEach((el,i)=>el.style.setProperty('--delay',introDelay+i*165+'ms'));
 }
-$('figcaption').style.setProperty('--delay','330ms');
-$('#couple p').style.setProperty('--delay','470ms');
+$('figcaption').style.setProperty('--delay','770ms');
+$('#couple p').style.setProperty('--delay','1010ms');
