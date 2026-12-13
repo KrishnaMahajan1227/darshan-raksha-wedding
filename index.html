@@ -1,99 +1,109 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Darshan &amp; Raksha | A wedding invitation</title>
-  <meta name="theme-color" content="#370911">
-  <link rel="icon" href="assets/darshan-raksha-mark.webp">
-  <link rel="preload" href="assets/folio.webp" as="image" fetchpriority="high">
-  <link rel="preload" as="image" media="(orientation:portrait)" href="assets/arrival-mobile.webp">
-  <link rel="preload" as="image" media="(orientation:landscape)" href="assets/arrival-desktop.webp">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="config.js"></script>
-  <script defer src="ornaments.js"></script>
-  <script defer src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#35090c">
+<meta name="description" content="Join Darshan and Raksha for their wedding celebrations on 21 and 22 February 2027 at The Tamarind Tree, Bengaluru.">
+<title>Darshan &amp; Raksha · The wedding invitation</title>
+<link rel="icon" href="assets/darshan-raksha-mark.webp">
+<link rel="preload" as="image" media="(orientation: portrait)" href="assets/gates.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(orientation: landscape)" href="assets/gates-wide.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="details.js"></script>
+<script defer src="invitation.js"></script>
+<script defer src="journey.js"></script>
 </head>
-<body>
+<body class="warming">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 20 32"><path d="M10 1v27M3 21l7 8 7-8"/></symbol>
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v5m8-5v5M4 11h16m-8 2v5m-2.5-2.5h5"/></symbol>
+  <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/></symbol>
+  <symbol id="reprise" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></symbol>
+  <symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M6 12H4v9h16v-9h-2"/></symbol>
+</svg>
+<div class="stage" aria-hidden="true"></div>
 <header>
-  <a href="#invitation" class="mark" aria-label="Replay invitation from the beginning"><img src="assets/darshan-raksha-mark.webp" alt=""></a>
-  <a class="tune" id="song" href="#" target="_blank" rel="noopener" aria-label="Open our song in YouTube Music">
-    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 17V6l12-3v11M8 9l12-3"/><ellipse cx="5" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="14" rx="3" ry="2.5"/></svg>Our song
-  </a>
-  <button class="tune" id="music" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicLabel">Play music</span></button>
-  <button id="menu" aria-haspopup="dialog" aria-controls="chapters">Chapters <span></span></button>
-  <button id="skip">Skip opening <span aria-hidden="true">→</span></button>
+  <a class="mark" href="#invitation" aria-label="Return to the beginning"><img src="assets/darshan-raksha-mark.webp" alt=""></a>
+  <div class="tools">
+    <button id="skip">Skip opening</button>
+    <button id="music" class="tune" aria-label="Play music" hidden>
+      <svg viewBox="0 0 24 24" class="note" aria-hidden="true"><path d="M9 16V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="17.3" rx="3" ry="2.35"/><ellipse cx="17" cy="14.9" rx="3" ry="2.35"/></svg>
+      <span aria-hidden="true" class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="sr" id="musicLabel">Play music</span>
+    </button>
+    <a id="song" class="tune" target="_blank" rel="noopener" aria-label="Our song on YouTube Music" hidden>Our song ↗</a>
+    <button id="menu" aria-label="Invitation menu" aria-haspopup="dialog" aria-controls="contents"><span></span></button>
+  </div>
 </header>
-<dialog id="chapters" aria-labelledby="toc">
-  <button class="close" aria-label="Close chapters">×</button>
-  <small id="toc">The wedding chapters</small>
-  <nav></nav>
-  <button id="replay">↺　Replay invitation</button>
+<dialog id="contents" aria-labelledby="contents-title">
+  <div class="menu-in">
+    <button class="close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+    <small id="contents-title">Darshan &amp; Raksha</small>
+    <nav aria-label="Invitation chapters"></nav>
+    <div class="more"><a id="track" target="_blank" rel="noopener">Our song on YouTube Music ↗</a><button id="replay">Replay invitation</button></div>
+  </div>
 </dialog>
-<dialog id="gallery" aria-labelledby="sceneName">
-  <div class="pan" tabindex="0" aria-label="Pan across the scene"><img alt=""></div>
-  <button class="close" aria-label="Close scene">×</button>
-  <div class="caption"><small>Drag to explore</small><h2 id="sceneName"></h2></div>
-</dialog>
-<dialog id="player" aria-label="Our song">
-  <button class="close" aria-label="Close player">×</button>
-  <div></div><a target="_blank" rel="noopener">Open in YouTube Music ↗</a>
-</dialog>
-<div class="veil" aria-hidden="true"></div>
 <main>
-  <div class="prologue">
-  <div class="hall" aria-hidden="true"></div>
-  <section id="invitation" data-scene="arrival">
-    <div class="book">
-      <article tabindex="-1" inert></article>
-      <button id="cover">
-        <span class="front">
-          <small>The wedding of</small>
-          <img src="assets/darshan-raksha-mark.webp" alt="">
-          <span class="names"></span>
-          <span class="foil"></span>
-          <span class="tap">Tap to unveil the invitation</span>
-        </span>
-        <span class="reverse" aria-hidden="true"></span>
-      </button>
+  <section id="invitation" data-name="The entrance" aria-label="The wedding of Darshan and Raksha">
+    <div class="content landing" inert>
+      <small class="where"></small>
+      <h1 class="names"></h1>
+      <p class="when"></p>
+      <a href="#letter" id="begin">The invitation <svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
-    <a href="#date" id="explore">Save the date <span aria-hidden="true">↓</span></a>
+    <button id="cover" aria-label="Open Darshan and Raksha’s invitation">
+      <span class="portal" aria-hidden="true">
+        <span class="jamb left"></span><span class="wing left"></span>
+        <span class="wing right"></span><span class="jamb right"></span>
+      </span>
+      <span class="lettering" aria-hidden="true">
+        <img class="crest" src="assets/darshan-raksha-mark.webp" alt="">
+        <small>The wedding of</small>
+        <span class="signature"></span>
+        <span class="cover-date"></span>
+        <span class="enter">Tap to open the doors</span>
+      </span>
+    </button>
   </section>
-  <section id="date" aria-label="Save the date">
-    <div class="scroll">
-      <div class="rod"></div>
-      <div class="paper" id="parchment" inert>
-        <div class="parchmentText">
-          <small>Save the date</small><h2></h2>
-          <p>Until our wedding day</p><div id="clock" role="timer"></div>
-          <button data-save="all">Add all events to calendar</button>
+  <section id="letter" data-name="Our invitation" aria-label="Invitation">
+    <div class="content"><article class="ivory"></article></div>
+  </section>
+  <section id="date" data-name="Save the date" aria-label="Save the date">
+    <div class="content">
+      <div class="scroll">
+        <div class="rod"></div>
+        <div class="paper" id="parchment" inert>
+          <div class="date-text"><small>Save the date</small><h2></h2>
+            <p>Until our wedding day</p><div id="clock" role="timer"></div>
+            <button class="line" data-save="all">Save both dates</button>
+          </div>
+        </div>
+        <div class="roller"><div class="rod"></div>
+          <button id="pull" aria-label="Pull or tap to reveal our wedding date" aria-controls="parchment" aria-expanded="false">
+            <i></i><span>Pull to reveal our special day</span>
+          </button>
         </div>
       </div>
-      <div class="roller">
-        <div class="rod"></div>
-        <button id="pull" aria-controls="parchment" aria-expanded="false"><i></i><span>Pull to reveal our special day</span></button>
-      </div>
     </div>
   </section>
-  </div>
-  <section id="couple" data-scene="couple">
-    <figure>
-      <img class="photo" alt=""><img class="frame" alt="">
-      <figcaption class="names"></figcaption>
-    </figure>
-    <div class="letter">
-      <small>The couple</small><h2>Two families,<br><em>one beginning.</em></h2>
-      <p>Of all the things we look forward to, seeing you there is one of the sweetest.</p>
+  <section id="couple" data-name="Darshan &amp; Raksha" aria-label="Darshan and Raksha">
+    <div class="content">
+      <figure>
+        <div class="portrait"><img class="photo" alt=""><div class="engraving" aria-hidden="true"></div></div>
+        <figcaption><span class="names"></span></figcaption>
+      </figure>
+      <p>It would mean so much to us<br>to have you by our side.</p>
     </div>
   </section>
-  <section id="venue" data-scene="venue">
-    <div class="destination"></div>
-    <footer><a href="https://alottt.com" target="_blank" rel="noopener">
-      <small>A bespoke invitation experience</small>Designed by Alottt <span>alottt.com ↗</span>
-    </a></footer>
+  <section id="venue" data-name="The venue" aria-label="The venue">
+    <div class="content destination"></div>
+    <footer><p>We can’t wait to celebrate with you.</p><a href="https://alottt.com" target="_blank" rel="noopener">Designed by Alottt <span>alottt.com</span><svg aria-hidden="true"><use href="#ne"/></svg></a></footer>
   </section>
 </main>
+<div class="turn"><button id="back" aria-label="Previous chapter">↑</button><button id="forward"></button></div>
 <output role="status"></output>
-<noscript>Enable JavaScript to open the invitation.</noscript>
+<noscript>Please enable JavaScript to open the invitation.</noscript>
 </body>
 </html>
