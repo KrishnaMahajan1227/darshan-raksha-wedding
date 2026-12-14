@@ -23,7 +23,9 @@ const release=hash.digest('hex').slice(0,16);
 const prefix='releases/'+release+'/';
 const resolver='const asset = path => path;';
 if(!read('invitation.js').includes(resolver))throw Error('Media resolver missing.');
-const result=html.replace(/(src|href)="([^"]+)"/g,(all,attr,file)=>{
+// File previews embed mask images. Hosted pages can fetch them independently.
+const hosted=html.replace('<link rel="stylesheet" href="local.css">','<link rel="preload" href="assets/fonts/Pinyon.woff2" as="font" type="font/woff2" crossorigin>');
+const result=hosted.replace(/(src|href|srcset)="([^"]+)"/g,(all,attr,file)=>{
   if(file.startsWith('#')||file.startsWith('https:'))return all;
   if(!manifest.includes(file))throw Error('Not in publish.json: '+file);
   return attr+'="'+prefix+file+'"';

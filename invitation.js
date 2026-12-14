@@ -19,13 +19,16 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2||navigator.connection?.saveData)body.classList.add('economy');
 const simple=()=>reduced.matches;
 
+$('.landing h1').textContent=c.venue;
+$('.landing .city').textContent=c.city;
 document.title=names+' · Wedding invitation';
 document.querySelectorAll('.names,#contents-title').forEach(el=>el.textContent=names);
 $('.signature').innerHTML=`<span>${c.groom}</span><i>&amp;</i><span>${c.bride}</span>`;
 $('.cover-date').textContent=range;
-$('.ivory').innerHTML=`<p>Together with their families</p>
+$('.cover-place').textContent=c.city;
+$('.ivory').innerHTML=`<p>With the blessings of their families</p>
  <h2>${c.groom} <i>&amp;</i> ${c.bride}</h2>
- <p>request the joy of your company<br>at their wedding.</p>
+ <p>invite you to be there<br>when they say their vows.</p>
  <div class="dates"><div><small>Celebrations</small>${format(events[0].date)}</div>
  <div><small>Wedding</small>${format(wedding.date)}</div></div>
  <a href="#venue">${place}</a>`;
@@ -40,17 +43,27 @@ function portrait(){
  photo.src=asset(c.photo||'assets/swing.webp');
 }
 
+// One schedule drives the visible text, the menu and calendar downloads.
+function clockLabel(time){
+ const [hour,minute]=time.split(':');
+ return (+hour%12||12)+':'+minute+(+hour<12?' AM':' PM');
+}
 for(const e of events){
+ const valid=value=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+ if(!valid(e.start))e.start='';
+ if(!e.start||!valid(e.end)||e.end===e.start)e.end='';
  const s=document.createElement('section');
  s.id=e.id;s.dataset.name=e.title;s.className='event';
  s.setAttribute('aria-labelledby',e.id+'Title');
  const title=e.id==='bangles'?e.title.replace(' Ceremony',' <em>Ceremony</em>'):
     e===wedding?e.title.replace('The ','<em>The</em> '):e.title;
- const when=format(e.date,true).replace(' ',' · ')+(e.start?' · '+e.start+(e.end?' – '+e.end:'')+' IST':'');
+ const when=format(e.date,true).replace(' ',' · ');
+ const hours=e.start?clockLabel(e.start)+(e.end?' – '+clockLabel(e.end):'')+' IST':c.pendingTime;
+ const starts=e.date+(e.start?'T'+e.start+':00+05:30':'');
  s.innerHTML=`<div class="content">
-  <small class="prelude">${e.prelude}</small>
+  <small class="prelude ruling">${e.prelude}</small>
   <h2 id="${e.id}Title">${title}</h2>
-  <time datetime="${e.date}">${when}</time>
+  <time datetime="${starts}">${when}<span class="hour">${hours}</span></time>
   <p>${e.line}</p>
   ${e.dress?'<span class="dress"><i style="background:'+e.colour+'"></i>'+e.dress+'</span>':''}
   ${e===wedding?'<strong>'+place+'</strong>':''}
@@ -58,7 +71,7 @@ for(const e of events){
  </div>`;
  $('#venue').before(s);
 }
-$('.destination').innerHTML=`<small>The venue · ${c.city}</small>
+$('.destination').innerHTML=`<small>See you in ${c.city}</small>
 <h2>${c.venue.replace(' Tree','<br><em>Tree</em>')}</h2>
 <address>${c.address}</address>
 <div class="location">${directions}<button id="copy" class="line">${icon('copyIcon')}Copy address</button></div>
@@ -66,7 +79,7 @@ $('.destination').innerHTML=`<small>The venue · ${c.city}</small>
 <a href="#invitation" class="return">${icon('reprise')}Replay invitation</a>`;
 document.querySelectorAll('[data-save]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon('calendar')));
 const sections=[...document.querySelectorAll('main section')];
-$('nav').innerHTML=sections.map(s=>{const e=events.find(v=>v.id===s.id);return `<a href="#${s.id}">${s.dataset.name}${e?'<small>'+day(e.date)+' '+new Date(e.date+'T12:00:00').toLocaleDateString('en-GB',{month:'short'})+'</small>':icon('ne')}</a>`}).join('');
+$('nav').innerHTML=sections.map(s=>{const e=events.find(v=>v.id===s.id);return `<a href="#${s.id}">${s.dataset.name}${e?'<small>'+day(e.date)+' '+new Date(e.date+'T12:00:00').toLocaleDateString('en-GB',{month:'short'})+(e.start?'<br>'+clockLabel(e.start):'')+'</small>':icon('ne')}</a>`}).join('');
 
 // Use one native audio element. A pause is a persistent choice for this visit.
 function setupSong(){
@@ -194,9 +207,9 @@ function calendar(id){
     lines.push('BEGIN:VEVENT','UID:'+e.date+'-'+e.id+'-darshan-raksha@alottt.com',
       'DTSTAMP:'+stamp(new Date()),'SUMMARY:'+escape(names+' — '+e.title));
     if(e.start){
-      const utc=time=>stamp(new Date(e.date+'T'+time+':00+05:30'));
+      const utc=(time,extra=0)=>stamp(new Date(Date.parse(e.date+'T'+time+':00+05:30')+extra));
       lines.push('DTSTART:'+utc(e.start));
-      if(e.end>e.start)lines.push('DTEND:'+utc(e.end));
+      if(e.end)lines.push('DTEND:'+utc(e.end,e.end<e.start?86400000:0));
     }else{
       lines.push('DTSTART;VALUE=DATE:'+e.date.replaceAll('-',''),
         'DTEND;VALUE=DATE:'+stamp(new Date(Date.parse(e.date)+86400000)).slice(0,8));
@@ -239,7 +252,7 @@ $('#share').onclick=async()=>{
 
 // The delay is set on each element, never on a container that blocks its controls.
 for(const group of document.querySelectorAll('.ivory,.event .content,.destination,.date-text,footer')){
- const introDelay=group.matches('.ivory')?680:group.matches('footer')?1140:group.matches('.date-text')?130:215;
+ const introDelay=group.matches('.ivory')?680:group.matches('footer')?1140:group.matches('.date-text')?130:group.classList.contains('content')?380:215;
  [...group.children].forEach((el,i)=>el.style.setProperty('--delay',introDelay+i*140+'ms'));
 }
 $('figcaption').style.setProperty('--delay','770ms');

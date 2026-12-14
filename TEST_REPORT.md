@@ -1,35 +1,29 @@
-# Invitation checks · Courtyard Nocturne 3.0
+# Darshan & Raksha · The Painted Courtyard 6.0
 
-The production release ID for this archive is `b275785d19678694`. Tests used Node 24.24.0 and headless Chromium 131.0.6778.0 with Playwright on Linux. This is a local test with simulated screen sizes. A physical phone, Safari, mobile in-app browsers and the public Vercel domain were not tested.
+The local checks used Node.js 24.24.0 and Chromium 131.0.6778.0 with Playwright on Linux. Tests used emulated screen sizes. Physical phones, Safari, embedded messaging browsers and the production domain remain unverified.
 
-## Rendering and interaction
+## Website and assets
 
-- Visually inspected the opening, temple, invitation, date, portrait, five events and closing at 390×844 and 1366×768. Checked the secondary event photos and the wedding in landscape. Corrected a double image of the altar and separated the wedding copy from the fire on short landscape screens.
-- Measured chapter height, horizontal overflow, headings and action rows at 320×568, 360×740, 375×667, 375×812, 390×844, 430×932, 768×1024, 844×390, 1024×768, 1366×768, 1440×900 and 1920×1080. The final checks with the supplied content and default text sizes found no chapter overflow. Larger accessibility text may require scrolling.
-- Played a full automatic journey through to the venue at 390×844. The last chapter remained open. The companion video is a screen recording of this run with the supplied music mixed in from its configured cue. Small scheduling and particle-count adjustments followed the recording. The HTML preview uses the final code.
-- Tested opening tap, rapid successive touch swipes during a reveal, reverse swipe, chapter menu, automatic pause, replay, keyboard navigation, reduced motion and date reveal. Two early swipes queued one move. The date showed four countdown units. Checked forward and reverse wheel navigation through all sections in manual reduced-motion mode. Checked a direct wedding link both on load and when the same tab was already open.
-- Verified downloads of all five individual calendars and one combined calendar with five VEVENT entries. Times remain unspecified, so the entries use all-day dates. Checked the Google Maps URL, clipboard address, clipboard link, native share payload using a simulated share handler and the Alottt link target. No messages were sent and no external route was navigated.
-- Confirmed the original photo and MP3 match the supplied bytes. When audible autoplay was blocked, the first tap started playback near 20 seconds. Checked music pause, resume, replay and the external fallback link with a deliberately missing MP3. The song was not timed through a full 331-second loop.
-- Opened the portable HTML from disk, activated sound and verified the portrait, all main images and all five secondary event images. No normal-path JavaScript exceptions were reported in the completed browser checks.
+The build validated 37 published files, the HTML entry point, script syntax, local paper masks and CSS assets. The supplied photo and recording have the same SHA-256 hashes as in the previous package.
 
-## Timing measurements
+The production site, the raw index.html and the separate portable HTML each displayed the opening illustration and Haldi painting. The source-only stylesheet embeds the paper masks to support local file origins. The standalone HTML loaded both cover sizes, the original photo, the music and all scene images.
 
-One paired opening test compared the root invitation in the supplied src.zip with the revised motion system before final preloading adjustments. The simulated phone used a 390×844 viewport, 4× CPU slowdown, 100 ms latency and 4 Mbps download. Automatic advances were paused for repeatability. Measurements cover 5.5 seconds from the opening trigger. Long tasks are browser main-thread observations, and frame gaps are intervals between animation callbacks.
+Applying the new source to a copy of the original project with its older React dist folder produced a byte-identical output directory. A simulated commit appeared in version.json. A CSS change generated a new release ID. The project was tested locally. No Git push or production deployment was performed.
 
-| Observation | Original | Revised |
-| --- | ---: | ---: |
-| Main-thread long tasks | 22 | 6 |
-| Sum of long tasks | 4,032 ms | 418 ms |
-| 95th percentile frame interval | 333 ms | 83 ms |
-| Largest frame interval | 600 ms | 150 ms |
-| Intervals longer than 50 ms | 27 | 24 |
+## Guest experience
 
-In a separate run without CPU throttling the revised opening had no main-thread long tasks over the sampled interval, with 9 frame intervals over 50 ms. This is one run. Host load and software rendering affect the results.
+The automatic walkthrough at 390 × 844 reached the venue in about 74 seconds. Every checkpoint showed a single active section. Replay restored the swing, lettering and configured music cue. Two early swipe requests queued a single chapter. Touch input, wheel, menu, keyboard, replay, pause, scroll reveal and the countdown were checked. Reduced motion started in manual mode and reported zero running animations.
 
-In the final unthrottled 6.3-second transition samples, Haldi had 9 intervals over 50 ms, with a maximum of 183 ms. Sangeet had 14, with a maximum of 200 ms. Both reached the second image. The site avoids the previous continuous full-screen canvas draw loop, warms the next chapter and reduces effects on constrained devices. Slowdowns are still possible during decoding, scene changes or screen recording. These samples do not establish a guaranteed frame rate on any phone.
+The song played at the configured 20-second cue in an autoplay-enabled browser. With autoplay blocked, the first tap started playback. The audio control paused and resumed music. A simulated missing recording activated the external song link.
 
-## Build and deployment
+The preview film is a 25 fps browser rendering of the portrait layout with the original recording mixed from that cue. Its countdown reflects the capture date. Animation pacing on the website depends on the device and the browser.
 
-The production build generated a release-specific URL for all 48 files in publish.json. The source page, two stylesheets and five scripts passed the local build checks. Running npm ci and npm test on a copy of the uploaded project with the ZIP contents overlaid produced the same output tree as a clean build. The old dist/index.html still existed outside the published tree. A simulated commit environment variable reached version.json, and a change to the lighting CSS produced a different release ID.
+## Layout checks
 
-No Git push or public deployment was made. A live domain, branch configuration, build logs and actual CDN responses were unavailable. See README.md to compare the deployed release and shared URL.
+Section height, title position, action placement and page width were checked with the default text scale at 320 × 568, 360 × 740, 375 × 667, 375 × 812, 390 × 844, 430 × 932, 768 × 1024, 844 × 390, 1024 × 768, 1366 × 768, 1440 × 900 and 1920 × 1080. These layouts passed. Enlarged text or extra copy may require scrolling.
+
+## Dates, calendar and sharing
+
+The five time fields remain blank and display “Time to follow”. Each individual calendar file had one entry. The combined file contained all five date-only entries. A temporary configuration tested specific times, including midnight, events without an end time and an overnight finish. The downloaded calendar correctly converted those times to UTC and handled the date change. Sample times are excluded from the published schedule.
+
+Checked the venue links, copied address, shared invitation URL, native share payload with a simulated share handler, direct wedding link, designer credit and menu. No invitations were sent.

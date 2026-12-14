@@ -8,17 +8,20 @@ const invitation = {
   audio:"assets/audio/song.mp3", localStartSeconds:20, // Example path "assets/audio/song.mp3". Use 0 for a trimmed track.
   song:"https://music.youtube.com/watch?v=xOieuWZmhYc", startSeconds:20,
   // Seconds to linger on each chapter. The venue stays open.
-  autoplay:true, timing:{doors:4.2,invitation:6.2,letter:9,date:7,couple:8.5,haldi:8.8,mehendi:8.8,bangles:8.8,sangeet:10,wedding:11},
+  autoplay:true, timing:{opening:6.7,invitation:5.8,letter:6.9,date:6.8,couple:6.4,haldi:7.4,mehendi:7.4,bangles:7.4,sangeet:8.1,wedding:9.2},
+  // Leave start and end empty until confirmed. Example only: start:"16:30", end:"18:00".
+  // Enter India time in 24-hour HH:MM. End is optional. An earlier end is the next morning.
+  pendingTime:"Time to follow",
   events:[
-    {id:"haldi", prelude:"A golden beginning", title:"Haldi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"A little turmeric on our cheeks, a little on yours, and laughter all around."},
-    {id:"mehendi", prelude:"Love in every line", title:"Mehendi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"Somewhere in the patterns on Raksha’s palms, Darshan’s name is waiting to be found."},
-    {id:"bangles", prelude:"A circle of blessings", title:"Bangle Ceremony", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"Come sit beside Raksha as the first bangles slip onto her wrists."},
-    {id:"sangeet", prelude:"An evening in rhythm", title:"Sangeet", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"When the tabla begins, save us a dance. We’ll be looking for you under the lights."},
-    {id:"wedding", prelude:"Our sacred vows", title:"The Wedding", date:"2027-02-22", start:"", end:"", dress:"", colour:"",
-     line:"As we make our promises by the sacred fire, we’d love to look up and see you there."}
+    {id:"haldi", prelude:"A little mischief", title:"Haldi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+     line:"A little on his cheek. A little on hers. The rest is anyone’s guess."},
+    {id:"mehendi", prelude:"A hidden name", title:"Mehendi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+     line:"Somewhere in those little vines is his name. She won’t give him a hint."},
+    {id:"bangles", prelude:"Green glass & gold", title:"Bangle Ceremony", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+     line:"He slips on the first green bangle. She lifts her wrist to hear it sing."},
+    {id:"sangeet", prelude:"Under the lights", title:"Sangeet", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+     line:"“Just one song,” they said. Then the music started."},
+    {id:"wedding", prelude:"Reshimgath", title:"The Wedding", date:"2027-02-22", start:"", end:"", dress:"", colour:"",
+     line:"As we take each other’s hands, we’d love to look up and see you there."}
   ]
 };

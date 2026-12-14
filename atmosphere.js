@@ -1,17 +1,9 @@
 'use strict';
-// Scene coordinates are relative to the actual photograph. All moving elements
+// Scene coordinates are relative to the painted scene. All moving elements
 // use opacity and transforms. The browser schedules motion without a JS draw loop.
 function createAtmosphere(){
  const landscape=matchMedia('(orientation: landscape)');
  let current=null;
- const lamps=[
-   [[.109,.53,.27],[.16,.61,.11],[.37,.639,.14],[.61,.631,.14],[.021,.881,.26],[.95,.744,.09]],
-   [[.376,.085,.18],[.819,.156,.27],[.753,.148,.11],[.503,.24,.085],[.303,.218,.09],[.466,.672,.11],[.79,.306,.08]]
- ];
- const gems=[
-   [[.313,.614],[.355,.66],[.31,.744],[.377,.605],[.447,.621],[.51,.622],[.605,.616],[.765,.605],[.82,.65],[.828,.737]],
-   [[.225,.733],[.291,.703],[.317,.73],[.356,.743],[.407,.714],[.441,.842],[.281,.866],[.178,.797]]
- ];
  function stop(){
    current=null;
  }
@@ -54,48 +46,44 @@ function createAtmosphere(){
        petal.style.backgroundPosition=`${-56*(tile%16)}px ${-56*Math.floor(tile/16)}px`;
      }
    }
+   // These positions are in the painted plate, independent of the crop.
    if(id==='haldi'){
-     petals(wide?39:28,[2,3,2,2,3]);
-     spot('warmth',wide?.26:.6,wide?.75:.61,.58,-1,6);
-     spot('jewel',wide?.338:.62,wide?.79:.534,.07,1.4,4.6);
+     petals(wide?21:16,[2,3,2,2,3]);
+     spot('sunlight',.58,.08,.42,-1,5);
    }else if(id==='invitation'){
-     petals(wide?16:11,[0,0,1,0]);
-     spot('sunlight',.11,.17,.5,-2,9);
-     for(let j=0;j<4;j++)spot('reflection',.5,.67+j*.038,.18+j*.035,-.7*j,3.8);
+     petals(wide?8:6,[0,1,0,1]);
+     spot('sunlight',wide?.83:.76,wide?.16:.23,.31,-2,7);
    }else if(id==='mehendi'){
-     // Sunshine through leaves follows the direction of the silk and the fingers.
-     const x=wide?.72:.43,y=wide?.5:.22;
-     for(let i=0;i<6;i++)spot('shade',x+random()*.42-.2,y+random()*.27-.13,.16+random()*.16,-i*.7,5+i*.4);
-     spot('jewel',wide?.796:.81,wide?.41:.147,.055,1,6);
-     dust(9,'pollen');
+     spot('shade',.5,.37,.33,-2,6); spot('shade',.18,.6,.38,-3,7);
+     petals(5,[0,0,1]);
    }else if(id==='bangles'){
-     gems[+wide].forEach(([x,y],i)=>spot('jewel',x,y,wide?.04:.066,.28+i*.33,5.7));
-     spot('silk',wide?.27:.51,wide?.77:.68,.23,.15,6.4);
-     if(wide)spot('candle',.28,.35,.1,-.1,1.9);
+     [[.365,.636],[.504,.671],[.626,.73],[.817,.353]].forEach(([x,y],i)=>spot('jewel',x,y,.058,.64+i*.45,5));
+     spot('warmth',.85,.13,.31,-.7,4);
    }else if(id==='sangeet'){
-     lamps[+wide].forEach(([x,y,r],i)=>spot('candle',x,y,r,-.4*i,2.6+i*.2));
-     const festoon=wide?[.475,.86,.38,.38,.055]:[.144,.984,.535,.51,.065];
-     const [a,b,h,k,sag]=festoon;
-     for(let i=0;i<13;i+=economical?3:1){
-       const u=i/12;
-       spot('lamp',a+(b-a)*u,h*(1-u)+k*u+4*sag*u*(1-u),wide?.03:.055,i*.12,4);
-     }
-     dust(wide?11:7,'bokeh');dust(wide?17:10,'spark');
+     const candles=[[.12,.12],[.215,.118],[.31,.108],[.47,.068],[.57,.048],[.69,.071],[.801,.098],[.929,.07],[.833,.228],[.09,.26]];
+     for(let i=0;i<candles.length;i+=economical?2:1)spot('lamp',...candles[i],.092,-i*.24,3.45);
+     dust(7,'spark');
    }else if(id==='wedding'){
-     const x=.503,y=wide?.539:.474;
-     spot('candle hearth',x,y,wide?.117:.22,-.4,1.32);
-     spot('flame',x,y,wide?.015:.027,-.25,.93);
-     for(const dx of [-1,1])spot('candle',.5+dx*(wide?.276:.217),wide?.46:.42,.075,-dx,1.8);
-     petals(wide?18:13,[0,0,0,2]);
+     spot('candle',.51,.78,.35,-.2,1.72);spot('flame',.484,.787,.025,-.1,1.3);
+     spot('sunlight',.54,.17,.36,-.7,7);
+     petals(wide?12:9,[0,0,0,2]);
    }else if(id==='venue'){
-     spot('sunlight',wide?.56:.56,.155,.63,-2,9);
-     dust(12,'pollen');
-     petals(wide?12:9,[0,0,1]);
-   }else if(id==='letter'||id==='date'){
-     spot('sunlight',wide?.6:.72,.25,.37,-1,7);
+     spot('sunlight',.56,.155,.63,-2,9);petals(7,[0,0,1]);
+   }else if(id==='letter'||id==='date'||id==='couple'){
+     spot('candle',.5,.874,.125,-.3,2.2);
+     if(wide)for(const x of [.263,.731])spot('candle',x,.625,.071,-x,2.7);
    }
-   if(local.childElementCount)image.append(local);
+   if(local.childElementCount)(layer.classList.contains('painting')?image.querySelector('.plate'):image).append(local);
    if(air.childElementCount)layer.append(air);
+ }
+ const paper=document.querySelector('.drift');
+ for(let i=0;i<6;i++){
+  const q=document.createElement('i');
+  q.className='fall petal';
+  const tile=[12,73,4,63,28,8][i];
+  q.style.cssText='left:'+[7,14,81,86,91,97][i]+'%;--speed:'+(8+0.42*i)+'s;--delay:-'+(1.32*i)+'s;--wind:'+((i%2?1:-1)*28)+'px;--size:'+(0.19+i*.037)+';--spin:'+(190+i*27)+'deg;--alpha:.72';
+  q.style.backgroundPosition=(-56*(tile%16))+'px '+(-56*Math.floor(tile/16))+'px';
+  paper.append(q);
  }
  landscape.addEventListener('change',()=>{if(current)start(current)});
  return {start,stop,warm};

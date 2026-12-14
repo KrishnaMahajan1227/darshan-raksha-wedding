@@ -4,7 +4,7 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
 const dir=path.join(__dirname,'invitation-dist');
 if(!fs.existsSync(dir+'/index.html'))throw Error('Run npm run build first.');
 const port=Number(process.env.PORT||4173);
-const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css',webp:'image/webp',jpg:'image/jpeg',svg:'image/svg+xml',woff:'font/woff',woff2:'font/woff2',mp3:'audio/mpeg',json:'application/json',txt:'text/plain'};
+const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css',webp:'image/webp',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',woff:'font/woff',woff2:'font/woff2',mp3:'audio/mpeg',json:'application/json',txt:'text/plain'};
 http.createServer((req,res)=>{
   let pathname;
   try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{res.writeHead(400);res.end();return}
