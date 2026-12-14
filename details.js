@@ -1,22 +1,28 @@
 'use strict';
-// A portrait mount with a chased edge and ruby lotus settings.
-function arch(){
- const rim='M200 27 Q236 5 275 40 Q329 27 344 78 Q385 85 381 136 L381 394 Q382 432 346 438 Q340 477 291 467 Q252 505 200 481 Q148 505 109 467 Q60 477 54 438 Q18 432 19 394 L19 136 Q15 85 56 78 Q71 27 125 40 Q164 5 200 27Z';
- const flower=Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0 -3 Q-8 -11 0 -19 Q8 -11 0 -3Z" fill="url(#alloy)" stroke="#59310d" stroke-width=".6"/>`).join('');
- return `<svg viewBox="0 0 400 510">
- <defs><clipPath id="aperture" clipPathUnits="objectBoundingBox"><path d="${rim}" transform="scale(.0025 .001960784)"/></clipPath>
- <linearGradient id="alloy" x2=".72" y2="1"><stop stop-color="#91612e"/><stop offset=".22" stop-color="#fff5c9"/><stop offset=".39" stop-color="#ae6c23"/><stop offset=".55" stop-color="#ffdf83"/><stop offset=".8" stop-color="#a46420"/><stop offset="1" stop-color="#fff3bd"/></linearGradient>
- <radialGradient id="ruby" cx=".3" cy=".25" r=".75"><stop stop-color="#ffe2cb"/><stop offset=".25" stop-color="#bd3031"/><stop offset="1" stop-color="#40051a"/></radialGradient>
- <g id="jewel">${flower}<circle r="6" stroke="#ffdf98" stroke-width="2" fill="url(#ruby)"/></g></defs>
- <g fill="none"><path d="${rim}" stroke="#210803" stroke-width="22"/><path d="${rim}" stroke="url(#alloy)" stroke-width="20"/><path d="${rim}" stroke="#532410" stroke-width="13"/><path d="${rim}" stroke="url(#alloy)" stroke-width="11"/><path d="${rim}" stroke="#462414" stroke-width="7"/><path d="${rim}" stroke="url(#alloy)" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6"/></g>
- <use href="#jewel" x="200" y="24"/><use href="#jewel" x="200" y="484"/>
- ${[[55,78],[345,78],[54,438],[346,438],[19,260],[381,260]].map(([x,y])=>`<use href="#jewel" transform="translate(${x} ${y}) scale(.74)"/>`).join('')}</svg>`;
+// Both trims follow the same outline as the clipped photograph.
+function portraitFrame(){
+ const rim="M200 18 C236 18 250 44 295 44 H325 C326 73 354 96 382 96 V426 C355 426 336 447 336 473 H258 C234 473 223 490 200 490 C177 490 166 473 142 473 H64 C64 447 45 426 18 426 V96 C46 96 74 73 75 44 H105 C150 44 164 18 200 18Z";
+ const bud='<path d="M0 0Q-10-9 0-23Q10-9 0 0ZM0-2V-14M0 0Q-16 1-21-11Q-11-12 0 0M0 0Q16 1 21-11Q11-12 0 0"/>';
+ return `<svg viewBox="0 0 400 510" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+   <linearGradient id="gilt" x1="0" x2=".84" y1="0" y2="1">
+    <stop stop-color="#9d672e"/><stop offset=".2" stop-color="#fff5c3"/><stop offset=".32" stop-color="#af713d"/><stop offset=".6" stop-color="#ffedaf"/><stop offset=".86" stop-color="#ae723b"/><stop offset="1" stop-color="#ffeebf"/>
+   </linearGradient>
+   <clipPath id="aperture" clipPathUnits="objectBoundingBox"><path d="${rim}" transform="scale(.0025 .001960784)"/></clipPath>
+   <g id="etch" stroke="#f7d79e" stroke-width="1.1" fill="none">
+    <path d="M0 0C33 0 48 20 94 20H130Q132 54 174 70V137"/>
+    <path d="M101 10H139Q136 48 183 62V90" stroke-width=".7"/>
+    <path d="M136 9q0-3 3-5q3 2 3 5q-3 4-6 0Z" fill="#e5b471"/>
+    <g transform="translate(150 29) rotate(45) scale(.76)">${bud}</g>
+   </g>
+  </defs>
+  <g fill="none">
+   <path d="${rim}" stroke="#210c08" stroke-width="11"/>
+   <path d="${rim}" stroke="url(#gilt)" stroke-width="9"/>
+   <path d="${rim}" stroke="#573119" stroke-width="5.5"/>
+   <path d="${rim}" stroke="url(#gilt)" stroke-width="2.5"/>
+   <use href="#etch" transform="translate(200 6)"/><use href="#etch" transform="translate(200 6) scale(-1 1)"/>
+   <use href="#etch" transform="translate(200 502) scale(1 -1)"/><use href="#etch" transform="translate(200 502) scale(-1 -1)"/>
+  </g>
+ </svg>`;
 }
-function knocker(i){
- const gold='brass'+i;
- return `<svg class="knocker" viewBox="0 0 64 92"><defs><linearGradient id="${gold}" x2=".32" y2="1"><stop stop-color="#89612b"/><stop offset=".28" stop-color="#fff1aa"/><stop offset=".56" stop-color="#b17938"/><stop offset=".85" stop-color="#edc779"/><stop offset="1" stop-color="#693510"/></linearGradient></defs>
- <g fill="url(#${gold})" stroke="#50220c">${Array.from({length:16},(_,j)=>`<path transform="rotate(${22.5*j} 32 32)" d="M32 32Q20 14 32 3Q44 14 32 32"/>`).join('')}
- <circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="11"/>
- <circle cx="32" cy="59" r="22" fill="none" stroke-width="9"/><circle cx="32" cy="59" r="22" fill="none" stroke="url(#${gold})" stroke-width="7"/><rect x="24" y="26" width="16" height="17" rx="6"/></g></svg>`;
-}
-

@@ -151,7 +151,7 @@ h1{font:italic clamp(32px,min(9.5vw,7svh),85px)/1.09 var(--face);letter-spacing:
 /* Stationery */
 #letter{padding:68px 0 26px}
 #letter .content{width:min(96vw,60svh,670px);container-type:inline-size}
-.ivory{min-height:140cqw;padding:22cqw 9cqw;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--wine);background:url(assets/scalloped-folio.svg) center/100% 100% no-repeat;filter:drop-shadow(2px 14px 20px #19070183);font-weight:500}
+.ivory{min-height:140cqw;padding:22cqw 9cqw;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--wine);background:url(assets/scalloped-folio.svg) center/100% 100% no-repeat;font-weight:500}
 .ivory p{font-size:5cqw;line-height:1.2;font-weight:500}
 .ivory h2{font:17.2cqw/.94 var(--pen);letter-spacing:0;margin:4.7cqw auto 3.7cqw}
 .ivory h2 i{display:block;font:italic .4em/.99 var(--face);color:#99612e}
@@ -181,7 +181,7 @@ h1{font:italic clamp(32px,min(9.5vw,7svh),85px)/1.09 var(--face);letter-spacing:
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 .unrolled #pull{visibility:hidden;opacity:0;transition:visibility 0s .22s,opacity .22s}
 #couple .content{width:min(92vw,48svh,610px);margin:auto}
-.portrait{position:relative;aspect-ratio:400/510;filter:drop-shadow(0 12px 17px #140b0488)}
+.portrait{position:relative;aspect-ratio:400/510}
 .photo,.engraving{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo{clip-path:url(#aperture)}
 .engraving svg{width:100%;height:100%}
@@ -240,7 +240,7 @@ figcaption{color:var(--champagne);font:min(11vw,6svh)/1.1 var(--pen);margin-top:
 .return svg{width:17px}
 footer{pointer-events:auto;position:relative;width:100%}
 footer a{display:inline-flex;font:11px Arial,sans-serif;color:#f2e7d3;letter-spacing:.055em;min-height:66px;padding-bottom:env(safe-area-inset-bottom)}
-footer span{color:#e2bc84;margin-left:9px}
+footer a span{color:#e2bc84;margin-left:9px}
 @media(min-aspect-ratio:5/8) and (orientation:portrait){
  .event .content{margin-top:10svh}
  .event .content p{max-width:35ch}
@@ -331,7 +331,6 @@ output:not(:empty){position:fixed;bottom:6svh;z-index:9;left:50%;transform:trans
  header{padding:10px 12px 20px;gap:0}
  .tools{gap:6px}
  .mark img{width:51px}
- .landing small,.landing p{font-size:10px;letter-spacing:.17em}
  .more{justify-content:center}
 }
 
@@ -378,7 +377,7 @@ html{overscroll-behavior-y:none}
 .scene{opacity:0;transition:opacity .18s .76s,visibility 0s .95s}
 .scene.live{opacity:1;visibility:visible;transition:opacity .82s ease-in-out}
 .invitation.live{transition:none}
-.scene.approach .lens{transform-origin:50% 55%;transform:scale(2.12);transition:transform 1.67s cubic-bezier(.49,.06,.35,1)}
+.scene.approach .lens{transform-origin:50% 55%;transform:scale(1.47);transition:transform 1.67s cubic-bezier(.49,.06,.35,1)}
 .scene.letter.developed .lens{animation:enter 2.35s cubic-bezier(.12,.58,.21,1) forwards}
 @keyframes enter{from{transform:scale(1)}to{transform:scale(1.135)}}
 .developed:not(.invitation,.letter) .lens{animation:focusScene 9s cubic-bezier(.22,.55,.34,1) both;transform-origin:var(--focus,50% 50%)}
@@ -390,10 +389,8 @@ html{overscroll-behavior-y:none}
 .scene:not(.live) .lens{animation-play-state:paused}
 .scene.invitation.approach{transition:opacity .24s .80s,visibility 0s 1.05s}
 .scene.letter.live{transition-duration:.98s}
-.content,footer{transition:opacity .28s ease}
+.content,footer{transition:opacity .20s ease}
 .leaving .content,.leaving footer{opacity:0}
-.image canvas,.air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.air{z-index:3}
 #letter.here .content{animation:paperUp .99s .46s var(--ease) backwards}
 @keyframes paperUp{from{opacity:0;transform:perspective(1300px) translateY(45px) rotateX(12deg) scale(.9)}}
 #date.here .content{animation:write .62s .24s var(--ease) backwards}
@@ -407,10 +404,6 @@ html{overscroll-behavior-y:none}
 #venue footer{padding-bottom:1svh}
 #venue .destination a.return{font-size:18px}
 
-.knocker{height:auto;stroke:none;position:absolute;top:68%;width:min(10vw,6.7svh);right:4%;filter:drop-shadow(0 4px 3px #1d0606)}
-.right .knocker{left:4%}
-.opened .knocker{animation:knock .39s ease}
-@keyframes knock{50%{transform:perspective(170px) rotateX(-37deg)}}
 #letter .content{width:min(97vw,max(312px,58svh),670px)}
 #couple .content{width:min(93vw,51svh,590px)}
 @media(orientation:portrait) and (max-height:740px){
@@ -467,11 +460,140 @@ html{overscroll-behavior-y:none}
  #couple figcaption{align-self:end;font-size:5vw}
  #couple p{align-self:start}
 }
-.here :is(.ivory>*,.destination>*,footer>*,figcaption,.content>p,.event .content>*),.unrolled .date-text>*{animation-duration:.74s;animation-timing-function:var(--ease);animation-delay:var(--delay,.13s);animation-fill-mode:backwards;animation-name:write}
+.here :is(.ivory>*,.destination>*,footer>*,figcaption,#couple .content>p,.event .content>*),.unrolled .date-text>*{animation-duration:.74s;animation-timing-function:var(--ease);animation-delay:var(--delay,.13s);animation-fill-mode:backwards;animation-name:write}
 
 @media (orientation:landscape) and (min-height:551px) and (max-height:760px){
  #wedding .content{margin-top:51svh;padding-bottom:1svh}
  #wedding .content p{font-size:19px}
  #wedding h2{font-size:6.5svh}
  #wedding time{margin:.9svh 0}
+}
+
+/* Votive thread, carried from the first blessing to the couple's signature. */
+.thread{display:block;position:relative;width:clamp(82px,28vw,162px);height:11px;margin:1.45svh auto;
+ background:linear-gradient(90deg,transparent,#f4cd8e 39%,transparent 41% 59%,#f4cd8e 61%,transparent) center/100% 1px no-repeat}
+.thread:before,.thread:after{position:absolute;content:"";top:50%;left:50%;translate:-50% -50%;rotate:45deg;width:7px;height:7px;border:1px solid #f3d499}
+.thread:after{width:3px;height:3px;background:#ffe8b9;border:none}
+.landing{padding-bottom:8.8svh}
+.landing h1{font:400 min(10.5vw,8.4svh,93px)/1.32 var(--pen);letter-spacing:0;color:#ffe7b9}
+.landing p{font:italic clamp(21px,min(6.1vw,4.6svh),45px)/1.2 var(--face);letter-spacing:.008em}
+.opened .landing .thread{transition-delay:.78s}
+.opened .landing p{transition-delay:1.22s}
+.scene.couple{--tone:#2a100c;--shade:radial-gradient(ellipse at 50% 43%,#1a0b0255,#2409028c 50%,#130806ee 90%)}
+#couple{padding:70px 0 28px}
+#couple .content{width:min(95vw,47svh,625px)}
+#couple figcaption{font-size:min(11.5vw,5.6svh,78px);margin-top:2.6svh;white-space:nowrap}
+#couple p{margin:0 -1vw;font-style:italic;color:#fff2df}
+#couple .thread{width:24%}
+@media(orientation:landscape){
+ #couple .content{width:min(93vw,1400px);display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #couple figure{display:contents}
+ #couple .portrait{grid-row:1/3;justify-self:center;height:min(77svh,53vw,880px)}
+ #couple figcaption{align-self:end;font-size:min(5.8vw,92px)}
+ #couple p{align-self:start;font-size:min(2.7vw,37px)}
+ #couple .thread{margin:3svh auto}
+ .scene.couple{--shade:linear-gradient(95deg,#18060065,#250e048f 45%,#150804ce)}
+}
+@media(orientation:landscape) and (max-height:565px){#couple{padding-block:54px 8px}}
+/* Event headings read as a short line followed by the ceremony. */
+.prelude{color:#efd29e;font-size:clamp(10px,1.28svh,15px);letter-spacing:.235em;margin-bottom:1.4svh}
+#sangeet h2{font:400 min(19.5vw,10.8svh,132px)/1.19 var(--pen);letter-spacing:0;padding-right:.08em;color:#ffe3b3}
+#sangeet .content{padding-top:0}
+@media(orientation:portrait){
+ #sangeet .content{width:100%}
+ #haldi .content,#sangeet .content{margin-top:clamp(75px,12svh,155px)}
+ #haldi time,#sangeet time,#bangles time,#mehendi time{margin-block:1.65svh}
+ #sangeet time{margin-top:1svh}
+ #bangles .content{margin-top:11svh}
+ #mehendi .content{padding-bottom:4svh;margin-bottom:0}
+ #wedding .content{margin-top:39svh}
+ .scene.wedding{--shade:linear-gradient(transparent 36%,#230c044d 46%,#240b04ce 60%,#180902e8 90%)}
+ .scene.sangeet{--shade:linear-gradient(#01062b38,transparent 75%)}
+}
+@media(orientation:landscape){
+ #sangeet h2{font-size:min(10vw,17svh,194px)}
+ #wedding .content{margin-top:48svh;padding-bottom:2svh}
+}
+@media(orientation:portrait) and (max-height:690px){
+ .event .prelude{font-size:9px;margin-bottom:1svh}
+ #wedding .content{margin-top:32svh;padding-bottom:2svh}
+ #bangles .content,#haldi .content,#sangeet .content{margin-top:69px}
+ .event .actions{margin-block:1svh 0}
+}
+@media(orientation:landscape) and (max-height:565px){
+ #wedding .content{margin-top:21svh}
+ .event .actions{margin-top:0}
+ .event .prelude{font-size:9px}
+}
+/* Closing letter */
+#venue{padding-inline:4.5%}
+#venue .destination{padding-top:max(12svh,72px)}
+#venue .return{margin-bottom:1svh}
+#venue .utilities{margin:2svh auto 0}
+#venue .destination h2{margin-block:.25em}
+#venue address{margin:1.6svh auto;max-width:36ch}
+.signoff .thread{margin:0 auto 2svh}
+.signoff .yours{display:block;font:italic 20px/1.4 var(--face);margin:1svh 0 .4svh}
+.signoff .names{display:block;font:400 min(10vw,5.3svh,68px)/1.3 var(--pen);color:#ffde9f}
+#venue.here .signoff .names{animation:write .78s 1.54s var(--ease) backwards}
+#venue.here footer a{--delay:1.58s!important}
+#venue footer a{min-height:54px;margin-top:1svh}
+@media(max-height:740px) and (orientation:portrait){
+ #venue .destination{padding-top:74px}
+ #venue .destination h2{font-size:min(8svh,13vw)}
+ #venue address{line-height:1.23}
+ #venue .utilities{margin-top:.8svh;padding-top:.5svh}
+ #venue footer a{margin:0;min-height:44px}
+ .signoff .thread{margin-bottom:1svh}
+ .signoff .yours{font-size:17px;margin:.3svh auto}
+}
+@media(orientation:landscape){
+ #venue .destination{padding-top:max(75px,10svh)}
+ #venue .destination h2{font-size:min(10svh,7vw)}
+ #venue .utilities{margin-top:.8svh;padding-top:1svh}
+ #venue address{font-size:clamp(18px,2.7svh,30px);max-width:50ch}
+ #venue .signoff .names{font-size:clamp(40px,6.5svh,78px)}
+ .signoff .thread{margin-bottom:1.1svh}
+}
+@media(orientation:landscape) and (max-height:660px){
+ #venue{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;padding:60px 3% 0;gap:4vw}
+ #venue .destination{padding-top:5px}
+ #venue address{font-size:17px;line-height:1.15}
+ #venue .signoff .names{font-size:4.8vw}
+ #venue .location,#venue .utilities{gap:10px}
+ #venue .destination h2{font-size:5.5vw}
+ #venue .destination button,#venue .destination a{font-size:16px}
+ #venue footer a{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:565px){
+ #wedding{align-items:flex-start;padding:56px 4vw 8px}
+ #wedding .content{text-align:left;width:47vw;margin:auto 0;padding:0}
+ #wedding .content p{margin-left:0;text-wrap:pretty}
+ #wedding .actions{justify-content:flex-start;margin:0}
+ #wedding .actions>*{font-size:15px}
+ #wedding strong{font-size:16px}
+ .scene.wedding{--shade:linear-gradient(90deg,#230c03ed,#230b04b8 34%,transparent 70%);--x:43%}
+ .scene.wedding .lens{left:8%;right:-18%}
+ .scene.venue{--shade:linear-gradient(90deg,#101808d9,#0f160dc2)}
+}
+@media(orientation:portrait) and (max-height:730px){
+ .scene.venue{--shade:linear-gradient(#07180d40,#081309b0 25%,#0a140bea 63%,#0d160ff7)}
+ #wedding .content p{max-width:32ch}
+}
+@media(orientation:portrait) and (min-aspect-ratio:3/5){
+ #wedding .content p{max-width:36ch}
+ #wedding .content{margin-top:36svh;padding-bottom:2.7svh}
+ .scene.wedding{--shade:linear-gradient(transparent 27%,#260f066f 43%,#240b04cf 56%,#180902e8 90%)}
+}
+.economy .developed:not(.invitation,.letter) .lens,.economy .developed.detail-ready .cutaway img{animation:none}
+.economy.opened .portal{transition:none;transform:none}
+.economy .scene.approach .lens{transition:none;transform:none}
+.economy .invitation .image{transition:none;scale:1}
+.economy .developed .reflection,.economy .developed .shade:nth-child(even){display:none}
+
+@media(orientation:portrait) and (max-height:700px){
+ .scene.sangeet{--shade:linear-gradient(#00072730,#04062270 45%,transparent 65%)}
+ .scene.mehendi{--shade:linear-gradient(transparent 34%,#011c10a0 50%,#001206cf 80%)}
+ .scene.haldi{--shade:linear-gradient(#17090170,#240d0169 46%,transparent 67%)}
+ .scene.bangles{--shade:linear-gradient(#22030954,#24020a70 45%,transparent 69%)}
 }

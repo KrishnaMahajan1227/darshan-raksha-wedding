@@ -8,17 +8,17 @@ const invitation = {
   audio:"assets/audio/song.mp3", localStartSeconds:20, // Example path "assets/audio/song.mp3". Use 0 for a trimmed track.
   song:"https://music.youtube.com/watch?v=xOieuWZmhYc", startSeconds:20,
   // Seconds to linger on each chapter. The venue stays open.
-  autoplay:true, timing:{doors:4.2,invitation:6.6,letter:10,date:8,couple:8,haldi:8,mehendi:8,bangles:8,sangeet:8,wedding:10},
+  autoplay:true, timing:{doors:4.2,invitation:6.2,letter:9,date:7,couple:8.5,haldi:8.8,mehendi:8.8,bangles:8.8,sangeet:10,wedding:11},
   events:[
-    {id:"haldi", title:"Haldi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+    {id:"haldi", prelude:"A golden beginning", title:"Haldi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
      line:"A little turmeric on our cheeks, a little on yours, and laughter all around."},
-    {id:"mehendi", title:"Mehendi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"While the henna dries, there’s time for the stories only our families can tell."},
-    {id:"bangles", title:"Bangle Ceremony", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"A blessing for Raksha with every bangle, a little music with every turn of her wrist."},
-    {id:"sangeet", title:"Sangeet", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"We’ve saved you a spot right beside us on the dance floor."},
-    {id:"wedding", title:"The Wedding", date:"2027-02-22", start:"", end:"", dress:"", colour:"",
+    {id:"mehendi", prelude:"Love in every line", title:"Mehendi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+     line:"Somewhere in the patterns on Raksha’s palms, Darshan’s name is waiting to be found."},
+    {id:"bangles", prelude:"A circle of blessings", title:"Bangle Ceremony", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+     line:"Come sit beside Raksha as the first bangles slip onto her wrists."},
+    {id:"sangeet", prelude:"An evening in rhythm", title:"Sangeet", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
+     line:"When the tabla begins, save us a dance. We’ll be looking for you under the lights."},
+    {id:"wedding", prelude:"Our sacred vows", title:"The Wedding", date:"2027-02-22", start:"", end:"", dress:"", colour:"",
      line:"As we make our promises by the sacred fire, we’d love to look up and see you there."}
   ]
 };

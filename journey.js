@@ -2,7 +2,7 @@
 const world=$('.stage'),landing=$('.landing'),menu=$('#menu');
 const scenes={
  invitation:['threshold','threshold-wide'],letter:['arrival-mobile','arrival-desktop'],
- date:['couple-mobile','couple-desktop'],couple:['venue-mobile','venue-desktop'],
+ date:['couple-mobile','couple-desktop'],couple:['closing-mobile','closing-desktop'],
  ...Object.fromEntries(events.map(e=>[e.id,[e.id,e.id+'-desktop']])),
  venue:['venue-mobile','venue-desktop']
 };
@@ -10,10 +10,27 @@ const pages=sections.map((section,i)=>{
  const id=section.id,layer=document.createElement('div');
  layer.className='scene '+id;
  layer.innerHTML=`<div class="lens"><div class="image"><picture></picture></div></div>`;
+ if(events.some(e=>e.id===id)){
+   const detail=document.createElement('div');
+   detail.className='cutaway';layer.append(detail);
+ }
  world.append(layer);
  return {i,section,id,layer,image:layer.querySelector('.image')};
 });
+const portraitLayout=matchMedia('(orientation: portrait)');
+function prepareDetail({layer,id}){
+ const cutaway=layer.querySelector('.cutaway');
+ if(cutaway&&!cutaway.firstChild&&portraitLayout.matches&&!simple()&&!navigator.connection?.saveData){
+   const detail=new Image();
+   detail.fetchPriority='low';detail.alt='';detail.decoding='async';
+   detail.onload=()=>detail.decode().then(()=>layer.classList.add('detail-ready')).catch(()=>{});
+   detail.src=asset('assets/details/'+id+'.webp');
+   cutaway.append(detail);
+ }
+}
+portraitLayout.addEventListener('change',()=>prepareDetail(pages[active]));
 function prepare(page){
+ prepareDetail(page);
  if(page.loaded)return page.loaded;
  const {id,layer}=page, [portraitFile,wideFile]=scenes[id];
  if(id==='couple')portrait();
@@ -31,6 +48,8 @@ function prepare(page){
    photo.onload=async()=>{
      try{await photo.decode()}catch{}
      if(photo.naturalWidth)layer.classList.add('ready');
+     // Assemble the next scene while its photo is offscreen.
+     if(page.i>0&&page.i!==active)atmosphere.warm(page);
      resolve();
    };
    photo.onerror=()=>{
@@ -49,49 +68,59 @@ function prepare(page){
 const flow=$('#flow');
 let active=0, elapsed=0, auto=c.autoplay&&!reduced.matches, pending=null, switching=false;
 let opened=false, frame=0, last=0, ticket=0, held=false, completeAt=0;
-const atmosphere=createAtmosphere(world);
+const atmosphere=createAtmosphere();
+let waitingLight;
 function state(){
  flow.classList.toggle('stopped',!auto);
  flow.setAttribute('aria-label',auto?'Pause automatic chapters':'Play automatic chapters');
  flow.hidden=active===pages.length-1;
 }
+// Deadlines replace the per-frame timer. The compositor handles all motion.
+function account(){
+ const now=performance.now();
+ if(last&&!held&&!switching)elapsed+=now-last;
+ last=now;
+}
 function freeze(){
- cancelAnimationFrame(frame); frame=last=0;
+ account();clearTimeout(frame);frame=last=0;
  body.classList.add('paused');
 }
 function resume(){
  if(document.hidden||chapters.open)return;
  body.classList.remove('paused');
- if(!frame)frame=requestAnimationFrame(tickJourney);
+ if(!last)last=performance.now();
+ schedule();
 }
-function tickJourney(now){
- frame=0;
- const dt=last?Math.min(120,now-last):0; last=now;
- if(!held&&!switching)elapsed+=dt;
- if(!simple()&&opened)atmosphere.render(now);
- if(active===2&&elapsed>=540&&!drag&&!parchment.classList.contains('unrolled'))reveal();
- if(!switching&&!held){
-   const ready=elapsed>=completeAt;
-   const duration=1000*(c.timing[opened?pages[active].id:'doors']||9);
-   if(ready&&pending!==null){
-     const index=pending; pending=null;visit(index);
-   }else if(ready&&auto&&elapsed>=duration){
-     if(!opened)unveil();
-     else if(active<pages.length-1){
-       // Never leave unread content below the fold on a short display.
-       if(!edge(1)||document.activeElement.matches('main a:focus-visible,main button:focus-visible')){
-         auto=false;state();
-       }else visit(active+1);
-     }
+function schedule(){
+ clearTimeout(frame);frame=0;
+ if(held||switching||document.hidden||chapters.open)return;
+ const duration=1000*(c.timing[opened?pages[active].id:'doors']||9);
+ let deadline=pending!==null?completeAt:auto&&active<pages.length-1?Math.max(completeAt,duration):Infinity;
+ if(active===2&&!parchment.classList.contains('unrolled')&&!drag)deadline=Math.min(deadline,490);
+ if(isFinite(deadline))frame=setTimeout(advance,Math.max(1,deadline-elapsed));
+}
+function advance(){
+ account();
+ if(held||switching||document.hidden||chapters.open)return;
+ if(active===2&&elapsed>=489&&!drag&&!parchment.classList.contains('unrolled'))reveal();
+ const duration=1000*(c.timing[opened?pages[active].id:'doors']||9);
+ if(elapsed>=completeAt&&pending!==null){
+   const index=pending;pending=null;visit(index,true);return;
+ }
+ if(auto&&elapsed>=Math.max(completeAt,duration)){
+   if(!opened){unveil();return}
+   if(active<pages.length-1){
+     if(!edge(1)||document.activeElement.matches('main a:focus-visible,main button:focus-visible')){
+       auto=false;state();
+     }else{visit(active+1);return}
    }
  }
- if(!frame&&!document.hidden&&!chapters.open&&(switching||pending!==null||elapsed<completeAt||
-    (auto&&active<pages.length-1)||(!simple()&&opened&&active<pages.length-1)))frame=requestAnimationFrame(tickJourney);
+ schedule();
 }
 function updateMotionMode(){
  body.classList.toggle('quiet',simple());
  if(simple()){auto=false;atmosphere.stop();completeAt=active===2?600:0}
- else if(opened)atmosphere.start(pages[active]);
+ else if(opened){prepareDetail(pages[active]);atmosphere.start(pages[active])}
  state();resume();
 }
 function show(index,focus=false){
@@ -105,8 +134,9 @@ function show(index,focus=false){
  page.layer.classList.remove('approach');
  old.layer.style.zIndex=1;
  active=index;
- elapsed=0;pending=null;switching=false;
- completeAt=simple()?0:({invitation:2450,letter:2360,date:2280,couple:1900,venue:2550}[page.id]||1960);
+ elapsed=0;last=performance.now();pending=null;switching=false;
+ completeAt=simple()?0:({invitation:2450,letter:1910,date:1840,couple:1770,venue:2360,wedding:1680}[page.id]||1570);
+ page.section.hidden=false;
  if(page.id==='date'){
    finishDrag();
    parchment.classList.remove('unrolled');
@@ -115,17 +145,34 @@ function show(index,focus=false){
    if(simple())reveal();
  }
  if(page.id==='couple')portrait();
- page.section.hidden=false;
  page.section.classList.add('here');
  page.layer.style.zIndex=2;
  page.layer.classList.add('live','developed');
  body.dataset.view=page.id;
  prepare(page);
- if(index&&index+1<pages.length)prepare(pages[index+1]);
+ if(index&&index+1<pages.length){
+   setTimeout(()=>{if(index===active)prepare(pages[index+1])},1800);
+ }
  scrollTo(0,0);
  if(focus){page.section.tabIndex=-1;page.section.focus({preventScroll:true})}
  if(opened&&!simple())atmosphere.start(page);else atmosphere.stop();
+ if(index!==2)clearTimeout(clockTimeout);
  state();resume();
+}
+// Short sample during the cover lettering. Slow displays retain the scene
+// and door movements but budget fewer particles and large moving surfaces.
+function assessMotion(){
+ if(simple()||document.hidden||body.classList.contains('economy'))return;
+ let first,previous,late=0,frames=0;
+ function sample(time){
+   if(document.hidden||opened)return;
+   first??=time;
+   if(previous!==undefined){frames++;if(time-previous>35)late++}
+   previous=time;
+   if(time-first<940){requestAnimationFrame(sample);return}
+   if(frames<21||late>frames*.34)body.classList.add('economy');
+ }
+ requestAnimationFrame(sample);
 }
 function unveil(instant=false){
  if(opened)return;
@@ -135,17 +182,24 @@ function unveil(instant=false){
  body.classList.add('opened');
  cover.inert=true;landing.inert=false;
  if(document.activeElement===cover){landing.tabIndex=-1;landing.focus({preventScroll:true})}
- prepare(pages[1]);
- elapsed=0;completeAt=instant||simple()?0:2520;
- if(!instant&&!simple())atmosphere.start(pages[0]);
+ if(!instant)setTimeout(()=>{if(opened&&active===0)prepare(pages[1])},1220);
+ elapsed=0;last=performance.now();completeAt=instant||simple()?0:2450;
+ if(!instant&&!simple()){
+   // Start fine lighting as the two leaves clear the centre seam.
+   waitingLight=setTimeout(()=>{if(opened&&active===0&&!switching)atmosphere.start(pages[0])},680);
+ }
  resume();
 }
 function reset(){
  ++ticket;
+ clearTimeout(waitingLight);
+ const entry=pages[0].layer;
+ entry.querySelectorAll('.illumination,.air').forEach(n=>n.remove());
+ delete entry.dataset.lit;
  opened=false;
  body.classList.remove('opened','instant');
  body.classList.add('returning');
- cover.inert=false;landing.inert=true;
+ cover.inert=false;landing.inert=true;auto=c.autoplay&&!reduced.matches;
  finishDrag();parchment.classList.remove('unrolled');pull.setAttribute('aria-expanded','false');
  $('.paper').inert=true;
  show(0);cover.focus({preventScroll:true});
@@ -158,7 +212,7 @@ async function visit(index,focus=false){
  if(chapters.open)chapters.close();
  pending=null;
  if(index===0){reset();return}
- if(index===active&&!switching){elapsed=0;resume();return}
+ if(index===active&&!switching){elapsed=0;last=performance.now();resume();return}
  const token=++ticket;
  if(!opened)unveil(true);
  switching=true;
@@ -168,20 +222,26 @@ async function visit(index,focus=false){
  const entering=old.i===0&&index===1;
  old.section.classList.add('leaving');
  if(entering)old.layer.classList.add('approach');
- if(!simple())await wait(entering?620:285);
+ if(!simple())await wait(entering?435:200);
  if(token!==ticket)return;
  show(index,focus||old.section.contains(document.activeElement));
 }
 function step(dir){
+ account();
  if(switching||chapters.open)return;
  if(!opened){if(dir>0)unveil();return}
  const index=Math.max(0,active+dir);
  if(!pages[index])return;
- if(elapsed<completeAt){pending=index;resume();return}
+ if(elapsed<completeAt){
+   pending=index;
+   if(index>0)prepare(pages[index]);
+   resume();return
+ }
  visit(index);
 }
 cover.onclick=()=>unveil();
 flow.onclick=()=>{
+ account();
  auto=!auto;pending=null;
  if(auto&&elapsed>completeAt)elapsed=completeAt;
  state();resume();
@@ -202,19 +262,19 @@ document.addEventListener('click',e=>{
    const index=sections.findIndex(s=>'#'+s.id===a.hash);
    if(index>=0){e.preventDefault();visit(index,true)}
  }else if(e.target.closest('[data-save],.action')){
-   auto=false;state();
+   auto=false;state();schedule();
  }
 });
 const edge=dir=>dir<0?scrollY<=2:scrollY+innerHeight>=document.documentElement.scrollHeight-3;
 let start, wheelEnd=0,total=0,spent=false;
 window.addEventListener('touchstart',e=>{
- held=true;
+ account();held=true;clearTimeout(frame);
  start=e.touches.length===1&&!chapters.open&&!e.target.closest('#pull,header')?
  {x:e.touches[0].clientX,y:e.touches[0].clientY,up:edge(1),down:edge(-1)}:null;
 },{passive:true});
-window.addEventListener('touchcancel',()=>{start=null;held=false},{passive:true});
+window.addEventListener('touchcancel',()=>{start=null;held=false;last=performance.now();resume()},{passive:true});
 window.addEventListener('touchend',e=>{
- held=false;
+ held=false;last=performance.now();resume();
  if(!start||chapters.open)return;
  const t=e.changedTouches[0],d=start.y-t.clientY;
  if(Math.abs(d)>Math.max(42,Math.abs(t.clientX-start.x))&&(d>0?start.up:start.down))step(Math.sign(d));
@@ -244,4 +304,12 @@ const initial=pages.findIndex(p=>'#'+p.id===location.hash);
 body.classList.remove('warming');
 body.classList.toggle('quiet',simple());
 show(0);
+assessMotion();
 if(initial>0){auto=false;visit(initial)}
+// A guest may open a direct link while this same tab is already showing another scene.
+window.addEventListener('hashchange',()=>{
+ const target=location.hash?pages.findIndex(p=>'#'+p.id===location.hash):0;
+ if(target<0)return;
+ if(target>0){auto=false;state()}
+ visit(target,true);
+});
