@@ -16,8 +16,8 @@ const directions=`<a class="action line" href="${c.maps}" target="_blank" rel="n
 const body=document.body,chapters=$('#contents'),cover=$('#cover');
 const pull=$('#pull'),parchment=$('.scroll'), intro=$('#invitation');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-if(navigator.hardwareConcurrency<=2||navigator.connection?.saveData)body.classList.add('light');
-const simple=()=>reduced.matches||body.classList.contains('light');
+if(navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2||navigator.connection?.saveData)body.classList.add('economy');
+const simple=()=>reduced.matches;
 
 document.title=names+' · Wedding invitation';
 document.querySelectorAll('.names,#contents-title').forEach(el=>el.textContent=names);
@@ -30,8 +30,7 @@ $('.ivory').innerHTML=`<p>Together with their families</p>
  <div><small>Wedding</small>${format(wedding.date)}</div></div>
  <a href="#venue">${place}</a>`;
 $('#date h2').textContent=format(wedding.date);
-$('.engraving').innerHTML=arch();
-document.querySelectorAll('.wing').forEach((w,i)=>w.innerHTML=knocker(i));
+$('.engraving').innerHTML=portraitFrame();
 const photo=$('.photo');
 function portrait(){
  if(photo.getAttribute('src'))return;
@@ -49,6 +48,7 @@ for(const e of events){
     e===wedding?e.title.replace('The ','<em>The</em> '):e.title;
  const when=format(e.date,true).replace(' ',' · ')+(e.start?' · '+e.start+(e.end?' – '+e.end:'')+' IST':'');
  s.innerHTML=`<div class="content">
+  <small class="prelude">${e.prelude}</small>
   <h2 id="${e.id}Title">${title}</h2>
   <time datetime="${e.date}">${when}</time>
   <p>${e.line}</p>
@@ -63,7 +63,7 @@ $('.destination').innerHTML=`<small>The venue · ${c.city}</small>
 <address>${c.address}</address>
 <div class="location">${directions}<button id="copy" class="line">${icon('copyIcon')}Copy address</button></div>
 <div class="utilities"><button data-save="all">Save all events</button><button id="share">${icon('shareIcon')}Share invitation</button></div>
-<a href="#invitation" class="return">${icon('reprise')}Return to the beginning</a>`;
+<a href="#invitation" class="return">${icon('reprise')}Replay invitation</a>`;
 document.querySelectorAll('[data-save]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon('calendar')));
 const sections=[...document.querySelectorAll('main section')];
 $('nav').innerHTML=sections.map(s=>{const e=events.find(v=>v.id===s.id);return `<a href="#${s.id}">${s.dataset.name}${e?'<small>'+day(e.date)+' '+new Date(e.date+'T12:00:00').toLocaleDateString('en-GB',{month:'short'})+'</small>':icon('ne')}</a>`}).join('');
@@ -122,10 +122,13 @@ function setupSong(){
  document.addEventListener('click',e=>{
    if(!e.target.closest('.tune,#track'))play();
  },true);
+ document.addEventListener('keydown',e=>{
+   if(!e.repeat&&!e.target.closest('.tune,#track')&&['Enter',' ','ArrowDown','PageDown'].includes(e.key))play();
+ },true);
  document.addEventListener('touchend',e=>{
    if(!e.target.closest('.tune,#track'))play();
  },{passive:true});
- audio.volume=.08;audio.preload='metadata';audio.src=asset(c.audio);play();
+ audio.volume=.08;audio.preload='none';audio.src=asset(c.audio);play();
  return ()=>{
    if(unavailable)return;
    rewind();
@@ -144,6 +147,7 @@ function reveal(){
 
   finishDrag();
   if(parchment.classList.contains('unrolled'))return;
+  tick();
   parchment.classList.add('unrolled');
   $('.paper').inert=false;
   pull.setAttribute('aria-expanded','true');
@@ -176,11 +180,11 @@ function tick(){
     $('#date p').hidden=true;
     return;
   }
-  $('#clock').innerHTML=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60]
+  if(!document.hidden && !$('#date').hidden)$('#clock').innerHTML=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60]
     .map((v,i)=>'<div>'+String(v).padStart(2,'0')+'<small>'+['Days','Hours','Minutes','Seconds'][i]+'</small></div>').join('');
-  setTimeout(tick,1000);
+  clearTimeout(clockTimeout);clockTimeout=setTimeout(tick,1000);
 }
-tick();
+let clockTimeout;
 
 function calendar(id){
   const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
@@ -235,8 +239,8 @@ $('#share').onclick=async()=>{
 
 // The delay is set on each element, never on a container that blocks its controls.
 for(const group of document.querySelectorAll('.ivory,.event .content,.destination,.date-text,footer')){
- const introDelay=group.matches('.ivory')?680:group.matches('footer')?1300:group.matches('.date-text')?160:320;
- [...group.children].forEach((el,i)=>el.style.setProperty('--delay',introDelay+i*165+'ms'));
+ const introDelay=group.matches('.ivory')?680:group.matches('footer')?1140:group.matches('.date-text')?130:215;
+ [...group.children].forEach((el,i)=>el.style.setProperty('--delay',introDelay+i*140+'ms'));
 }
 $('figcaption').style.setProperty('--delay','770ms');
 $('#couple p').style.setProperty('--delay','1010ms');

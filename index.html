@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#35090c">
 <meta name="description" content="Join Darshan and Raksha for their wedding celebrations on 21 and 22 February 2027 at The Tamarind Tree, Bengaluru.">
+<meta name="invitation-edition" content="Courtyard Nocturne 3.0">
 <title>Darshan &amp; Raksha · The wedding invitation</title>
 <link rel="icon" href="assets/darshan-raksha-mark.webp">
 <link rel="preload" as="image" media="(orientation: portrait)" href="assets/gates.webp" fetchpriority="high">
 <link rel="preload" as="image" media="(orientation: landscape)" href="assets/gates-wide.webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="light.css">
 <script defer src="config.js"></script>
 <script defer src="details.js"></script>
 <script defer src="invitation.js"></script>
@@ -50,7 +52,9 @@
 <main aria-label="Wedding invitation">
   <section id="invitation" data-name="The entrance" aria-label="The wedding of Darshan and Raksha">
     <div class="content landing" inert>
-      <h1>Some days are meant<br>to be shared.</h1>
+      <span class="thread" aria-hidden="true"></span>
+      <h1>With your blessings,</h1>
+      <p>we begin our life together.</p>
     </div>
     <button id="cover" aria-label="Open Darshan and Raksha’s invitation">
       <span class="portal" aria-hidden="true">
@@ -90,14 +94,19 @@
     <div class="content">
       <figure>
         <div class="portrait"><img class="photo" alt=""><div class="engraving" aria-hidden="true"></div></div>
-        <figcaption><span class="names"></span></figcaption>
+        <figcaption><span class="names"></span><span class="thread" aria-hidden="true"></span></figcaption>
       </figure>
-      <p>We’ve pictured this day so often.<br>You’ve always been in it.</p>
+      <p>When we picture our wedding day,<br>we see you there, too.</p>
     </div>
   </section>
   <section id="venue" data-name="The venue" aria-label="The venue">
     <div class="content destination"></div>
-    <footer><p>We can’t wait to see you there.</p><a href="https://alottt.com" target="_blank" rel="noopener">Designed by Alottt <span>alottt.com</span><svg aria-hidden="true"><use href="#ne"/></svg></a></footer>
+    <footer>
+      <div class="signoff"><span class="thread" aria-hidden="true"></span>
+        <p>We can’t wait to celebrate with you.</p>
+        <span class="yours">With love,</span>
+        <span class="names"></span>
+      </div><a href="https://alottt.com" target="_blank" rel="noopener">Designed by Alottt <span>alottt.com</span><svg aria-hidden="true"><use href="#ne"/></svg></a></footer>
   </section>
 </main>
 <output role="status"></output>

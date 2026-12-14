@@ -3,4 +3,4 @@ The original Courtyard ZIP supplies the peacock gates, gopuram, courtyard, trees
 
 The supplied photograph CBP_3209 (1).JPG is retained as assets/couple.jpg. The supplied recording is My Heart, My Life by Nusrat Fateh Ali Khan and Michael Brook. The configured YouTube Music link is an external fallback. No licence for redistribution is granted by this package. Confirm the relevant permissions with the owners before publishing.
 
-The brass handles, portrait mount, custom petal surface and light choreography are defined in the project code. Petal views are packed in assets/petals.webp. Cormorant Garamond and Pinyon Script have their SIL Open Font License texts in assets/fonts. Designed by Alottt.
+The ceremony close-ups and the background behind the couple come from the supplied project assets. The portrait mount, petal surface and light choreography are defined in the project code. Petal views are packed in assets/petals.webp. Cormorant Garamond and Pinyon Script have their SIL Open Font License texts in assets/fonts. Designed by Alottt.
