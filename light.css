@@ -1,14 +1,14 @@
 /* The active image owns the lighting, so movement stays registered with the scene. */
-.air,.illumination{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.drift,.air,.illumination{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .air{z-index:1}
-.air i,.illumination i{position:absolute;display:block;aspect-ratio:1}
+.drift i,.air i,.illumination i{position:absolute;display:block;aspect-ratio:1}
 .illumination i{translate:-50% -50%;opacity:0}
 .developed .illumination,.developed .air{animation:unveilLight 1.2s .35s both}
 @keyframes unveilLight{from{opacity:0}to{opacity:1}}
 .scene:not(.developed) :is(.air,.illumination),.quiet :is(.air,.illumination){display:none}
-.air .fall{width:56px;top:-58px}
+.drift .fall,.air .fall{width:56px;top:-58px}
 .petal{background:url(assets/petals.webp) no-repeat}
-.developed .fall{animation:floatDown var(--speed) linear var(--delay) infinite}
+.developed .fall,body:not(.opened,.quiet) .drift .fall{animation:floatDown var(--speed) linear var(--delay) infinite}
 @keyframes floatDown{
  0%{transform:translate3d(-25px,0,0) scale(var(--size)) rotate(-20deg) rotateY(-18deg);opacity:0}
  18%{opacity:calc(.57 * var(--alpha))}
@@ -46,30 +46,10 @@
 @keyframes flame{0%,100%{opacity:.8;transform:scale(.8,1.8) skew(8deg)}35%{opacity:.97;transform:scale(.78,2.7) skew(-6deg)}62%{opacity:.58;transform:scale(1,1.6) skew(6deg)}}
 @media(prefers-reduced-motion:reduce){.air,.illumination{display:none}}
 
-/* A second photograph enters the same pool of light on phones. */
-.cutaway{display:none}
-@media(orientation:portrait) and (prefers-reduced-motion:no-preference){
- body:not(.quiet) .developed.detail-ready .cutaway{
-  position:absolute;inset:0;display:block;opacity:0;overflow:hidden;
-  animation:detail 1.65s 3.55s ease-in-out forwards;
- }
- .cutaway img{
-  position:absolute;left:0;bottom:0;width:100%;height:54%;object-fit:cover;
-  mask-image:linear-gradient(transparent,#000 26%);-webkit-mask-image:linear-gradient(transparent,#000 26%);
- }
- .developed.detail-ready .cutaway img{animation:closeView 7s 3s ease-out both}
- .bangles .cutaway img{height:52%;object-position:44% 50%}
- .sangeet .cutaway img{height:54%;object-position:61% 50%}
- .mehendi .cutaway img,.wedding .cutaway img{
-  top:0;bottom:auto;height:55%;
-  mask-image:linear-gradient(black 68%,transparent);-webkit-mask-image:linear-gradient(black 68%,transparent)
- }
- .wedding .cutaway{background:linear-gradient(transparent 32%,#372018 49%,#30190d 69%,#271408)}
- .wedding .cutaway img{height:56%;mask-image:linear-gradient(black 69%,transparent);-webkit-mask-image:linear-gradient(black 69%,transparent)}
- .developed.wedding.detail-ready .cutaway{animation-delay:4.75s!important}
-}
-@keyframes detail{to{opacity:1}}
-@keyframes closeView{from{transform:scale(1.09)}to{transform:scale(1)}}
 
-/* Preserve a still departing image during the dissolve. */
-.scene.developed:not(.live) :is(.illumination,.air,.cutaway,.illumination i,.air i,.cutaway img){animation-play-state:paused}
+.scene.developed:not(.live) :is(.illumination,.air,.illumination i,.air i){animation-play-state:paused}
+.drift{bottom:28%;mask-image:linear-gradient(black 72%,transparent)}
+.opened .drift,.quiet .drift,.economy .drift i:nth-child(even){display:none}
+.painting .air{mask-image:linear-gradient(black 41%,#0004 64%,transparent)}
+@media(orientation:landscape){.drift{bottom:0}.painting .air{mask-image:none;max-width:var(--art-width)}.painting:is(.mehendi,.sangeet) .air{left:auto;width:var(--art-width)}}
+.economy .developed .shade{display:none}

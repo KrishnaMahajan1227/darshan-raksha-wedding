@@ -1,6 +1,11 @@
-# Credits
-The original Courtyard ZIP supplies the peacock gates, gopuram, courtyard, trees, swing fallback, mobile ceremonies, monogram, scalloped invitation, tassel, parchment rods and local fonts. The wide Haldi, Mehendi, Bangle Ceremony, Sangeet and Wedding scenes come from the owner-supplied Darshan_Raksha_Royal_Edition_Final.zip. These settings are artistic illustrations. They do not document the actual venue. The source packages credit AI-generated artwork among their imagery.
+# Darshan & Raksha · Artwork and music
 
-The supplied photograph CBP_3209 (1).JPG is retained as assets/couple.jpg. The supplied recording is My Heart, My Life by Nusrat Fateh Ali Khan and Michael Brook. The configured YouTube Music link is an external fallback. No licence for redistribution is granted by this package. Confirm the relevant permissions with the owners before publishing.
+The swing, the walk into the courtyard, the veranda and the five ceremony paintings are AI-assisted illustrations in a watercolour style. The reference materials were the supplied portrait, the approved venue artwork and the opening illustration. The characters are artistic interpretations. The imagined moments and décor are illustrative.
 
-The ceremony close-ups and the background behind the couple come from the supplied project assets. The portrait mount, petal surface and light choreography are defined in the project code. Petal views are packed in assets/petals.webp. Cormorant Garamond and Pinyon Script have their SIL Open Font License texts in assets/fonts. Designed by Alottt.
+The project retains the venue artwork on the closing page along with the original monogram, invitation outline, scroll hardware, tassel, fallback swing image and local fonts. The photographed couple appear in a custom SVG mount. The deckled paper masks and petal textures have their source files in MAKE_PAPER.cjs and BUILD_PETALS.js.
+
+The supplied photograph CBP_3209 (1).JPG appears as assets/couple.jpg. The supplied recording is My Heart, My Life by Nusrat Fateh Ali Khan and Michael Brook. The original YouTube Music link is available if local playback fails. Confirm rights with the owners before public distribution.
+
+Cormorant Garamond and Pinyon Script have their SIL Open Font License texts in assets/fonts.
+
+Designed by Alottt.

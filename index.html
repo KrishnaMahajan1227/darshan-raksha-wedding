@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#35090c">
+<meta name="theme-color" content="#fff6e2">
 <meta name="description" content="Join Darshan and Raksha for their wedding celebrations on 21 and 22 February 2027 at The Tamarind Tree, Bengaluru.">
-<meta name="invitation-edition" content="Courtyard Nocturne 3.0">
+<meta name="invitation-edition" content="The Painted Courtyard 6.0">
 <title>Darshan &amp; Raksha · The wedding invitation</title>
 <link rel="icon" href="assets/darshan-raksha-mark.webp">
-<link rel="preload" as="image" media="(orientation: portrait)" href="assets/gates.webp" fetchpriority="high">
-<link rel="preload" as="image" media="(orientation: landscape)" href="assets/gates-wide.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(orientation: portrait)" href="assets/overture.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(orientation: landscape)" href="assets/overture-wide.webp" fetchpriority="high">
+<link rel="stylesheet" href="local.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="light.css">
 <script defer src="config.js"></script>
@@ -26,7 +27,18 @@
   <symbol id="reprise" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></symbol>
   <symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M6 12H4v9h16v-9h-2"/></symbol>
 </svg>
-<div class="stage" aria-hidden="true"></div>
+<div class="stage" aria-hidden="true">
+  <div class="front">
+    <div class="swing-view">
+      <picture>
+        <source media="(orientation: landscape)" srcset="assets/overture-wide.webp">
+        <img alt="" src="assets/overture.webp" fetchpriority="high">
+      </picture>
+      <i class="sun"></i>
+    </div>
+    <div class="drift"></div>
+  </div>
+</div>
 <header>
   <a class="mark" href="#invitation" aria-label="Return to the beginning"><img src="assets/darshan-raksha-mark.webp" alt=""></a>
   <div class="tools">
@@ -50,22 +62,17 @@
   </div>
 </dialog>
 <main aria-label="Wedding invitation">
-  <section id="invitation" data-name="The entrance" aria-label="The wedding of Darshan and Raksha">
+  <section id="invitation" data-name="The wedding swing" aria-label="The wedding of Darshan and Raksha">
     <div class="content landing" inert>
-      <span class="thread" aria-hidden="true"></span>
-      <h1>With your blessings,</h1>
-      <p>we begin our life together.</p>
+      <small class="city"></small>
+      <h1></h1>
+      <p>Come, walk with us.<br>The courtyard is waiting.</p>
     </div>
     <button id="cover" aria-label="Open Darshan and Raksha’s invitation">
-      <span class="portal" aria-hidden="true">
-        <span class="jamb left"></span><span class="wing left"></span>
-        <span class="wing right"></span><span class="jamb right"></span>
-      </span>
       <span class="lettering" aria-hidden="true">
-        <img class="crest" src="assets/darshan-raksha-mark.webp" alt="">
-        <small>The wedding of</small>
+        <small class="ruling">The wedding of</small>
         <span class="signature"></span>
-        <span class="cover-date"></span>
+        <span class="cover-date"></span><span class="cover-place"></span>
       </span>
     </button>
   </section>
@@ -96,14 +103,14 @@
         <div class="portrait"><img class="photo" alt=""><div class="engraving" aria-hidden="true"></div></div>
         <figcaption><span class="names"></span><span class="thread" aria-hidden="true"></span></figcaption>
       </figure>
-      <p>When we picture our wedding day,<br>we see you there, too.</p>
+      <p>When we picture this day,<br>you’re in it.</p>
     </div>
   </section>
   <section id="venue" data-name="The venue" aria-label="The venue">
     <div class="content destination"></div>
     <footer>
       <div class="signoff"><span class="thread" aria-hidden="true"></span>
-        <p>We can’t wait to celebrate with you.</p>
+        <p>Save us a hug when you arrive.</p>
         <span class="yours">With love,</span>
         <span class="names"></span>
       </div><a href="https://alottt.com" target="_blank" rel="noopener">Designed by Alottt <span>alottt.com</span><svg aria-hidden="true"><use href="#ne"/></svg></a></footer>
