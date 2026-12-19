@@ -21,6 +21,17 @@ for(const f of manifest){
     for(const m of css.matchAll(/url\((assets\/[^)]+)\)/g))assert(manifest.includes(m[1]),m[1]);
   }
 }
+const start=fs.readFileSync(folder+'first-paint.css','utf8');
+assert.equal((start.match(/data:image\/webp;base64,/g)||[]).length,4,'Expected both orientations of the two opening images');
+for(const title of ['overture','overture-wide','walk','walk-wide']){
+ const name='assets/'+title+'.webp';
+ assert(manifest.includes(name)&&html.includes('href="'+folder.slice('invitation-dist/'.length)+name+'"'),name+' must be preloaded');
+}
+assert(manifest.includes('assets/dusk.webp'));
+for(const name of ['overture','overture-wide','walk','walk-wide','haldi','mehendi','bangles','sangeet','wedding','dusk']){
+ const file=fs.readFileSync(folder+'assets/'+name+'.webp');
+ assert.equal(file.toString('ascii',8,12),'WEBP');
+}
 const cfg=fs.readFileSync(folder+'config.js','utf8');
 for(const m of cfg.matchAll(/(?:photo|audio):"(assets\/[^"]+)"/g))assert(manifest.includes(m[1]),m[1]);
 console.log('Verified entry page, CSS links and '+manifest.length+' published files.');

@@ -69,6 +69,11 @@ for(const e of events){
   ${e===wedding?'<strong>'+place+'</strong>':''}
   <div class="actions"><button class="line" data-save="${e.id}">Add to calendar</button>${e===wedding?directions:''}</div>
  </div>`;
+ // A single pass of foil catches the light after the calligraphy settles.
+ const heading=s.querySelector('h2'),foil=document.createElement('span');
+ foil.className='foil';foil.setAttribute('aria-hidden','true');
+ foil.textContent=heading.textContent;
+ heading.append(foil);
  $('#venue').before(s);
 }
 $('.destination').innerHTML=`<small>See you in ${c.city}</small>
@@ -82,12 +87,14 @@ const sections=[...document.querySelectorAll('main section')];
 $('nav').innerHTML=sections.map(s=>{const e=events.find(v=>v.id===s.id);return `<a href="#${s.id}">${s.dataset.name}${e?'<small>'+day(e.date)+' '+new Date(e.date+'T12:00:00').toLocaleDateString('en-GB',{month:'short'})+(e.start?'<br>'+clockLabel(e.start):'')+'</small>':icon('ne')}</a>`}).join('');
 
 // Use one native audio element. A pause is a persistent choice for this visit.
+let musicPosition=()=>null;
 function setupSong(){
  const link=new URL(c.song),song=$('#song'),button=$('#music'),track=$('#track');
  link.searchParams.set('t',c.startSeconds+'s');
  song.href=track.href=link.href;
  let paused=false,unavailable=false,fadeTimer;
  const audio=new Audio();
+ musicPosition=()=>audio.paused||audio.readyState<2||unavailable?null:audio.currentTime;
  function fallback(){
    clearInterval(fadeTimer);unavailable=true;
    button.hidden=true;song.hidden=false;

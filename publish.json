@@ -1,4 +1,5 @@
 [
+  "first-paint.css",
   "config.js",
   "details.js",
   "invitation.js",
@@ -29,11 +30,11 @@
   "assets/scalloped-folio.svg",
   "assets/swing.webp",
   "assets/tassel.webp",
-  "assets/venue-desktop.webp",
-  "assets/venue-mobile.webp",
+  "assets/dusk.webp",
   "assets/veranda.webp",
   "assets/walk-wide.webp",
   "assets/walk.webp",
   "assets/wash.png",
-  "assets/wedding.webp"
+  "assets/wedding.webp",
+  "ceremonies.css"
 ]

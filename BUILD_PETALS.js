@@ -13,11 +13,17 @@ function buildPetals(){
    if(cache.has(key))return cache.get(key);
    const tile=make(56,56),ctx=tile.getContext('2d');
    const angle=frame*tau/48, pitch=.62*sin(angle*2+.4),yaw=angle;
-   const base={saffron:[255,160,14],lemon:[255,212,86],ivory:[255,236,197],rose:[199,58,50]}[color];
+   const base={saffron:[255,160,14],lemon:[255,212,86],ivory:[255,249,223],rose:[176,35,59]}[color];
    function vertex(u,v){
      const w=(.12+.88*pow(Math.max(0,sin(Math.PI*pow(v,.7))),.54));
-     const x=u*w*.68,y=1.6*(v-.5)+.13*cos(u*4)*pow(1-v,3);
-     const z=.34*x*x+.42*y*y-.15*y+.06*sin(4*u+v*2);
+     // Marigold florets have a ruffled lip and narrow tubular base.
+     // Mogra is tapered. The rose is cupped with a shallow central notch.
+     const rose=color==='rose',mogra=color==='ivory';
+     const width=rose?.76*w:mogra?.38*pow(Math.max(.002,sin(v*Math.PI)),.75):
+          (.093+.37*pow(1-v,.57))*(.99+.07*sin(v*8));
+     const hem=rose?.12*cos(u*4):mogra?0:.085*cos(u*10+.32);
+     const x=u*width+.12*sin(v*Math.PI),y=1.57*(v-.5)+hem*pow(1-v,3);
+     const z=(rose?.52:.35)*x*x+.40*y*y-.14*y+(rose?.046:mogra?.028:.088)*sin((rose?4:7)*u+v*2);
      const a=x*cos(yaw)+z*sin(yaw),b=z*cos(yaw)-x*sin(yaw);
      return [28+25*a,28+25*(y*cos(pitch)-b*sin(pitch)),b*cos(pitch)+y*sin(pitch)];
    }

@@ -18,7 +18,7 @@ const invitation = {
     {id:"mehendi", prelude:"A hidden name", title:"Mehendi", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
      line:"Somewhere in those little vines is his name. She won’t give him a hint."},
     {id:"bangles", prelude:"Green glass & gold", title:"Bangle Ceremony", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
-     line:"He slips on the first green bangle. She lifts her wrist to hear it sing."},
+     line:"He leans in to say something. Her bangles get the first word."},
     {id:"sangeet", prelude:"Under the lights", title:"Sangeet", date:"2027-02-21", start:"", end:"", dress:"", colour:"",
      line:"“Just one song,” they said. Then the music started."},
     {id:"wedding", prelude:"Reshimgath", title:"The Wedding", date:"2027-02-22", start:"", end:"", dress:"", colour:"",

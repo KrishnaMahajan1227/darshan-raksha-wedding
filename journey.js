@@ -4,14 +4,14 @@ const scenes={
  invitation:['walk','walk-wide'],letter:['veranda',null],
  date:['veranda',null],couple:['veranda',null],
  ...Object.fromEntries(events.map(e=>[e.id,[e.id,null]])),
- venue:['venue-mobile','venue-desktop']
+ venue:['dusk',null]
 };
 const pages=sections.map((section,i)=>{
  const id=section.id,layer=document.createElement('div');
  layer.className='scene '+id;
  layer.innerHTML=`<div class="lens"><div class="image"><picture></picture></div></div>`;
- if(events.some(e=>e.id===id)){
-   layer.classList.add('painting');
+ if(events.some(e=>e.id===id)||id==='venue'){
+   if(id!=='venue')layer.classList.add('painting');
    const plate=document.createElement('div');
    plate.className='plate';
    const picture=layer.querySelector('picture');
@@ -40,14 +40,18 @@ function prepare(page){
      try{await photo.decode()}catch{}
      if(photo.naturalWidth)layer.classList.add('ready');
      // Assemble the next scene while its photo is offscreen.
-     if(page.i>0&&page.i!==active)atmosphere.warm(page);
+     if(page.i!==active)atmosphere.warm(page);
      resolve();
    };
    photo.onerror=()=>{
      if(picture.querySelector('source')){
        picture.querySelector('source').remove();
        photo.src=asset('assets/'+portraitFile+'.webp');
-     }else resolve();
+     }else{
+       photo.hidden=true;
+       // Leave the embedded, matching courtyard study on screen on a failed connection.
+       resolve();
+     }
    };
  });
  picture.append(photo);
@@ -60,22 +64,46 @@ const flow=$('#flow');
 let active=0, elapsed=0, auto=c.autoplay&&!reduced.matches, pending=null, switching=false;
 let opened=false, frame=0, last=0, ticket=0, held=false, completeAt=0;
 const atmosphere=createAtmosphere();
+const veil=$(".honey");
 const firstPainting=$('.swing-view img');
-let coverReady=firstPainting.complete,enterRequested=false;
-function readyToRead(){
- if(coverReady)return;
- coverReady=true;
- if(!opened){
-   elapsed=0;last=performance.now();
-   resume();
- }
+// The swing, lettering and courtyard have distinct readiness gates.
+// Never begin a crossfade into a picture the browser is still decoding.
+let coverReady=false,enterRequested=false,courtyardReady=false;
+function settle(el){
+ if(!el.complete)return new Promise(resolve=>{
+   el.addEventListener('load',resolve,{once:true});
+   el.addEventListener('error',resolve,{once:true});
+ }).then(()=>settle(el));
+ if(!el.naturalWidth){el.hidden=true;return Promise.resolve()}
+ return el.decode?el.decode().catch(()=>{}):Promise.resolve();
 }
-if(!coverReady){
- firstPainting.addEventListener('load',readyToRead,{once:true});
- firstPainting.addEventListener('error',readyToRead,{once:true});
- setTimeout(readyToRead,8500);
+function startOverture(){
+ const hero=settle(firstPainting).then(()=>{
+   if(firstPainting.naturalWidth)body.classList.add('focused');
+ });
+ const type=document.fonts?Promise.allSettled([
+   document.fonts.load('50px Script'),document.fonts.load('italic 20px Book')
+ ]):Promise.resolve();
+ // If offline or stalled, keep the inline low-resolution artwork available.
+ Promise.race([Promise.all([hero,type]),wait(3500)]).then(()=>{
+   requestAnimationFrame(()=>{
+     coverReady=true;
+     body.classList.remove('binding');
+     if(opened)return;
+     elapsed=0;last=performance.now();
+     assessMotion();resume();
+   });
+ });
+ Promise.race([prepare(pages[0]),wait(11500)]).then(()=>{
+   // The next two frames let the browser paint behind the cover.
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     courtyardReady=true;
+     // Build the registered lighting in advance, without starting its animation.
+     if(!opened)atmosphere.warm(pages[0]);
+     if(!opened){account();resume()}
+   }));
+ });
 }
-let waitingLight;
 function state(){
  flow.classList.toggle('stopped',!auto);
  flow.setAttribute('aria-label',auto?'Pause automatic chapters':'Play automatic chapters');
@@ -101,7 +129,7 @@ function schedule(){
  clearTimeout(frame);frame=0;
  if(held||switching||document.hidden||chapters.open)return;
  const duration=1000*(c.timing[opened?pages[active].id:'opening']||9);
- if(!opened&&!coverReady&&!enterRequested)return;
+ if(!opened&&(!coverReady||!courtyardReady))return;
  let deadline=!opened&&enterRequested?completeAt:pending!==null?completeAt:auto&&active<pages.length-1?Math.max(completeAt,duration):Infinity;
  if(active===2&&!parchment.classList.contains('unrolled')&&!drag)deadline=Math.min(deadline,490);
  if(isFinite(deadline))frame=setTimeout(advance,Math.max(1,deadline-elapsed));
@@ -128,7 +156,7 @@ function advance(){
 function updateMotionMode(){
  body.classList.toggle('quiet',simple());
  if(simple()){auto=false;atmosphere.stop();completeAt=active===2?600:0}
- else if(opened){atmosphere.start(pages[active])}
+ else atmosphere.start(opened?pages[active]:null)
  state();resume();
 }
 function show(index,focus=false){
@@ -143,7 +171,7 @@ function show(index,focus=false){
  old.layer.style.zIndex=1;
  active=index;
  elapsed=0;last=performance.now();pending=null;switching=false;
- completeAt=simple()?0:!opened?1850:({invitation:3160,letter:2040,date:2020,couple:1770,venue:2360,wedding:2030}[page.id]||1940);
+ completeAt=simple()?0:!opened?2210:({invitation:3600,letter:2040,date:2020,couple:1770,venue:2360,wedding:2540,haldi:2520,mehendi:2630,bangles:2620,sangeet:2630}[page.id]||1940);
  page.section.hidden=false;
  if(page.id==='date'){
    finishDrag();
@@ -158,12 +186,12 @@ function show(index,focus=false){
  page.layer.classList.add('live','developed');
  body.dataset.view=page.id;
  prepare(page);
- if(index+1<pages.length){
-   setTimeout(()=>{if(index===active)prepare(pages[index+1])},2450);
+ if(index>0&&index+1<pages.length){
+   setTimeout(()=>{if(index===active)prepare(pages[index+1])},pages[index+1].layer.classList.contains('painting')?1310:2450);
  }
  scrollTo(0,0);
  if(focus){page.section.tabIndex=-1;page.section.focus({preventScroll:true})}
- if(opened&&!simple())atmosphere.start(page);else atmosphere.stop();
+ if(!simple())atmosphere.start(opened?page:null);else atmosphere.stop();
  if(index!==2)clearTimeout(clockTimeout);
  state();resume();
 }
@@ -185,7 +213,7 @@ function assessMotion(){
 function requestEntry(){
  if(opened)return;
  account();
- if(simple()||elapsed>=completeAt){unveil();return}
+ if(coverReady&&courtyardReady&&(simple()||elapsed>=completeAt)){unveil();return}
  enterRequested=true;resume();
 }
 function unveil(instant=false){
@@ -194,19 +222,17 @@ function unveil(instant=false){
  body.classList.remove('returning');
  body.classList.toggle('instant',instant);
  body.classList.add('opened');
+ if(!instant&&!simple())veil.className='honey orchard';
  cover.inert=true;landing.inert=false;
  if(document.activeElement===cover){landing.tabIndex=-1;landing.focus({preventScroll:true})}
- if(!instant)setTimeout(()=>{if(opened&&active===0)prepare(pages[1])},1850);
- elapsed=0;last=performance.now();completeAt=instant||simple()?0:3160;
- if(!instant&&!simple()){
-   // Let the courtyard come into focus before the light moves.
-   waitingLight=setTimeout(()=>{if(opened&&active===0&&!switching)atmosphere.start(pages[0])},1450);
- }
+ if(!instant)setTimeout(()=>{if(opened&&active===0)prepare(pages[1])},1730);
+ elapsed=0;last=performance.now();completeAt=instant||simple()?0:3600;
+ if(!instant&&!simple()){atmosphere.start(pages[0]);atmosphere.breeze(1)}
  resume();
 }
 function reset(){
  ++ticket;
- clearTimeout(waitingLight);
+ veil.className='honey';
  const entry=pages[0].layer;
  entry.querySelectorAll('.illumination,.air').forEach(n=>n.remove());
  delete entry.dataset.lit;
@@ -230,15 +256,21 @@ async function visit(index,focus=false){
  if(index===0){reset();return}
  if(index===active&&!switching){elapsed=0;last=performance.now();resume();return}
  const token=++ticket;
- if(!opened)unveil(true);
  switching=true;
  const old=pages[active], page=pages[index];
- await Promise.race([prepare(page),wait(720)]);
+ await Promise.race([prepare(page),wait(index===1?8500:page.layer.classList.contains('painting')?6500:2400)]);
  if(token!==ticket)return;
- const entering=old.i===0&&index===1;
+ // Menu jumps from the swing go directly to the requested page.
+ const direct=!opened;
+ if(direct)unveil(true);
+ const entering=!direct&&old.i===0&&index===1;
  old.section.classList.add('leaving');
- if(entering)old.layer.classList.add('approach');
- if(!simple())await wait(entering?435:200);
+ if(entering&&!simple()){
+   old.layer.classList.add('approach');
+   veil.className='honey corridor';
+   atmosphere.breeze(-1);
+ }
+ if(!simple()&&!direct)await wait(entering?805:200);
  if(token!==ticket)return;
  show(index,focus||old.section.contains(document.activeElement));
 }
@@ -259,12 +291,12 @@ function step(dir){
 cover.onclick=requestEntry;
 flow.onclick=()=>{
  account();
- auto=!auto;pending=null;
+ auto=!auto;pending=null;enterRequested=false;
  if(auto&&elapsed>completeAt)elapsed=completeAt;
  state();resume();
 };
 menu.onclick=()=>{
- pending=null;
+ pending=null;enterRequested=false;
  [...$('nav').children].forEach((el,i)=>{
    if(active===i)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current');
  });
@@ -321,7 +353,7 @@ const initial=pages.findIndex(p=>'#'+p.id===location.hash);
 body.classList.remove('warming');
 body.classList.toggle('quiet',simple());
 show(0);
-assessMotion();
+startOverture();
 if(initial>0){auto=false;visit(initial)}
 // A guest may open a direct link while this same tab is already showing another scene.
 window.addEventListener('hashchange',()=>{

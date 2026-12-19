@@ -5,21 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff6e2">
 <meta name="description" content="Join Darshan and Raksha for their wedding celebrations on 21 and 22 February 2027 at The Tamarind Tree, Bengaluru.">
-<meta name="invitation-edition" content="The Painted Courtyard 6.0">
+<meta name="invitation-edition" content="The Painted Courtyard 6.6">
 <title>Darshan &amp; Raksha · The wedding invitation</title>
+<link rel="preload" as="image" href="assets/darshan-raksha-mark.webp" fetchpriority="high">
 <link rel="icon" href="assets/darshan-raksha-mark.webp">
 <link rel="preload" as="image" media="(orientation: portrait)" href="assets/overture.webp" fetchpriority="high">
 <link rel="preload" as="image" media="(orientation: landscape)" href="assets/overture-wide.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(orientation: portrait)" href="assets/walk.webp">
+<link rel="preload" as="image" media="(orientation: landscape)" href="assets/walk-wide.webp">
 <link rel="stylesheet" href="local.css">
+<link rel="stylesheet" href="first-paint.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="ceremonies.css">
 <script defer src="config.js"></script>
 <script defer src="details.js"></script>
 <script defer src="invitation.js"></script>
 <script defer src="atmosphere.js"></script>
 <script defer src="journey.js"></script>
 </head>
-<body class="warming">
+<body class="warming binding">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v5m8-5v5M4 11h16m-8 2v5m-2.5-2.5h5"/></symbol>
@@ -29,16 +34,18 @@
 </svg>
 <div class="stage" aria-hidden="true">
   <div class="front">
-    <div class="swing-view">
+    <div class="folio"><div class="swing-view">
       <picture>
         <source media="(orientation: landscape)" srcset="assets/overture-wide.webp">
-        <img alt="" src="assets/overture.webp" fetchpriority="high">
+        <img alt="" decoding="async" src="assets/overture.webp" fetchpriority="high">
       </picture>
       <i class="sun"></i>
     </div>
-    <div class="drift"></div>
+    </div>
   </div>
+  <div class="honey"></div>
 </div>
+<canvas id="flowers" aria-hidden="true"></canvas>
 <header>
   <a class="mark" href="#invitation" aria-label="Return to the beginning"><img src="assets/darshan-raksha-mark.webp" alt=""></a>
   <div class="tools">
@@ -70,6 +77,7 @@
     </div>
     <button id="cover" aria-label="Open Darshan and Raksha’s invitation">
       <span class="lettering" aria-hidden="true">
+        <img fetchpriority="high" class="seal" width="650" height="452" src="assets/darshan-raksha-mark.webp" alt="">
         <small class="ruling">The wedding of</small>
         <span class="signature"></span>
         <span class="cover-date"></span><span class="cover-place"></span>

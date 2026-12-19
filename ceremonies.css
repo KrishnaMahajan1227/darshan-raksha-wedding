@@ -1,0 +1,176 @@
+/* Each light originates at the stationary object that casts it. */
+.painting.developed :is(.dawn,.caustic,.churi,.ringLight,.ember){
+ animation:var(--effect) var(--speed) var(--delay) ease-in-out infinite both
+}
+.painting.developed .illumination{animation:unveilLight .87s .19s backwards}
+.dawn{
+ --effect:shiftSun;transform-origin:50% 0;
+ background:repeating-conic-gradient(from 194deg at 50% 0%,#ffc66500,#ffcd7317 4deg,#fff1aa75 9deg,#ffcd7300 11deg,#ffcf7322 15deg,#fff6b409 17deg,#ffed9e45 26deg,#fff2b800 28deg);
+ mask:radial-gradient(ellipse at 50% 0%,#000 0%,#0009 23%,#0003 41%,transparent 63%);
+}
+.illumination .dawn{translate:-50% -12%;aspect-ratio:.7}
+@keyframes shiftSun{
+ 0%,100%{opacity:.2;transform:rotate(6deg) scaleY(.71)}
+ 49%{opacity:1;transform:rotate(23deg) scaleY(1.1)}
+}
+.painting .jewel{background:radial-gradient(closest-side,#ffffed 5%,#fffbcf 11%,#ffda7678 26%,#ffbc3424 59%,transparent)}
+.painting .jewel:before,.painting .jewel:after{opacity:.92;inset:48.7% -9%}
+.illumination .ember{
+ --effect:lift;
+ background:radial-gradient(closest-side,#fffcde 11%,#fee487 23%,#ff8f1daa 53%,transparent);
+}
+@keyframes lift{
+ 0%{opacity:0;transform:translate(0,0) scale(.36)}
+ 17%{opacity:.91;transform:translate(5px,-8vmin)}
+ 37%{opacity:.63;transform:translate(-6px,-17vmin) scale(1.1)}
+ 80%,100%{opacity:0;transform:translate(var(--scatter),-41vmin) scale(.34)}
+}
+.scene.sangeet .illumination .ray{
+ --effect:roving;
+ background:conic-gradient(from 156deg at 50% 2%,transparent,#ffb25648 11deg,#ffcd6999 20deg,#ffe6aaaa 24deg,#ffcf8677 29deg,#ffc77433 39deg,transparent 49deg);
+ mask-image:linear-gradient(transparent,#000 5%,#0009 28%,#0004 58%,transparent 86%);
+ aspect-ratio:.51;transform-origin:50% 1%;
+}
+.scene.sangeet .illumination .plum{
+ background:conic-gradient(from 163deg at 50% 2%,transparent,#b492e846 9deg,#fed3f5bd 18deg,#d287fa66 24deg,transparent 36deg)
+}
+.scene.sangeet .illumination .reflected{--effect:rovingRight}
+@keyframes roving{
+ 0%,100%{opacity:.57;transform:rotate(-42deg) scaleX(.75)}
+ 45%{opacity:.84;transform:rotate(2deg) scaleX(.93)}
+ 72%{opacity:.42;transform:rotate(-9deg) scaleX(.54)}
+}
+@keyframes rovingRight{
+ 0%,100%{opacity:.43;transform:rotate(-9deg) scaleX(.87)}
+ 42%{opacity:.8;transform:rotate(39deg) scaleX(.75)}
+ 68%{opacity:.51;transform:rotate(14deg) scaleX(.55)}
+}
+.sangeet .illumination .accent{
+ background:radial-gradient(closest-side,#fffcef,#ffe8a6b8 17%,#ffae4580 34%,#ff963629 59%,transparent)
+}
+.sangeet .illumination .bulb{background:radial-gradient(closest-side,#fff 8%,#fff7abfc 19%,#ffd05bad 31%,#ffa9414d 54%,transparent)}
+.sangeet .halo{--effect:orchestra;background:radial-gradient(closest-side,#ffe395b2 4%,#ffd77b8a 42%,#ffc477cb 56%,#ffa45046 68%,transparent)}
+@keyframes orchestra{
+ from{opacity:0;transform:translate(-3px,40%) scale(.54)}
+ 39%{opacity:.84}
+ 69%{opacity:.29}
+ to{opacity:0;transform:translate(8px,-123%) scale(1.06)}
+}
+/* Reveal plates under a changing wash of light. No opaque panel edges. */
+body:not(.quiet) .scene.painting.live.ready .lens:after{
+ content:"";position:absolute;pointer-events:none;
+ inset:-20%;mask:none;transform:none;
+ background:var(--spill);animation:var(--reveal) 1.88s .02s cubic-bezier(.28,.4,.21,1) both;
+}
+.painting.haldi{--reveal:sunrise;--spill:radial-gradient(ellipse at 58% 26%,#fffcde,#ffe2929e 34%,transparent 68%)}
+.painting.mehendi{--reveal:sunrise;--spill:radial-gradient(ellipse at 75% 34%,#fff0b6bf,#c1ad5349 28%,transparent 51%)}
+.painting.bangles{--reveal:glint;--spill:linear-gradient(108deg,transparent 26%,#ffc8794f 43%,#ffefada8 51%,#ffe59924 56%,transparent 68%)}
+.painting.sangeet{--reveal:lightsUp;--spill:radial-gradient(ellipse at 50% 27%,#fff9cebd,#ffc4866b 19%,#743c754a 41%,transparent 66%)}
+.painting.wedding{--reveal:offering;--spill:radial-gradient(ellipse at 52% 84%,#ffe0a3e0,#f189423d 42%,transparent 69%)}
+@keyframes sunrise{from{opacity:0;transform:scale(.61)}30%{opacity:.93}to{opacity:0;transform:scale(1.3) translate(-12%,9%)}}
+@keyframes glint{from{opacity:0;transform:translate(-55%,0)}36%{opacity:.96}to{opacity:0;transform:translate(46%,0)}}
+@keyframes lightsUp{from{opacity:0;transform:scale(.8,.24)}33%{opacity:.94}to{opacity:0;transform:scale(1.2,1.1)}}
+@keyframes offering{from{opacity:0;transform:translateY(18%)}32%{opacity:1}to{opacity:0;transform:translateY(-38%)}}
+/* All positions refer to the uncut painted page, including the skin and gold. */
+.painting.developed .image{animation-timing-function:cubic-bezier(.26,.5,.24,1)}
+.painting.mehendi.developed .image{animation:hennaView 7.4s cubic-bezier(.32,.68,.29,1) both;transform-origin:62% 48%}
+.painting.bangles.developed .image{animation:glassView 7.4s cubic-bezier(.24,.42,.21,1) both;transform-origin:45% 53%}
+.painting.sangeet.developed .image{animation:duetView 8.1s cubic-bezier(.28,.5,.35,1) both;transform-origin:50% 38%}
+@keyframes hennaView{from{transform:scale(1.079) translate(-1.22%,.64%)}to{transform:scale(1.008)}}
+@keyframes glassView{from{transform:scale(1.011)}to{transform:scale(1.068) translate(1%,-1.3%)}}
+@keyframes duetView{from{transform:scale(1.074) translate(.4%,1.2%)}to{transform:scale(1)}}
+@media (orientation:portrait){
+ .painting.sangeet .lens{height:calc(var(--art-height) + 2.9dvh)}
+ .painting.sangeet .image .plate{left:50%;translate:-50% 0;top:0}
+ .painting.bangles .lens{height:calc(var(--art-height) + 5.65dvh)}
+ .painting.mehendi .image .plate{top:21%;translate:-50% -21%}
+}
+@media (orientation:portrait) and (min-aspect-ratio:.55){
+ .painting.bangles .image .plate{top:28%;translate:-50% -28%}
+ .painting.mehendi .image .plate{top:32%;translate:-50% -32%}
+}
+@media (orientation:portrait) and (min-aspect-ratio:.625){
+ .painting.mehendi .image .plate,.painting.bangles .image .plate,.painting.sangeet .image .plate{
+  width:85.2cqh;mask-image:linear-gradient(90deg,transparent,#000 12% 87%,transparent)
+ }
+ .painting.sangeet .image .plate{width:94cqh}
+}
+@media (orientation:landscape){
+ .painting.mehendi{--anchor:22%;--art-width:min(63vw,100dvh)}
+ .painting.bangles{--anchor:14%;--art-width:min(62.3vw,93.3dvh)}
+ .painting.sangeet{--anchor:0%;--art-width:min(63vw,104dvh)}
+}
+.hennaVine{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ffe292;stroke-width:2.58;stroke-linecap:round}
+.hennaVine path{stroke-dasharray:1;stroke-dashoffset:1}
+.developed .hennaVine path{animation:goldThread 4.54s .66s ease-in-out infinite both}
+.developed .hennaVine path:nth-child(2){animation-delay:1.17s}
+.developed .hennaVine path:nth-child(3){animation-delay:1.69s}
+.developed .hennaVine path:nth-child(4){animation-delay:2.12s}
+@keyframes goldThread{0%{opacity:0;stroke-dashoffset:1}9%{opacity:.98}24%,36%{opacity:.95;stroke-dashoffset:0}67%,100%{opacity:0;stroke-dashoffset:0}}
+.ringLight{--effect:blueStone;background:radial-gradient(closest-side,#fffeec,#7ae9ffbc 19%,#6dd0e863 32%,transparent)}
+@keyframes blueStone{0%,38%,100%{opacity:0;transform:scale(.26)}13%{opacity:.91;transform:scale(1.18)}}
+.illumination .caustic{
+ --effect:glassLine;aspect-ratio:3.2;rotate:34deg;
+ background:radial-gradient(ellipse,#fffde7f5 6%,#fff5ab91 26%,#e3eeac26 51%,transparent 68%)
+}
+@keyframes glassLine{
+ 0%{opacity:0;transform:translateY(189%)}
+ 12%,39%{opacity:.88}
+ 54%,100%{opacity:0;transform:translateY(-184%)}
+}
+.illumination .churi{
+ --effect:emerald;rotate:34deg;
+ background:radial-gradient(ellipse closest-side,#bdffa59e,#a9ef5966 32%,#83b43728 57%,transparent 80%);
+}
+@keyframes emerald{0%,74%,100%{opacity:0;transform:scale(.34)}30%{opacity:.83;transform:scale(.83,1.2)}}
+.bangles .flash{--effect:specular}
+@keyframes specular{0%,17%,100%{opacity:0;transform:scale(.27) rotate(4deg)}8%{opacity:1;transform:scale(1.17) rotate(27deg)}}
+.sangeet .illumination .bulb{--effect:runningLights}
+@keyframes runningLights{0%,19%,100%{opacity:.05;transform:scale(.55)}7%{opacity:.97;transform:scale(1.34)}}
+.sangeet .illumination .accent{background:radial-gradient(closest-side,#fffff6e0,#fff6aeaa 13%,#ffb9437a 36%,#ffc24b2e 60%,transparent)}
+.painting.sangeet .illumination .ray{mask-image:linear-gradient(transparent,#000 8%,#000b 32%,#0000 62%);aspect-ratio:.58}
+/* Clear the controls without clipping the hanging chandeliers. Fade the
+   upper pigment into the same indigo as the canopy. */
+@media(orientation:portrait){
+ .painting.sangeet .image .plate{
+  width:max(100cqw,72.5cqh);top:10%;left:50%;translate:-50% 0;
+  mask-image:linear-gradient(transparent,#000 6.8%);
+ }
+ .painting.sangeet .image{background:radial-gradient(ellipse at 50% 0,#16182e 1%,#26182f 34%,transparent 74%)}
+}
+@media(orientation:portrait) and (min-aspect-ratio:.621){
+ .painting.sangeet .image .plate{
+  width:86cqh;top:6%;
+  mask-image:linear-gradient(transparent,#000 6.8%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+  mask-composite:intersect;
+ }
+}
+@media(orientation:portrait) and (max-aspect-ratio:.54){
+ .painting.bangles .image .plate{
+  width:max(100cqw,77.65cqh);top:3.3%;translate:-50% 0;
+  mask-image:linear-gradient(transparent,#000 6.5%);
+ }
+ .painting.bangles .image{background:linear-gradient(112deg,#4c230e,#a75824 18%,#983b2a 29%,#972537 38%,#b86a41 54%,#843524 74%,#b9562d 86%,#81371c)}
+}
+@media(orientation:landscape){
+ .painting.sangeet .image .plate{top:5.5%;translate:-56% 0;mask-image:linear-gradient(transparent,#000 5%)}
+}
+.event h2{position:relative}
+.event h2 .foil{display:none}
+@supports (background-clip:text){
+ body:not(.quiet,.economy) .event.here h2 .foil{
+  display:block;position:absolute;inset:0;padding:inherit;text-shadow:none;
+  pointer-events:none;user-select:none;
+  background:linear-gradient(110deg,transparent 37%,#d39a4955 43%,#fff1a8cf 49%,#cf973680 52%,transparent 59%) 100% 0 / 290% 100% no-repeat;
+  -webkit-text-fill-color:transparent;color:transparent;-webkit-background-clip:text;background-clip:text;
+  animation:inscribe 1.49s 1.07s ease-in-out both;
+ }
+ body:not(.quiet,.economy) #sangeet.here h2 .foil{
+  background-image:linear-gradient(110deg,transparent 38%,#ffcb7166 44%,#fff 50%,#ffd58ec2 53%,transparent 59%)
+ }
+}
+@keyframes inscribe{
+ 0%{opacity:0;background-position:100% 0}
+ 31%,65%{opacity:.93}
+ 100%{opacity:0;background-position:0 0}
+}
