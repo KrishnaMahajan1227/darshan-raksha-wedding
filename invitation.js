@@ -13,7 +13,7 @@ const range=events[0].date.slice(0,7)===wedding.date.slice(0,7)
  : format(events[0].date)+' – '+format(wedding.date);
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const directions=`<a class="action line" href="${c.maps}" target="_blank" rel="noopener">Get directions${icon('ne')}</a>`;
-const body=document.body,chapters=$('#contents'),cover=$('#cover');
+const body=document.body,cover=$('#cover');
 const pull=$('#pull'),parchment=$('.scroll'), intro=$('#invitation');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2||navigator.connection?.saveData)body.classList.add('economy');
@@ -21,29 +21,20 @@ const simple=()=>reduced.matches;
 
 $('.landing h1').textContent=c.venue;
 $('.landing .city').textContent=c.city;
-document.title=names+' · Wedding invitation';
-document.querySelectorAll('.names,#contents-title').forEach(el=>el.textContent=names);
+document.title=names+' · A Celebration of Love, Family & Forever';
+document.querySelectorAll('.names').forEach(el=>el.textContent=names);
 $('.signature').innerHTML=`<span>${c.groom}</span><i>&amp;</i><span>${c.bride}</span>`;
 $('.cover-date').textContent=range;
 $('.cover-place').textContent=c.city;
-$('.ivory').innerHTML=`<p>With the blessings of their families</p>
+$('.ivory').innerHTML=`
+ <p>With the blessings of our beloved elders</p>
+ <div class="parents">Nisha &amp; Deelip Suryawanshi<span>along with the family of</span>Dr. Meenakshi &amp; Dr. Parthasarathy</div>
+ <p>joyfully invite you and your family<br>to celebrate the wedding of</p>
  <h2>${c.groom} <i>&amp;</i> ${c.bride}</h2>
- <p>invite you to be there<br>when they say their vows.</p>
- <div class="dates"><div><small>Celebrations</small>${format(events[0].date)}</div>
- <div><small>Wedding</small>${format(wedding.date)}</div></div>
- <a href="#venue">${place}</a>`;
-$('#date h2').textContent=format(wedding.date);
-$('.engraving').innerHTML=portraitFrame();
-const photo=$('.photo');
-function portrait(){
- if(photo.getAttribute('src'))return;
- photo.style.objectPosition=c.photo?c.position:'50% 50%';
- photo.alt=c.photo?names:'Two jasmine and rose wedding garlands on a wooden swing';
- photo.onerror=()=>{photo.onerror=null;photo.alt='Wedding garlands';photo.src=asset('assets/swing.webp')};
- photo.src=asset(c.photo||'assets/swing.webp');
-}
+ <div class="family-date">${range} · ${c.city}</div>`;
+$('#date h2').textContent=range;
 
-// One schedule drives the visible text, the menu and calendar downloads.
+// One schedule drives the event times and calendar downloads.
 function clockLabel(time){
  const [hour,minute]=time.split(':');
  return (+hour%12||12)+':'+minute+(+hour<12?' AM':' PM');
@@ -55,18 +46,23 @@ for(const e of events){
  const s=document.createElement('section');
  s.id=e.id;s.dataset.name=e.title;s.className='event';
  s.setAttribute('aria-labelledby',e.id+'Title');
- const title=e.id==='bangles'?e.title.replace(' Ceremony',' <em>Ceremony</em>'):
-    e===wedding?e.title.replace('The ','<em>The</em> '):e.title;
  const when=format(e.date,true).replace(' ',' · ');
  const hours=e.start?clockLabel(e.start)+(e.end?' – '+clockLabel(e.end):'')+' IST':c.pendingTime;
  const starts=e.date+(e.start?'T'+e.start+':00+05:30':'');
+ const textBlock=lines=>lines.map((line,i)=>`<p${i?'':' class="lead"'}>${line}</p>`).join('');
+ const vow=e===wedding?`
+   <div class="vows">
+    <small class="prelude ruling">The auspicious moment</small>
+    <h3>Muhurtham</h3>
+    ${textBlock(e.muhurtham)}
+   </div>`:'';
  s.innerHTML=`<div class="content">
   <small class="prelude ruling">${e.prelude}</small>
-  <h2 id="${e.id}Title">${title}</h2>
-  <time datetime="${starts}">${when}<span class="hour">${hours}</span></time>
-  <p>${e.line}</p>
-  ${e.dress?'<span class="dress"><i style="background:'+e.colour+'"></i>'+e.dress+'</span>':''}
-  ${e===wedding?'<strong>'+place+'</strong>':''}
+  <h2 id="${e.id}Title">${e.title}</h2>
+  <time datetime="${starts}">${when}<span class="hour">${e===wedding?'Muhurtham · ':''}${hours}</span></time>
+  <strong>${place}</strong>
+  <div class="verses">${textBlock(e.paragraphs)}</div>
+  ${vow}
   <div class="actions"><button class="line" data-save="${e.id}">Add to calendar</button>${e===wedding?directions:''}</div>
  </div>`;
  // A single pass of foil catches the light after the calligraphy settles.
@@ -76,22 +72,17 @@ for(const e of events){
  heading.append(foil);
  $('#venue').before(s);
 }
-$('.destination').innerHTML=`<small>See you in ${c.city}</small>
-<h2>${c.venue.replace(' Tree','<br><em>Tree</em>')}</h2>
-<address>${c.address}</address>
-<div class="location">${directions}<button id="copy" class="line">${icon('copyIcon')}Copy address</button></div>
-<div class="utilities"><button data-save="all">Save all events</button><button id="share">${icon('shareIcon')}Share invitation</button></div>
-<a href="#invitation" class="return">${icon('reprise')}Replay invitation</a>`;
+$('.destination h2').innerHTML=c.venue.replace(' Tree',' <em>Tree</em>');
+$('.destination address').textContent=c.address;
+$('.location').insertAdjacentHTML('afterbegin',directions);
 document.querySelectorAll('[data-save]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon('calendar')));
 const sections=[...document.querySelectorAll('main section')];
-$('nav').innerHTML=sections.map(s=>{const e=events.find(v=>v.id===s.id);return `<a href="#${s.id}">${s.dataset.name}${e?'<small>'+day(e.date)+' '+new Date(e.date+'T12:00:00').toLocaleDateString('en-GB',{month:'short'})+(e.start?'<br>'+clockLabel(e.start):'')+'</small>':icon('ne')}</a>`}).join('');
-
 // Use one native audio element. A pause is a persistent choice for this visit.
 let musicPosition=()=>null;
 function setupSong(){
- const link=new URL(c.song),song=$('#song'),button=$('#music'),track=$('#track');
+ const link=new URL(c.song),song=$('#song'),button=$('#music');
  link.searchParams.set('t',c.startSeconds+'s');
- song.href=track.href=link.href;
+ song.href=link.href;
  let paused=false,unavailable=false,fadeTimer;
  const audio=new Audio();
  musicPosition=()=>audio.paused||audio.readyState<2||unavailable?null:audio.currentTime;
@@ -126,11 +117,9 @@ function setupSong(){
    });
  }
  if(!c.audio){fallback();return ()=>{}}
- track.onclick=()=>{paused=true;audio.pause();chapters.close()};
  button.hidden=false;
  audio.onerror=fallback;
- audio.onplay=()=>indicate(true);
- audio.onplaying=fadeIn;
+ audio.onplaying=()=>{indicate(true);fadeIn()};
  audio.onpause=()=>{clearInterval(fadeTimer);indicate(false)};
  audio.onended=()=>{rewind();play()};
  audio.loop=!Number(c.localStartSeconds);
@@ -140,15 +129,20 @@ function setupSong(){
    if(paused)audio.pause();else play();
  };
  document.addEventListener('click',e=>{
-   if(!e.target.closest('.tune,#track'))play();
+   if(!e.target.closest('.tune'))play();
  },true);
  document.addEventListener('keydown',e=>{
-   if(!e.repeat&&!e.target.closest('.tune,#track')&&['Enter',' ','ArrowDown','PageDown'].includes(e.key))play();
+   if(!e.repeat&&!e.target.closest('.tune')&&['Enter',' ','ArrowDown','PageDown'].includes(e.key))play();
  },true);
  document.addEventListener('touchend',e=>{
-   if(!e.target.closest('.tune,#track'))play();
+   if(!e.target.closest('.tune'))play();
  },{passive:true});
- audio.volume=.08;audio.preload='none';audio.src=asset(c.audio);play();
+ // Preserve the supplied musical cue. Start now and use the first
+ // permitted gesture if this browser refuses audible autoplay.
+ const gesture=e=>{if(!e.target.closest('.tune'))play()};
+ document.addEventListener('pointerdown',gesture,{capture:true,passive:true});
+ document.addEventListener('pointerup',gesture,{capture:true,passive:true});
+ audio.volume=.08;audio.preload='auto';audio.src=asset(c.audio);play();
  return ()=>{
    if(unavailable)return;
    rewind();
@@ -221,7 +215,8 @@ function calendar(id){
       lines.push('DTSTART;VALUE=DATE:'+e.date.replaceAll('-',''),
         'DTEND;VALUE=DATE:'+stamp(new Date(Date.parse(e.date)+86400000)).slice(0,8));
     }
-    if(e===wedding)lines.push('LOCATION:'+escape(c.venue+', '+c.address),'URL:'+c.maps);
+    if(e===wedding&&e.start)lines.push('DESCRIPTION:Muhurtham at '+clockLabel(e.start)+' IST');
+    lines.push('LOCATION:'+escape(c.venue+', '+c.address),'URL:'+c.maps);
     lines.push('END:VEVENT');
   }
   lines.push('END:VCALENDAR','');
@@ -252,7 +247,7 @@ async function copy(text,message){
 $('#copy').onclick=()=>copy(c.venue+', '+c.address,'Address copied');
 $('#share').onclick=async()=>{
   const url=c.siteUrl||(/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'');
-  const text=names+' · '+format(wedding.date)+' · '+place;
+  const text=names+' · '+range+' · '+place;
   if(navigator.share)try{await navigator.share({text,...(url?{url}:{})});return}catch(err){if(err.name==='AbortError')return}
   copy(url||text+' '+c.maps,url?'Invitation link copied':'Invitation details copied');
 };
@@ -262,5 +257,4 @@ for(const group of document.querySelectorAll('.ivory,.event .content,.destinatio
  const introDelay=group.matches('.ivory')?680:group.matches('footer')?1140:group.matches('.date-text')?130:group.classList.contains('content')?380:215;
  [...group.children].forEach((el,i)=>el.style.setProperty('--delay',introDelay+i*140+'ms'));
 }
-$('figcaption').style.setProperty('--delay','770ms');
-$('#couple p').style.setProperty('--delay','1010ms');
+document.querySelectorAll('#couple .content>*').forEach((el,i)=>el.style.setProperty('--delay',440+195*i+'ms'));

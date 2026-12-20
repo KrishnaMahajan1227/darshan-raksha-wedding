@@ -261,22 +261,22 @@ function createAtmosphere(){
      spot('sunlight',wide?.78:.85,wide?.19:.15,.43,-2,7);
      dust(13,'pollen');
    }else if(id==='mehendi'){
-     // Trace the actual henna, starting at the cuff and finishing at the ring.
-     spot('shade',.55,.075,.48,-2,7.9);
-     spot('dawn',.62,.024,.70,-2.2,7.7);
-     spot('sunlight',.49,.057,.32,-.69,5.6);
-     gleam([[.705,.846,.078],[.752,.77,.066],[.831,.686,.041],[.77,.612,.066],[.709,.575,.09]],.46,4.54,.51);
-     gleam([[.214,.38],[.854,.499],[.881,.047],[.586,.355,.028]],.68,6.3,2.75);
+     // The henna moves from the bracelet towards the square ring.
+     spot('shade',.32,.086,.4,-1.38,6.8);
+     spot('dawn',.81,.021,.69,-1.5,7.8);
+     spot('sunlight',.767,.039,.325,-1.5,6.1);
+     gleam([[.202,.502,.04],[.161,.493,.051],[.124,.471,.052],[.098,.449,.044]],.22,5.93,1.83);
+     gleam([[.616,.571,.056],[.651,.556,.046],[.632,.53,.058],[.648,.507,.05],[.644,.449,.043],[.633,.414,.038],[.639,.353,.064]],.29,4.54,.53);
      const vine=document.createElementNS('http://www.w3.org/2000/svg','svg');
      vine.setAttribute('viewBox','0 0 1122 1402');vine.setAttribute('class','hennaVine');
-     vine.innerHTML=`<g transform="translate(587 710)">
-      <path pathLength="1" d="M215 477C222 391 306 387 286 431 C276 453 251 445 266 433 M220 463Q218 413 271 393Q319 375 327 307"/>
-      <path pathLength="1" d="M201 409Q246 389 277 383Q321 377 349 284 M218 344C261 332 302 333 326 282Q346 234 295 219"/>
-      <path pathLength="1" d="M234 339C316 304 267 224 195 203Q228 200 246 134 M258 325Q302 269 235 246"/>
-      <path pathLength="1" d="M310 268C330 228 325 196 284 182Q266 173 272 148Q252 128 216 113"/>
+     vine.innerHTML=`<g>
+       <path pathLength="1" d="M726 697 Q711 672 722 654 C743 625 753 646 740 657 Q733 663 735 653 M712 675 Q707 649 697 648 Q718 645 716 628"/>
+       <path pathLength="1" d="M729 643 Q706 620 729 598 C740 586 749 605 736 615 M704 638 Q689 596 723 592 Q749 583 739 555"/>
+       <path pathLength="1" d="M724 593 Q688 586 713 560 Q734 539 721 522 M733 583 Q749 557 730 549 Q714 545 716 528"/>
+       <path pathLength="1" d="M722 549 Q695 544 716 519 L717 505 M736 548 Q748 522 754 510"/>
      </g>`;
      local.append(vine);
-     spot('ringLight',.711,.574,.099,2.5,4.54);
+     spot('ringLight',.639,.352,.068,2.48,4.54);
    }else if(id==='bangles'){
      // Project the highlights along the axis of the bride's raised wrist.
      const metal=[[301,1131],[307,1122],[317,1106],[324,1097],[331,1087],[338,1077],[346,1068],[353,1054],[361,1045],[368,1033],[375,1023],[382,1010]];
@@ -291,17 +291,15 @@ function createAtmosphere(){
    }else if(id==='sangeet'){
      // Centre every point on a painted bulb. The glow flows from one
      // chandelier to the other and returns along the same festoon.
-     const cable=[[226,106],[252,89],[278,74],[288,54],[342,76],[388,86],[442,89],[478,79],[512,69],[539,64],[565,53],[584,40],[608,25],[628,8],[686,31],[724,52],[777,69],[818,83],[852,81],[894,89]];
+     const cable=[[206,6],[286,39],[386,67],[498,86],[582,90],[670,84],[755,74],[842,52],[931,32],
+       [883,139],[783,162],[513,175],[427,172],[340,161],[255,138]];
      for(let j=0;j<cable.length;j+=economical?2:1){
        const [x,y]=cable[j];
-       spot('lamp bulb',x/1122,y/1402,.059,.07*j-.14,3.99);
+       spot('lamp bulb',x/1122,y/1402,.044,.104*j-.16,3.99);
      }
-     // The backlight is between their profiles, below the cables.
-     [[.094,.093,.32],[.92,.091,.315],[.452,.331,.153]].forEach(([x,y,r],j)=>{
-       spot('accent',x,y,r);
-     });
-     gleam([[.091,.165,.078],[.238,.50,.057],[.788,.398,.051],[.766,.477,.072],[.926,.155,.08]],.625,4.16,.06);
-     for(const x of [.095,.922]){
+     [[.089,.087,.29],[.94,.087,.29],[.523,.064,.107]].forEach(([x,y,r])=>spot('accent',x,y,r));
+     gleam([[.09,.162,.071],[.398,.387,.057],[.669,.376,.047],[.819,.355,.069],[.935,.176,.08]],.625,4.16,.06);
+     for(const x of [.089,.937]){
        const side=x>.5?' reflected':'';
        spot('ray'+side,x,.124,.365,x>.5?-2.5:-.55,5.5);
        if(!economical)spot('ray plum'+side,x,.13,.225,x>.5?-.34:-2.55,6.37);
@@ -320,15 +318,12 @@ function createAtmosphere(){
        ember.style.setProperty('--scatter',((x-.5)*27).toFixed(1)+'vmin');
      }
    }else if(id==='venue'){
-     // Heated pools of reflected lamplight along the courtyard's kolam.
-     const lights=[[.094,.818,.132],[.186,.575,.061],[.289,.52,.054],[.372,.484,.04],
-       [.413,.428,.044],[.683,.616,.063],[.708,.496,.055],[.876,.514,.064],[.942,.612,.064],[.921,.492,.05]];
-     lights.forEach(([x,y,r],i)=>spot('candle',x,y,r,-i*.73,2.26+(i%3)*.55));
-     spot('sunlight',.428,.448,.27,-1.34,5.5);
-     if(!economical)for(const [x,y] of [[.21,.692],[.351,.645],[.711,.692],[.863,.704]]){
-       spot('reflection',x,y,.092,-x*7,3.6);
-     }
-   }else if(id==='letter'||id==='date'||id==='couple'){
+     // Only the lanterns, setting sun, and jewellery catch the last light.
+     [[.432,.451,.061],[.461,.433,.047],[.971,.403,.079],[.991,.587,.082]].forEach(
+       ([x,y,r],j)=>spot('candle',x,y,r,-j*.41,2.2+j*.23));
+     spot('sunlight',.294,.148,.33,-1.5,5.5);
+     gleam([[.577,.578,.046],[.607,.543,.039],[.624,.51,.047],[.72,.413,.036]],.38,6.52,1.13);
+   }else if(id==='letter'||id==='date'){
      spot('candle',.5,.874,.125,-.3,2.2);
      if(wide)for(const x of [.263,.731])spot('candle',x,.625,.071,-x,2.7);
    }

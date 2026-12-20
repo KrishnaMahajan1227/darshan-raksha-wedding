@@ -287,7 +287,7 @@ body:not(.quiet,.economy) .painting.sangeet.live.ready .lens:after{background:#1
  .painting.sangeet{background:radial-gradient(ellipse 76% 74% at 57% 89%,#723348b8,transparent),radial-gradient(ellipse at 42% 0%,#252e4fe5,transparent 78%),#111329}
 }
 @media(orientation:portrait) and (max-width:382px){
- body.opened:has(#sangeet.here) .tools :is(#flow,.tune,#menu):before{inset:6px}
+ body.opened:has(#sangeet.here) .tools :is(#flow,.tune):before{inset:6px}
  body.opened:has(#sangeet.here) .tools{translate:calc(12px + 46px - 20vw) -4px}
 }
 /* Embedded mattes */

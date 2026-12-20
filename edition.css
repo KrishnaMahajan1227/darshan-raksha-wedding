@@ -1,0 +1,223 @@
+/* The blessing and family invitation */
+@font-face{font-family:Mantra;src:url(assets/fonts/Mantra.woff) format('woff');font-display:swap}
+[lang=sa]{font:400 clamp(15px,2.05svh,24px)/1.26 Mantra,serif;letter-spacing:normal}
+#letter{padding:58px 0 max(12px,env(safe-area-inset-bottom))}
+#letter .content{width:min(98vw,61svh,684px)}
+#letter .ivory{padding:17cqw 8.3cqw 16cqw;min-height:139cqw}
+#letter .ivory p{font:italic 4.55cqw/1.16 var(--face);color:#6c301f}
+.parents{font:500 5.14cqw/1.24 var(--face);letter-spacing:-.023em;margin:4cqw auto}
+.parents span{display:block;font:italic 4.3cqw/1.35 var(--face);letter-spacing:0;color:#795325}
+#letter .ivory h2{font-size:15cqw;line-height:.99;margin:4.5cqw 0 4.2cqw}
+.family-date{color:#793615;font-size:4.55cqw;line-height:1.3}
+@media(orientation:landscape) and (max-height:570px){
+ #letter .content{width:min(54vw,86svh)}
+ #letter{padding:6px 0}
+ #letter .ivory{padding:13cqw 9cqw;min-height:108cqw}
+ #letter .ivory h2{font-size:10.2cqw;margin:3.5cqw 0}
+ #letter .ivory h2 i{display:inline;font-size:.7em}
+ #letter .parents{margin:2cqw 0}
+ .lettering [lang=sa]{font-size:3.35svh}
+}
+#date h2{font-size:clamp(26px,min(7.4vw,4.7svh),44px)}
+#date .paper p{margin:2.1svh 0;font-size:clamp(17px,2.55svh,28px)}
+@media(orientation:landscape) and (max-height:480px){
+ #date{padding-block:10px}
+ #date .content{width:320px}
+ #date h2{margin:.17em auto}
+ #date .paper{padding:30px 5%}
+ #date .paper p{margin:.4em auto}
+ #date .paper button{margin-top:2px}
+}
+/* One continuous photograph. Light blooms from the space between them. */
+.scene.couple{--shade:linear-gradient(180deg,#41190933,transparent 33% 54%,#3514034d 66%,#210e0be8 89%,#1a0a0a 100%);background:#1a0a0a}
+.scene.couple .lens{transform:none}
+.scene.couple.developed.ready .image{animation:portraitLight 8.1s cubic-bezier(.19,.58,.32,1) both;transform-origin:49% 43%}
+@keyframes portraitLight{from{transform:scale(1.082) translateY(1.3%)}to{transform:scale(1)}}
+.scene.couple .image:after{
+ background:radial-gradient(ellipse 43% 30% at 43% 38%,#fffbeaa6,#ffd88444 24%,#df7e2217 62%,transparent);
+ transform-origin:43% 38%;opacity:0
+}
+.scene.couple.live .image:after{animation:windowLight 6.5s .33s both}
+@keyframes windowLight{0%{opacity:0;transform:scale(.64)}23%{opacity:.72;transform:scale(1.09)}58%{opacity:.14;transform:scale(.95)}100%{opacity:.36;transform:scale(1)}}
+#couple{padding:0 4vw max(5.7svh,env(safe-area-inset-bottom));justify-content:flex-end}
+#couple .content{display:block;width:100%;margin:0;text-shadow:0 2px 13px #280b05b5}
+#couple .names{font:400 min(11.9vw,6.8svh)/1.12 var(--pen);color:#fff1d3;margin:1.35svh auto 0;white-space:nowrap}
+#couple .thread{margin:1.18svh auto}
+#couple p{font:italic clamp(17px,min(5.12vw,2.65svh),30px)/1.22 var(--face);margin:0}
+#couple.here .content>*{animation:write 1s var(--delay) var(--ease) backwards}
+#couple.here .names{animation:inked 1.3s .62s ease-in-out backwards}
+@media(orientation:landscape){
+ .scene.couple{--shade:linear-gradient(90deg,transparent 28%,#240c0512 39%,#230e0aaf 56%,#230e0a 69%,#200d0c 100%)}
+ .scene.couple .lens{width:71%;right:auto}
+ .scene.couple .image img{object-position:center 53%!important}
+ #couple{align-items:flex-end;padding:42px 2.5vw 14px;justify-content:center}
+ #couple .content{width:43%}
+ #couple small{font-size:min(1.15vw,2.45svh)}
+ #couple .names{font-size:min(5.22vw,10.8svh);margin:3svh 0}
+ #couple .thread{margin:3svh auto}
+ #couple p{font-size:min(2.3vw,4.4svh)}
+}
+.event .prelude{max-width:100%;text-wrap:balance;line-height:1.35;letter-spacing:.16em;gap:.7em}
+.event .prelude:before,.event .prelude:after{width:2em;flex:none}
+#wedding .hour{font-weight:500;font-size:clamp(18px,2.53svh,32px)}
+/* The portraits have different focal points in this edition. */
+.mehendi .ringLight{background:radial-gradient(closest-side,#fff,#ffe5a9ad 26%,transparent 72%)}
+.hennaVine{stroke:#ffd797;stroke-width:1.76;opacity:.78}
+@media(orientation:portrait){
+ .scene.venue .image .plate{left:42%;top:7%;translate:-42% -7%}
+ .scene.venue .image{transform-origin:46% 28%}
+ .opened:has(#venue.here) header .tools{translate:none}
+ .painting.mehendi .image .plate{top:7%;translate:-50% -7%}
+ .painting.mehendi .image{transform-origin:54% 24%}
+ .painting.sangeet .image .plate{left:50%;translate:-50% 0}
+}
+@media(orientation:portrait) and (min-aspect-ratio:.66){
+ .scene.venue .image .plate{top:4%;translate:-42% -4%}
+}
+@media(orientation:landscape){
+ .painting.mehendi{--anchor:8%}
+ .painting.sangeet .image .plate{left:56%;translate:-56% 0}
+ .scene.couple .image:after{transform-origin:43% 23%;background:radial-gradient(ellipse 45% 38% at 43% 23%,#ffface80,#fdb54737 27%,transparent)}
+}
+@media(orientation:landscape) and (max-height:375px){
+ #venue{padding:38px 1.5% 0 49vw}
+ #venue :is(.location,.utilities,.conclude){gap:12px}
+ #venue .destination :is(a,button),#venue .destination .conclude .return{font-size:14px;min-height:32px}
+ #venue footer a{min-height:26px}
+ #venue .destination h2{font-size:23px}
+ #venue address{font-size:14px;line-height:1.06;margin:4px auto 0}
+ #venue .location .line:after{bottom:2px}
+}
+@media(orientation:landscape) and (max-height:400px){
+ #venue .signoff .names{display:block;white-space:nowrap;margin:1px 0;font-size:5.75svh}
+ #venue .signoff .yours{display:block;font-size:14px;line-height:1.1}
+}
+
+/* Put the invitation directly into the illustrated scenes. On smaller screens
+   the words move over the paper while the illustration stays in view. */
+:is(#invitation,#couple,.event,#venue){
+ height:var(--vh);min-height:0;overflow-x:hidden;overflow-y:auto;
+ pointer-events:auto;overscroll-behavior-y:contain;
+ scrollbar-width:none;overflow-anchor:none;
+ scroll-padding-block:calc(var(--start) + 8px) 12px;
+ -webkit-mask-image:linear-gradient(transparent calc(var(--start) - 25px),#000 var(--start));
+ mask-image:linear-gradient(transparent calc(var(--start) - 25px),#000 var(--start))
+}
+:is(#invitation,#couple,.event,#venue)::-webkit-scrollbar{display:none}
+:is(#invitation,#couple,.event,#venue) :is(.content,footer){flex:none}
+body:not(.opened) #invitation{overflow:hidden;mask-image:none;-webkit-mask-image:none}
+#invitation .landing,#couple .content{margin:auto 0 0}
+#invitation .verses,#couple .verses{max-width:46ch;margin:1.45svh auto 0}
+#invitation .verses{transition-delay:2.45s}
+#invitation .verses p,#couple .verses p{
+ font:500 clamp(16px,min(4.52vw,2.17svh),25px)/1.22 var(--face);
+ color:#fff7e8;text-wrap:pretty;margin:.52em auto 0
+}
+#invitation .verses .coda{font-style:italic;color:#ffe2ac;font-weight:400}
+#invitation .lead,#couple .lead{font-size:clamp(18px,min(5.25vw,2.54svh),30px)}
+#invitation .landing h1{margin:.1em 0 .16em}
+@media(orientation:portrait){
+ .scene.walk{--shade:linear-gradient(transparent 38%,#35100654 50%,#2f1209cb 66%,#220d09f7 89%)}
+ .scene.couple{--shade:linear-gradient(transparent 36%,#29140961 48%,#220d08db 65%,#180908fd 94%)}
+ .scene.couple .lens{bottom:16%;mask-image:linear-gradient(black 68%,transparent 98%)}
+ #couple{--start:47svh;padding:var(--start) 5% max(3svh,env(safe-area-inset-bottom))}
+ #couple .names{margin:.75svh auto 0}
+ #couple .thread{margin:.8svh auto}
+ .opened #invitation{--start:43svh;padding-top:var(--start)}
+ #invitation .landing{padding-bottom:max(3.75svh,env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape){
+ #invitation .landing,#couple .content{margin-block:auto}
+ .opened #invitation,#couple{--start:66px;padding-block:var(--start) 20px}
+ .scene.walk{--shade:linear-gradient(90deg,#241308f2,#281908cb 32%,transparent 62%)}
+ #invitation .landing{width:42%;padding:0 2.3vw}
+ #couple .content{width:42%}
+ #couple .names{margin:1.3svh 0}
+ #couple .thread{margin:1.85svh auto}
+ #invitation .verses p,#couple .verses p{font-size:clamp(16px,min(1.85vw,2.8svh),32px)}
+ #invitation .lead,#couple .lead{font-size:clamp(17px,min(2.1vw,3.48svh),39px)}
+}
+.event{justify-content:flex-start}
+.event .content{margin-block:auto;gap:0}
+.event .content time{margin-block:.55em .22em}
+.event .content strong{font-weight:500;margin:.12em 0 .15em}
+.event .content :is(.verses,.vows){width:100%;max-width:46ch}
+.event .content :is(.verses,.vows) p,#venue .guests p,#venue .signoff p{
+ font:500 var(--reading)/1.22 var(--face);max-width:none;
+ text-wrap:pretty;margin:.48em 0 0
+}
+.event .content :is(.verses,.vows) p.lead{
+ font:italic calc(var(--reading) * 1.14)/1.1 var(--face);
+ text-wrap:balance;color:var(--ink);margin:.48em 0
+}
+.event .content .vows{margin-top:3.5svh}
+.event .content h3{font:400 .87em/1.12 var(--pen);margin:.08em 0 0}
+.event .content .vows p:last-child{font-style:italic;color:var(--ink)}
+.event .content .actions{margin-top:.4svh}
+.event .content .prelude{margin-bottom:.36em}
+.event .content .prelude:before,.event .content .prelude:after{width:1.75em}
+#sangeet .content .verses p.lead{color:#ffdf9c}
+#sangeet .content{gap:0}
+#venue{justify-content:flex-start;gap:0}
+#venue .destination{margin:0 auto}
+#venue .destination h2 em:before{content:none}
+#venue .venue-line{font:italic calc(var(--reading) * 1.09)/1.16 var(--face);color:#ffe4bb;max-width:35ch;text-wrap:balance;margin:.6em auto}
+#venue address{color:#fff6e5;font-weight:500}
+#venue .guests,#venue .signoff{margin:3.2svh auto 0;font:500 var(--reading)/1.22 var(--face);max-width:43ch}
+#venue .guests .thread,#venue .signoff .thread{display:block;margin:0 auto 3.2svh}
+#venue :is(.guests,.signoff) h3{font:italic 1.45em/1.05 var(--face);margin:.35em auto .52em;color:#f6d9a5;text-wrap:balance}
+#venue .guests p,#venue .signoff p{color:#fff4e2;text-wrap:balance}
+#venue .guests .family,#venue .signoff .toast{font-weight:400;font-style:italic;color:#f3d9b0;margin-top:.85em}
+#venue .signoff p.welcome{color:#ffdda2;font:italic 1.3em/1.2 var(--face);margin:.6em 0 .3em}
+#venue .signoff .yours{display:block;font-size:1em;margin:1.2em auto .3em}
+#venue .signoff .names{display:block;margin:auto}
+#venue .conclude{margin:2.25svh auto 0}
+#venue .conclude .return{font-size:max(var(--reading),16px);color:#ffe4b4}
+#venue footer a{margin:0}
+@media(orientation:portrait){
+ .event,.painting,#wedding,.painting.wedding{--art-height:48dvh}
+ .event,#venue{
+  --reading:clamp(16px,min(4.55vw,2.2svh),26px);
+  --start:calc(var(--art-height) - 2.2dvh);
+  padding:var(--start) 5.3vw max(1svh,env(safe-area-inset-bottom))
+ }
+ .event .content h2,.event .content h3,#wedding .content h2,#bangles .content h2{
+  font-size:min(11.2vw,6.5svh,80px);line-height:1.06;white-space:nowrap
+ }
+ #sangeet .content h2,#wedding .content h2{font-size:min(13vw,7.1svh,90px)}
+ .event .content .prelude{font-size:clamp(9px,1.23svh,14px);letter-spacing:.14em}
+ .event .content .hour{font-size:clamp(16px,2.14svh,23px)}
+ .event .content strong{font-size:var(--reading)}
+ .event .content{max-width:560px;margin-inline:auto}
+ .scene.venue,#venue{--dusk-size:44dvh}
+ #venue{--start:calc(var(--dusk-size) - 3.8dvh)}
+ .painting.sangeet .lens{height:calc(var(--art-height) + 5.8dvh)}
+ .painting.bangles .image .plate{top:19%;translate:-50% -19%}
+ .painting.wedding .image .plate{top:30%;translate:-50% -30%}
+ .painting.haldi .image .plate{top:20%;translate:-50% -20%}
+}
+@media(orientation:portrait) and (max-height:745px){
+ .event,.painting,#wedding,.painting.wedding{--art-height:43dvh}
+ .event .content time{letter-spacing:.11em}
+ .event .content .prelude{font-size:9px}
+ .event .content :is(.verses,.vows) p{line-height:1.16;margin-top:.42em}
+ .event .actions .line{min-height:38px;font-size:15px}
+}
+@media(orientation:landscape){
+ .event,#venue{--start:max(64px,7.5svh);--reading:clamp(16px,min(1.75vw,2.71svh),32px);padding-block:var(--start) 2.5svh}
+ .event .content h2,.event .content h3,#wedding .content h2,#bangles .content h2{
+  font-size:min(5.46vw,9.65svh);white-space:nowrap
+ }
+ #sangeet .content h2,#wedding .content h2{font-size:min(6.24vw,10.9svh)}
+ .event .content :is(.verses,.vows){font-size:var(--reading);max-width:42ch}
+ .event .content strong{font-size:var(--reading)}
+ .event .content .hour{margin-top:.4svh}
+ #venue .signoff .names{font-size:min(5vw,6.3svh)}
+}
+body:not(.opened) #invitation{--start:0px}
+/* Auto margins centre the copy only when it fits the visible space. */
+.opened #invitation,.opened #couple{justify-content:flex-start}
+@media (orientation:portrait) and (max-height:700px){
+ .scene.walk{--shade:linear-gradient(transparent 25%,#3010047a 40%,#291008c9 53%,#220d09f7 83%)}
+ .scene.couple{--shade:linear-gradient(transparent 31%,#2914096e 41%,#220d08d8 53%,#180908fd 94%)}
+}

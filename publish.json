@@ -1,7 +1,6 @@
 [
   "first-paint.css",
   "config.js",
-  "details.js",
   "invitation.js",
   "atmosphere.js",
   "journey.js",
@@ -36,5 +35,8 @@
   "assets/walk.webp",
   "assets/wash.png",
   "assets/wedding.webp",
-  "ceremonies.css"
+  "ceremonies.css",
+  "assets/fonts/Mantra.woff",
+  "assets/fonts/Mantra-OFL.txt",
+  "edition.css"
 ]

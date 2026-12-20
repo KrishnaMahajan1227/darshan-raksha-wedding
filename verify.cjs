@@ -35,3 +35,21 @@ for(const name of ['overture','overture-wide','walk','walk-wide','haldi','mehend
 const cfg=fs.readFileSync(folder+'config.js','utf8');
 for(const m of cfg.matchAll(/(?:photo|audio):"(assets\/[^"]+)"/g))assert(manifest.includes(m[1]),m[1]);
 console.log('Verified entry page, CSS links and '+manifest.length+' published files.');
+const data=require('node:vm').runInNewContext(cfg+'\ninvitation');
+const scene=fs.readFileSync(folder+'invitation.js','utf8');
+const journey=fs.readFileSync(folder+'journey.js','utf8');
+assert.deepEqual(Array.from(data.events,e=>e.id),['haldi','mehendi','bangles','sangeet','wedding']);
+for(const e of data.events){
+  assert(manifest.includes('assets/'+e.id+'.webp'));
+  assert.equal(e.paragraphs.length,3,e.id);
+  assert(e.paragraphs.every(p=>typeof p==='string'&&p.trim().length>0));
+  assert(data.timing[e.id]>0);
+}
+assert.equal(data.events.at(-1).muhurtham.length,4);
+assert(scene.includes('textBlock(e.paragraphs)')&&scene.includes('textBlock(e.muhurtham)'));
+assert(!/id="menu"|<dialog|letterbook|full invitation|showModal|balani|reception/i.test(html+scene+journey+cfg));
+assert(html.includes('id="clock"')&&html.includes('id="parchment"'));
+assert(html.includes('Your presence is our greatest gift.')&&html.includes('Some celebrations end.'));
+assert(fs.statSync(folder+data.audio).size>1000000);
+assert(data.maps.startsWith('https://'));
+console.log('Verified inline ceremony texts, closing messages, calendar controls, music and map.');
