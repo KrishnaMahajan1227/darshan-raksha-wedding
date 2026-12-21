@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff6e2">
 <meta name="description" content="Join Darshan and Raksha for their wedding celebrations on 21 and 22 February 2027 at The Tamarind Tree, Bengaluru.">
-<meta name="invitation-edition" content="The Painted Courtyard 7.1">
+<meta name="invitation-edition" content="The Painted Courtyard 7.4">
 <title>Darshan &amp; Raksha · A Celebration of Love, Family &amp; Forever</title>
 <link rel="preload" as="image" href="assets/darshan-raksha-mark.webp" fetchpriority="high">
 <link rel="icon" href="assets/darshan-raksha-mark.webp">
@@ -29,7 +29,7 @@
   <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v5m8-5v5M4 11h16m-8 2v5m-2.5-2.5h5"/></symbol>
   <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/></symbol>
-  <symbol id="reprise" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></symbol>
+  <symbol id="reprise" viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 5.1 17M3.5 4v6h6"/></symbol>
   <symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M6 12H4v9h16v-9h-2"/></symbol>
 </svg>
 <div class="stage" aria-hidden="true">
@@ -66,9 +66,7 @@
       <h1></h1>
       <p class="lead">Two families. Two hearts.<br>One beautiful beginning.</p>
       <div class="verses">
-      <p>Some moments become memories.<br>Some moments become stories that are cherished for generations.</p>
-      <p>With hearts full of gratitude, joy and anticipation, we invite you to be part of a celebration that brings two families together and begins a beautiful new chapter.</p>
-      <p class="coda">A union of love, a promise for a lifetime.</p>
+        <p>Join us in Bengaluru as we bring our families and traditions together for two days of wedding celebrations.</p>
       </div>
     </div>
     <button id="cover" aria-label="Open Darshan and Raksha’s invitation">
@@ -81,7 +79,14 @@
     </button>
   </section>
   <section id="letter" data-name="Our invitation" aria-label="Invitation">
-    <div class="content"><article class="ivory"></article></div>
+    <div class="content"><article class="ivory">
+        <p class="blessing">With the blessings of our elders,</p>
+        <div class="parents">Nisha &amp; Deelip Suryawanshi<span>along with the family of</span>Dr. Meenakshi &amp; Dr. Parthasarathy</div>
+        <p>joyfully invite you and your family<br>to celebrate the wedding of</p>
+        <h2>Darshan <i>&amp;</i> Raksha</h2>
+        <p>It would mean so much to have you with us as our two families become one.</p>
+        <div class="family-date">21 – 22 February 2027 · Bengaluru</div>
+      </article></div>
   </section>
   <section id="date" data-name="Save the date" aria-label="Save the date">
     <div class="content">
@@ -106,50 +111,102 @@
       <small>The Celebrations</small>
       <h2 class="names"></h2>
       <span class="thread" aria-hidden="true"></span>
-      <p class="lead">Every ritual holds a blessing.<br>Every celebration makes a memory.</p>
+      <p class="lead">Every ritual holds a blessing.</p>
       <div class="verses">
-      <p>From the playful colours of Haldi to the melodies of Sangeet, from the beauty of age-old traditions to the sacred wedding vows, each celebration carries a little piece of our happiness.</p>
-      <p>We would be delighted to have you with us through these cherished moments.</p>
+      <p>From the first touch of haldi to our vows by the sacred fire, we’d love to share each moment with you.</p>
+      <p class="days"><span>21 February · The Celebrations</span><span>22 February · The Wedding</span></p>
       </div>
     </div>
   </section>
-  <!-- Ceremony times and calendar entries share the schedule in config.js. -->
-  <section id="venue" data-name="The venue" aria-label="The venue">
+  <section id="haldi" class="event" data-event="haldi" aria-labelledby="haldiTitle">
+    <div class="content">
+      <small class="prelude ruling">A GOLDEN BEGINNING</small>
+      <h2 id="haldiTitle">Haldi Ceremony</h2>
+      <time datetime="2027-02-21T09:00:00+05:30"><span class="day">Sunday, 21 February 2027</span><span class="hour">9:00 AM onwards</span></time>
+      <strong>The Tamarind Tree, Bengaluru</strong>
+      <div class="verses">
+        <p class="lead">A little turmeric, a lot of laughter.</p>
+        <p>Come dressed in sunshine and join our families as we shower Darshan and Raksha with haldi and blessings.</p>
+      </div>
+      <div class="actions"><button class="line" data-save="haldi">Add to calendar</button></div>
+    </div>
+  </section>
+  <section id="mehendi" class="event" data-event="mehendi" aria-labelledby="mehendiTitle">
+    <div class="content">
+      <small class="prelude ruling">WHERE ART MEETS TRADITION</small>
+      <h2 id="mehendiTitle">Mehendi Ceremony</h2>
+      <time datetime="2027-02-21T12:00:00+05:30"><span class="day">Sunday, 21 February 2027</span><span class="hour">12:00 PM onwards</span></time>
+      <strong>The Tamarind Tree, Bengaluru</strong>
+      <div class="verses">
+        <p class="lead">A name hidden in a swirl of henna.</p>
+        <p>Join Raksha for an afternoon of mehendi and conversation. Let’s see how long it takes Darshan to find his name!</p>
+      </div>
+      <div class="actions"><button class="line" data-save="mehendi">Add to calendar</button></div>
+    </div>
+  </section>
+  <section id="bangles" class="event" data-event="bangles" aria-labelledby="banglesTitle">
+    <div class="content">
+      <small class="prelude ruling">A CIRCLE OF LOVE &amp; BLESSINGS</small>
+      <h2 id="banglesTitle">Bangle Ceremony</h2>
+      <time datetime="2027-02-21T15:00:00+05:30"><span class="day">Sunday, 21 February 2027</span><span class="hour">3:00 PM onwards</span></time>
+      <strong>The Tamarind Tree, Bengaluru</strong>
+      <div class="verses">
+        <p class="lead">A wish in every bangle.</p>
+        <p>As the bangles slip onto Raksha’s wrists, join our families in wishing her a lifetime of love and happiness.</p>
+      </div>
+      <div class="actions"><button class="line" data-save="bangles">Add to calendar</button></div>
+    </div>
+  </section>
+  <section id="sangeet" class="event" data-event="sangeet" aria-labelledby="sangeetTitle">
+    <div class="content">
+      <small class="prelude ruling">AN EVENING OF MUSIC &amp; DANCE</small>
+      <h2 id="sangeetTitle">Sangeet Night</h2>
+      <time datetime="2027-02-21T18:30:00+05:30"><span class="day">Sunday, 21 February 2027</span><span class="hour">6:30 PM onwards</span></time>
+      <strong>The Tamarind Tree, Bengaluru</strong>
+      <div class="verses">
+        <p class="lead">Two families, one dance floor.</p>
+        <p>Cheer on your favourites, sing along and save us a dance. We’d love to see you out there with us!</p>
+      </div>
+      <div class="actions"><button class="line" data-save="sangeet">Add to calendar</button></div>
+    </div>
+  </section>
+  <section id="wedding" class="event" data-event="wedding" aria-labelledby="weddingTitle">
+    <div class="content">
+      <small class="prelude ruling">A SACRED PROMISE</small>
+      <h2 id="weddingTitle">The Vedic Vivaha</h2>
+      <time datetime="2027-02-22T10:00:00+05:30"><span class="day">Monday, 22 February 2027</span><span class="hour">Muhurtham · 10:00 AM IST</span></time>
+      <strong>The Tamarind Tree, Bengaluru</strong>
+      <div class="verses">
+        <p class="lead">Seven steps by the sacred fire.</p>
+        <p>With our families beside us, we’ll take our wedding vows. Please join us at the mandap and bless the start of our life together.</p>
+      </div>
+      <div class="actions"><button class="line" data-save="wedding">Add to calendar</button></div>
+    </div>
+  </section>
+  <section id="venue" class="dusk" data-name="The venue" aria-label="The venue">
     <div class="content destination">
       <small>Our Wedding Venue</small>
-      <h2></h2>
-      <p class="venue-line">A beautiful setting for a celebration of love, tradition and togetherness.</p>
-      <address></address>
+      <h2>The Tamarind <em>Tree</em></h2>
+      <small class="town">Bengaluru</small>
+      <p class="venue-line">All five celebrations take place here.</p>
+      <address>88, Avalahalli, Anjanapura Post, JP Nagar 9th Phase, Kanakapura Road, Bengaluru, Karnataka – 560108.</address>
       <div class="location"><button id="copy" class="line"><svg aria-hidden="true"><use href="#copyIcon"/></svg>Copy address</button></div>
       <div class="utilities"><button data-save="all">Save all events</button><button id="share"><svg aria-hidden="true"><use href="#shareIcon"/></svg>Share invitation</button></div>
-      <div class="guests">
-        <span class="thread" aria-hidden="true"></span>
-        <small>A note to our guests</small>
-        <h3>Your presence is our greatest gift.</h3>
-        <p>As we prepare for these special days, we hope you will join us with your family and share in every moment of joy.</p>
-      <p>Your blessings, laughter and affection will make these celebrations even more meaningful.</p>
-      <p>We request you to grace the occasions with your presence and be part of the memories we will treasure for a lifetime.</p>
-      </div>
-      <div class="guests">
-        <small>RSVP</small>
-        <h3>We would love to know you’re coming.</h3>
-        <p>Your presence means so much to our families. Kindly let us know if you will be joining the celebrations so that we may welcome you with warmth and make the necessary arrangements.</p>
-        <p class="family">With love,<br>The Suryawanshi &amp; Parthasarathy Families</p>
-      </div>
     </div>
+  </section>
+  <section id="closing" class="dusk" data-art="venue" aria-labelledby="farewell">
     <footer>
-      <div class="signoff"><span class="thread" aria-hidden="true"></span>
-        <h3>Some celebrations end.<br>Some memories last forever.</h3>
-        <p>As we turn the page to a beautiful new chapter, we carry with us the love of our families, the blessings of our elders and the warmth of everyone who has been part of our journey.</p>
-      <p>We cannot imagine this celebration without you.</p>
-        <p class="welcome">Come as guests, leave as family.</p>
-        <p>We will be waiting to welcome you with open hearts.</p>
-        <span class="yours">With love and gratitude,</span>
+      <div class="signoff">
+        <h2 id="farewell">Come as guests, leave as family.</h2>
+        <p>Your presence is our greatest gift.</p>
+        <span class="yours">With love,</span>
         <span class="names"></span>
-        <p class="toast">Here's to a lifetime of love, laughter and togetherness.</p>
       </div>
-      <div class="conclude"><a href="#invitation" class="return"><svg aria-hidden="true"><use href="#reprise"/></svg>Replay invitation</a></div>
-      <a href="https://alottt.com" target="_blank" rel="noopener">Designed by Alottt <span>alottt.com</span><svg aria-hidden="true"><use href="#ne"/></svg></a></footer>
+      <a href="#invitation" class="return"><svg aria-hidden="true"><use href="#reprise"/></svg>Replay invitation</a>
+      <a class="credit" href="https://alottt.com" target="_blank" rel="noopener">
+        <span>Designed by <b>Alottt</b></span><svg aria-hidden="true"><use href="#ne"/></svg>
+      </a>
+    </footer>
   </section>
 </main>
 <output role="status"></output>

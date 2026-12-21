@@ -1,6 +1,6 @@
 {
   "name": "darshan-raksha-invitation",
-  "version": "7.1.0",
+  "version": "7.4.0",
   "private": true,
   "scripts": {
     "build": "node build.cjs",

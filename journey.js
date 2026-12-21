@@ -6,7 +6,13 @@ const scenes={
  ...Object.fromEntries(events.map(e=>[e.id,[e.id,null]])),
  venue:['dusk',null]
 };
+// Related passages share a single decoded painting, lights and particle field.
+const art=new Map();
 const pages=sections.map((section,i)=>{
+ if(section.dataset.art){
+   const original=art.get(section.dataset.art);
+   return {i,section,id:section.id,original,layer:original.layer};
+ }
  const id=section.id,layer=document.createElement('div');
  layer.className='scene '+id;
  layer.innerHTML=`<div class="lens"><div class="image"><picture></picture></div></div>`;
@@ -19,9 +25,12 @@ const pages=sections.map((section,i)=>{
  }
  if(i===0)layer.classList.add('walk');
  world.append(layer);
- return {i,section,id,layer,image:layer.querySelector('.image')};
+ const page={i,section,id,layer,image:layer.querySelector('.image')};
+ art.set(id,page);
+ return page;
 });
 function prepare(page){
+ if(page.original)return prepare(page.original);
  if(page.loaded)return page.loaded;
  const {id,layer}=page, [portraitFile,wideFile]=scenes[id];
  const picture=layer.querySelector('picture');
@@ -111,72 +120,19 @@ function startOverture(){
 function state(){
  flow.classList.toggle('stopped',!auto);
  flow.setAttribute('aria-label',auto?'Pause automatic chapters':'Play automatic chapters');
- flow.hidden=active===pages.length-1&&edge(1);
+ flow.hidden=active===pages.length-1;
 }
-// Only long sections scroll. The same clock gives each passage time on screen.
-// Measurements happen after the type and the entrance animations settle.
-let passageFrame=0, stops=null;
-function scrollArea(){
- const page=sections[active];
- return page.matches('#invitation,#couple,.event,#venue')?page:document.scrollingElement;
-}
+// A single swipe always changes chapters at normal text size. At high zoom
+// the document itself remains scrollable before continuing to the next scene.
 function edge(dir){
- const area=scrollArea();
- return dir<0?area.scrollTop<=2:area.scrollTop+area.clientHeight>=area.scrollHeight-3;
-}
-function stopReading(){
- cancelAnimationFrame(passageFrame);passageFrame=0;
-}
-function composeStops(duration){
- const area=scrollArea(), end=area.scrollHeight-area.clientHeight;
- const top=parseFloat(getComputedStyle(area).paddingTop)||0;
- const usable=area.clientHeight-top;
- const remaining=end-area.scrollTop;
- if(area===document.scrollingElement||remaining<=3||usable<50)return [];
- const start=area.scrollTop;
- const anchors=[...area.querySelectorAll('.vows,.guests,footer,p,.actions')].map(node=>
-   node.getBoundingClientRect().top-area.getBoundingClientRect().top+start-top-5
- ).sort((a,b)=>a-b);
- const targets=[];
- let position=start;
- while(end-position>usable*.88){
-   const candidates=anchors.filter(y=>y>position+usable*.5&&y<=position+usable*.88);
-   position=candidates.length?candidates[candidates.length-1]:position+usable*.79;
-   targets.push(position);
- }
- if(targets.length&&end-position<usable*.17&&end-(targets.at(-2)??start)<usable*.96)targets.pop();
- targets.push(end);
- const from=Math.max(0,elapsed-2700);
- const span=Math.max(3000,duration-from);
- return targets.map((y,i)=>({y,at:from+span*(i+1)/(targets.length+1)}));
-}
-function turnWords(area,y){
- stopReading();
- if(simple()){area.scrollTop=y;return}
- const initial=area.scrollTop;
- const start=performance.now(),ms=Math.min(1400,570+Math.abs(initial-y)*1.85);
- function move(now){
-   if(held||switching||document.hidden||!auto||area!==scrollArea())return;
-   const x=Math.min(1,(now-start)/ms);
-   area.scrollTop=initial+(y-initial)*x*x*(3-2*x);
-   if(x<1)passageFrame=requestAnimationFrame(move);
-   else{passageFrame=0;state()}
- }
- passageFrame=requestAnimationFrame(move);
+ const root=document.scrollingElement;
+ return dir<0?root.scrollTop<=2:root.scrollTop+root.clientHeight>=root.scrollHeight-3;
 }
 function manualScroll(){
- stopReading();stops=null;
  if(auto){auto=false;state();schedule()}
 }
-function canContinue(){
- return opened&&auto&&pending===null&&scrollArea()!==document.scrollingElement;
-}
 window.addEventListener('resize',()=>{
- stops=null;stopReading();
  if(!switching&&coverReady){account();state();schedule()}
-},{passive:true});
-sections[sections.length-1].addEventListener('scroll',()=>{
- if(active===pages.length-1)state();
 },{passive:true});
 // Short deadlines keep static chapters idle between reveals.
 function account(){
@@ -185,7 +141,7 @@ function account(){
  last=now;
 }
 function freeze(){
- account();stopReading();stops=null;clearTimeout(frame);frame=last=0;
+ account();clearTimeout(frame);frame=last=0;
  body.classList.add('paused');
 }
 function resume(){
@@ -201,10 +157,6 @@ function schedule(){
  if(!opened&&(!coverReady||!courtyardReady))return;
  let deadline=!opened&&enterRequested?completeAt:pending!==null?completeAt:auto&&active<pages.length-1?Math.max(completeAt,duration):Infinity;
  if(active===2&&!parchment.classList.contains('unrolled')&&!drag)deadline=Math.min(deadline,490);
- if(canContinue()){
-   const next=stops===null?2850:stops[0]?.at;
-   if(next!==undefined)deadline=Math.min(deadline,next);
- }
  if(isFinite(deadline))frame=setTimeout(advance,Math.max(1,deadline-elapsed));
 }
 function advance(){
@@ -215,15 +167,6 @@ function advance(){
  if(!opened&&enterRequested&&elapsed>=completeAt){unveil();return}
  if(elapsed>=completeAt&&pending!==null){
    const index=pending;pending=null;visit(index,true);return;
- }
- if(canContinue()&&elapsed>=2849){
-   if(document.activeElement.matches('main a:focus-visible,main button:focus-visible')){
-     manualScroll();return;
-   }
-   if(stops===null)stops=composeStops(duration);
-   if(stops.length&&elapsed>=stops[0].at){
-     turnWords(scrollArea(),stops.shift().y);schedule();return;
-   }
  }
  if(auto&&elapsed>=Math.max(completeAt,duration)){
    if(!opened){unveil();return}
@@ -237,24 +180,27 @@ function advance(){
 }
 function updateMotionMode(){
  body.classList.toggle('quiet',simple());
- if(simple()){stopReading();stops=null;auto=false;atmosphere.stop();completeAt=active===2?600:0}
- else atmosphere.start(opened?pages[active]:null)
+ if(simple()){auto=false;atmosphere.stop();completeAt=active===2?600:0}
+ else atmosphere.start(opened?(pages[active].original||pages[active]):null)
  state();resume();
 }
 function show(index,focus=false){
- stopReading();stops=null;
+ 
  const old=pages[active],page=pages[index];
  old.section.hidden=true;
  old.section.classList.remove('here','leaving');
- old.layer.classList.remove('live');
- clearTimeout(old.cleanup);
- old.cleanup=setTimeout(()=>old.layer.classList.remove('developed','approach'),1250);
- clearTimeout(page.cleanup);
+ const shared=old.layer===page.layer;
+ if(!shared){
+   old.layer.classList.remove('live');
+   clearTimeout(old.layer.cleanup);
+   old.layer.cleanup=setTimeout(()=>old.layer.classList.remove('developed','approach'),1250);
+   old.layer.style.zIndex=1;
+ }
+ clearTimeout(page.layer.cleanup);
  page.layer.classList.remove('approach');
- old.layer.style.zIndex=1;
  active=index;
  elapsed=0;last=performance.now();pending=null;switching=false;
- completeAt=simple()?0:!opened?2210:({invitation:3600,letter:2300,date:2020,couple:2100,venue:2360,wedding:2540,haldi:2520,mehendi:2630,bangles:2620,sangeet:2630}[page.id]||1940);
+ completeAt=simple()?0:!opened?2210:({invitation:3600,letter:2540,date:2020,couple:2100,venue:2360,wedding:2540,haldi:2520,mehendi:2630,bangles:2620,sangeet:2630}[page.id]||1940);
  page.section.hidden=false;
  page.section.scrollTop=0;
  if(page.id==='date'){
@@ -274,7 +220,8 @@ function show(index,focus=false){
  }
  scrollTo(0,0);
  if(focus){page.section.tabIndex=-1;page.section.focus({preventScroll:true})}
- if(!simple())atmosphere.start(opened?page:null);else atmosphere.stop();
+ if(simple())atmosphere.stop();
+ else if(!shared||!opened)atmosphere.start(opened?(page.original||page):null);
  if(index!==2)clearTimeout(clockTimeout);
  state();resume();
 }
@@ -301,7 +248,7 @@ function requestEntry(){
 }
 function unveil(instant=false){
  if(opened)return;
- opened=true;enterRequested=false;stops=null;
+ opened=true;enterRequested=false;
  body.classList.remove('returning');
  body.classList.toggle('instant',instant);
  body.classList.add('opened');
@@ -334,7 +281,7 @@ function reset(){
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function visit(index,focus=false){
  if(!pages[index])return;
- pending=null;stopReading();stops=null;
+ pending=null;
  if(index===0){reset();return}
  if(index===active&&!switching){elapsed=0;last=performance.now();resume();return}
  const token=++ticket;
@@ -352,7 +299,7 @@ async function visit(index,focus=false){
    veil.className='honey corridor';
    atmosphere.breeze(-1);
  }
- if(!simple()&&!direct)await wait(entering?805:200);
+ if(!simple()&&!direct)await wait(entering?805:old.layer===page.layer?320:210);
  if(token!==ticket)return;
  show(index,focus||old.section.contains(document.activeElement));
 }
@@ -373,7 +320,7 @@ function step(dir){
 cover.onclick=requestEntry;
 flow.onclick=()=>{
  account();
- stopReading();stops=null;
+ 
  auto=!auto;pending=null;enterRequested=false;
  if(auto&&elapsed>completeAt)elapsed=completeAt;
  state();resume();
@@ -391,7 +338,6 @@ document.addEventListener('click',e=>{
 let start, wheelEnd=0,total=0,spent=false;
 window.addEventListener('touchstart',e=>{
  account();held=true;clearTimeout(frame);
- if(passageFrame){stopReading();stops=null}
  start=e.touches.length===1&&!e.target.closest('#pull,header')?
  {x:e.touches[0].clientX,y:e.touches[0].clientY,up:edge(1),down:edge(-1)}:null;
 },{passive:true});
@@ -426,7 +372,7 @@ document.addEventListener('keydown',e=>{
    if(edge(dir))step(dir);
    else{
      manualScroll();
-     const area=scrollArea();
+     const area=document.scrollingElement;
      const visible=area.clientHeight-(parseFloat(getComputedStyle(area).paddingTop)||0);
      area.scrollBy({top:dir*visible*.78,behavior:simple()?'instant':'smooth'});
    }
@@ -435,7 +381,12 @@ document.addEventListener('keydown',e=>{
 document.onvisibilitychange=()=>{held=false;if(document.hidden)freeze();else resume()};
 reduced.addEventListener('change',updateMotionMode);
 pages.forEach(p=>p.section.hidden=true);
-const initial=pages.findIndex(p=>'#'+p.id===location.hash);
+// Older links to the wedding time now open the single Vivaha scene.
+function linkedPage(hash){
+ const target=hash==='#muhurtham'?'#wedding':hash;
+ return pages.findIndex(p=>'#'+p.id===target);
+}
+const initial=linkedPage(location.hash);
 body.classList.remove('warming');
 body.classList.toggle('quiet',simple());
 show(0);
@@ -443,7 +394,7 @@ startOverture();
 if(initial>0){auto=false;visit(initial)}
 // A guest may open a direct link while this same tab is already showing another scene.
 window.addEventListener('hashchange',()=>{
- const target=location.hash?pages.findIndex(p=>'#'+p.id===location.hash):0;
+ const target=location.hash?linkedPage(location.hash):0;
  if(target<0)return;
  if(target>0){auto=false;state()}
  visit(target,true);

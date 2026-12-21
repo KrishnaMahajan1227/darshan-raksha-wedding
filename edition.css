@@ -2,21 +2,16 @@
 @font-face{font-family:Mantra;src:url(assets/fonts/Mantra.woff) format('woff');font-display:swap}
 [lang=sa]{font:400 clamp(15px,2.05svh,24px)/1.26 Mantra,serif;letter-spacing:normal}
 #letter{padding:58px 0 max(12px,env(safe-area-inset-bottom))}
-#letter .content{width:min(98vw,61svh,684px)}
-#letter .ivory{padding:17cqw 8.3cqw 16cqw;min-height:139cqw}
-#letter .ivory p{font:italic 4.55cqw/1.16 var(--face);color:#6c301f}
-.parents{font:500 5.14cqw/1.24 var(--face);letter-spacing:-.023em;margin:4cqw auto}
+#letter .ivory p{color:#6c301f}
+.parents{font:500 5.1cqw/1.12 var(--face);letter-spacing:-.023em;margin:0}
 .parents span{display:block;font:italic 4.3cqw/1.35 var(--face);letter-spacing:0;color:#795325}
-#letter .ivory h2{font-size:15cqw;line-height:.99;margin:4.5cqw 0 4.2cqw}
-.family-date{color:#793615;font-size:4.55cqw;line-height:1.3}
-@media(orientation:landscape) and (max-height:570px){
- #letter .content{width:min(54vw,86svh)}
+.family-date{color:#793615}
+@media(orientation:landscape) and (max-height:580px){
  #letter{padding:6px 0}
- #letter .ivory{padding:13cqw 9cqw;min-height:108cqw}
- #letter .ivory h2{font-size:10.2cqw;margin:3.5cqw 0}
- #letter .ivory h2 i{display:inline;font-size:.7em}
- #letter .parents{margin:2cqw 0}
  .lettering [lang=sa]{font-size:3.35svh}
+}
+@media(orientation:landscape) and (min-height:581px) and (max-height:750px){
+ #letter{padding:32px 0 6px}
 }
 #date h2{font-size:clamp(26px,min(7.4vw,4.7svh),44px)}
 #date .paper p{margin:2.1svh 0;font-size:clamp(17px,2.55svh,28px)}
@@ -81,31 +76,16 @@
 }
 @media(orientation:landscape) and (max-height:375px){
  #venue{padding:38px 1.5% 0 49vw}
- #venue :is(.location,.utilities,.conclude){gap:12px}
- #venue .destination :is(a,button),#venue .destination .conclude .return{font-size:14px;min-height:32px}
+ #venue :is(.location,.utilities){gap:12px}
+ #venue .destination :is(a,button){font-size:14px;min-height:32px}
  #venue footer a{min-height:26px}
  #venue .destination h2{font-size:23px}
  #venue address{font-size:14px;line-height:1.06;margin:4px auto 0}
  #venue .location .line:after{bottom:2px}
 }
-@media(orientation:landscape) and (max-height:400px){
- #venue .signoff .names{display:block;white-space:nowrap;margin:1px 0;font-size:5.75svh}
- #venue .signoff .yours{display:block;font-size:14px;line-height:1.1}
-}
-
-/* Put the invitation directly into the illustrated scenes. On smaller screens
-   the words move over the paper while the illustration stays in view. */
-:is(#invitation,#couple,.event,#venue){
- height:var(--vh);min-height:0;overflow-x:hidden;overflow-y:auto;
- pointer-events:auto;overscroll-behavior-y:contain;
- scrollbar-width:none;overflow-anchor:none;
- scroll-padding-block:calc(var(--start) + 8px) 12px;
- -webkit-mask-image:linear-gradient(transparent calc(var(--start) - 25px),#000 var(--start));
- mask-image:linear-gradient(transparent calc(var(--start) - 25px),#000 var(--start))
-}
-:is(#invitation,#couple,.event,#venue)::-webkit-scrollbar{display:none}
-:is(#invitation,#couple,.event,#venue) :is(.content,footer){flex:none}
-body:not(.opened) #invitation{overflow:hidden;mask-image:none;-webkit-mask-image:none}
+/* Text and controls belong to the main scene. No nested reading area. */
+.opened #invitation{height:auto}
+:is(#invitation,#couple,.event,.dusk) :is(.content,footer){flex:none}
 #invitation .landing,#couple .content{margin:auto 0 0}
 #invitation .verses,#couple .verses{max-width:46ch;margin:1.45svh auto 0}
 #invitation .verses{transition-delay:2.45s}
@@ -137,87 +117,259 @@ body:not(.opened) #invitation{overflow:hidden;mask-image:none;-webkit-mask-image
  #invitation .verses p,#couple .verses p{font-size:clamp(16px,min(1.85vw,2.8svh),32px)}
  #invitation .lead,#couple .lead{font-size:clamp(17px,min(2.1vw,3.48svh),39px)}
 }
-.event{justify-content:flex-start}
-.event .content{margin-block:auto;gap:0}
-.event .content time{margin-block:.55em .22em}
-.event .content strong{font-weight:500;margin:.12em 0 .15em}
-.event .content :is(.verses,.vows){width:100%;max-width:46ch}
-.event .content :is(.verses,.vows) p,#venue .guests p,#venue .signoff p{
- font:500 var(--reading)/1.22 var(--face);max-width:none;
+/* The original ivory letter, now carrying the full invitation. */
+#letter .content{width:min(98vw,55svh,690px)}
+#letter .ivory{padding:23.3cqw 9cqw;min-height:155cqw;gap:1.6cqw}
+#letter .ivory p{font:500 4.18cqw/1.12 var(--face);text-wrap:pretty}
+#letter .ivory p.blessing{font:italic 4.42cqw/1.06 var(--face);max-width:63%;text-wrap:balance}
+#letter .ivory h2{font-size:10.6cqw;line-height:1.12;margin:.4cqw auto;white-space:nowrap}
+#letter .ivory h2 i{display:inline;font-size:.6em}
+#letter .family-date{font:italic 4.25cqw/1.1 var(--face);margin-top:.7cqw;max-width:85%;text-wrap:balance}
+#invitation .landing .occasion{font-size:clamp(16px,2.4svh,28px);color:var(--champagne);margin:.3em auto .6em}
+#invitation .landing .city{letter-spacing:.16em;font-size:clamp(9px,1.2svh,16px)}
+#couple .verses .days{font-style:italic;color:#ffe3ac;margin-top:.78em;line-height:1.3}
+.days span{display:block}
+#couple .verses{max-width:44ch}
+#invitation .verses,.landing .lead{margin-top:.62em}
+#invitation .verses p,.landing .lead,#couple .verses p{text-wrap:balance}
+.opened #invitation,.opened #couple{justify-content:flex-start}
+.event,.dusk,#venue{justify-content:flex-start;gap:0}
+.event .content,.dusk .content,#venue .destination{margin-block:auto;gap:0}
+.event .content time{margin:.6em auto 0;letter-spacing:.115em}
+.event .content .hour{margin-top:.26em;font-size:calc(var(--reading) * 1.05)}
+.event .content strong{font-size:var(--reading);font-weight:500;margin:.25em auto .26em}
+.event .content .verses{width:100%;max-width:23.7em;font-size:var(--reading)}
+.event .content .verses p{
+ font:500 var(--reading)/1.2 var(--face);max-width:none;
  text-wrap:pretty;margin:.48em 0 0
 }
-.event .content :is(.verses,.vows) p.lead{
- font:italic calc(var(--reading) * 1.14)/1.1 var(--face);
- text-wrap:balance;color:var(--ink);margin:.48em 0
+.event .content .verses p.lead{
+ font:italic calc(var(--reading) * 1.15)/1.12 var(--face);
+ text-wrap:balance;color:var(--ink);margin:.44em auto
 }
-.event .content .vows{margin-top:3.5svh}
-.event .content h3{font:400 .87em/1.12 var(--pen);margin:.08em 0 0}
-.event .content .vows p:last-child{font-style:italic;color:var(--ink)}
-.event .content .actions{margin-top:.4svh}
-.event .content .prelude{margin-bottom:.36em}
+.event .content .actions{margin-top:.55svh}
+.event .content .prelude{margin-bottom:.34em}
 .event .content .prelude:before,.event .content .prelude:after{width:1.75em}
 #sangeet .content .verses p.lead{color:#ffdf9c}
-#sangeet .content{gap:0}
-#venue{justify-content:flex-start;gap:0}
-#venue .destination{margin:0 auto}
 #venue .destination h2 em:before{content:none}
-#venue .venue-line{font:italic calc(var(--reading) * 1.09)/1.16 var(--face);color:#ffe4bb;max-width:35ch;text-wrap:balance;margin:.6em auto}
+#venue .destination .town{margin-top:.7em;letter-spacing:.2em}
+#venue .venue-line{font:italic calc(var(--reading) * 1.1)/1.18 var(--face);color:#ffe4bb;max-width:35ch;text-wrap:balance;margin:.8em auto}
 #venue address{color:#fff6e5;font-weight:500}
-#venue .guests,#venue .signoff{margin:3.2svh auto 0;font:500 var(--reading)/1.22 var(--face);max-width:43ch}
-#venue .guests .thread,#venue .signoff .thread{display:block;margin:0 auto 3.2svh}
-#venue :is(.guests,.signoff) h3{font:italic 1.45em/1.05 var(--face);margin:.35em auto .52em;color:#f6d9a5;text-wrap:balance}
-#venue .guests p,#venue .signoff p{color:#fff4e2;text-wrap:balance}
-#venue .guests .family,#venue .signoff .toast{font-weight:400;font-style:italic;color:#f3d9b0;margin-top:.85em}
-#venue .signoff p.welcome{color:#ffdda2;font:italic 1.3em/1.2 var(--face);margin:.6em 0 .3em}
-#venue .signoff .yours{display:block;font-size:1em;margin:1.2em auto .3em}
-#venue .signoff .names{display:block;margin:auto}
-#venue .conclude{margin:2.25svh auto 0}
-#venue .conclude .return{font-size:max(var(--reading),16px);color:#ffe4b4}
-#venue footer a{margin:0}
 @media(orientation:portrait){
- .event,.painting,#wedding,.painting.wedding{--art-height:48dvh}
- .event,#venue{
-  --reading:clamp(16px,min(4.55vw,2.2svh),26px);
+ .event,.painting,#wedding,.painting.wedding{--art-height:54dvh}
+ .event,.dusk,#venue{
+  --reading:clamp(14px,min(4.55vw,2.11svh),26px);
   --start:calc(var(--art-height) - 2.2dvh);
-  padding:var(--start) 5.3vw max(1svh,env(safe-area-inset-bottom))
+  padding:var(--start) 4.85vw max(1svh,env(safe-area-inset-bottom))
  }
- .event .content h2,.event .content h3,#wedding .content h2,#bangles .content h2{
-  font-size:min(11.2vw,6.5svh,80px);line-height:1.06;white-space:nowrap
+ .event .content h2,#wedding .content h2,#bangles .content h2{
+  font-size:min(11.45vw,6.5svh,80px);line-height:1.06;white-space:nowrap
  }
- #sangeet .content h2,#wedding .content h2{font-size:min(13vw,7.1svh,90px)}
+ #sangeet .content h2{font-size:min(13vw,7.1svh,90px)}
  .event .content .prelude{font-size:clamp(9px,1.23svh,14px);letter-spacing:.14em}
- .event .content .hour{font-size:clamp(16px,2.14svh,23px)}
- .event .content strong{font-size:var(--reading)}
- .event .content{max-width:560px;margin-inline:auto}
- .scene.venue,#venue{--dusk-size:44dvh}
- #venue{--start:calc(var(--dusk-size) - 3.8dvh)}
+ .event .content{max-width:640px;margin-inline:auto}
+ .scene.venue,.dusk,#venue{--dusk-size:51.5dvh}
+ .dusk,#venue{--start:calc(var(--dusk-size) - 3.9dvh)}
  .painting.sangeet .lens{height:calc(var(--art-height) + 5.8dvh)}
  .painting.bangles .image .plate{top:19%;translate:-50% -19%}
  .painting.wedding .image .plate{top:30%;translate:-50% -30%}
  .painting.haldi .image .plate{top:20%;translate:-50% -20%}
 }
 @media(orientation:portrait) and (max-height:745px){
- .event,.painting,#wedding,.painting.wedding{--art-height:43dvh}
- .event .content time{letter-spacing:.11em}
+ .event,.painting,#wedding,.painting.wedding{--art-height:50.5dvh}
  .event .content .prelude{font-size:9px}
- .event .content :is(.verses,.vows) p{line-height:1.16;margin-top:.42em}
+ .event .content .verses p{line-height:1.16;margin-top:.4em}
  .event .actions .line{min-height:38px;font-size:15px}
-}
-@media(orientation:landscape){
- .event,#venue{--start:max(64px,7.5svh);--reading:clamp(16px,min(1.75vw,2.71svh),32px);padding-block:var(--start) 2.5svh}
- .event .content h2,.event .content h3,#wedding .content h2,#bangles .content h2{
-  font-size:min(5.46vw,9.65svh);white-space:nowrap
- }
- #sangeet .content h2,#wedding .content h2{font-size:min(6.24vw,10.9svh)}
- .event .content :is(.verses,.vows){font-size:var(--reading);max-width:42ch}
- .event .content strong{font-size:var(--reading)}
- .event .content .hour{margin-top:.4svh}
- #venue .signoff .names{font-size:min(5vw,6.3svh)}
-}
-body:not(.opened) #invitation{--start:0px}
-/* Auto margins centre the copy only when it fits the visible space. */
-.opened #invitation,.opened #couple{justify-content:flex-start}
-@media (orientation:portrait) and (max-height:700px){
  .scene.walk{--shade:linear-gradient(transparent 25%,#3010047a 40%,#291008c9 53%,#220d09f7 83%)}
  .scene.couple{--shade:linear-gradient(transparent 31%,#2914096e 41%,#220d08d8 53%,#180908fd 94%)}
+}
+@media(orientation:landscape){
+ .event,.dusk,#venue{--reading:clamp(14px,min(1.75vw,2.71svh),32px);padding-block:max(64px,7.5svh) 2.5svh}
+ .event .content h2,#wedding .content h2,#bangles .content h2{font-size:min(5.46vw,9.65svh);white-space:nowrap}
+ #sangeet .content h2{font-size:min(6.24vw,10.9svh)}
+ .dusk:not(#venue){padding-inline:calc(min(64vw,132dvh) - 6vw) 2.4%}
+}
+
+/* Leave the floral flourishes clear of the letterpress. */
+#letter .ivory p:last-of-type{max-width:94%;text-wrap:balance}
+.event .content .hour{font-variant-numeric:lining-nums}
+.event .content time{font-size:clamp(10px,calc(var(--reading) * .68),19px)}
+.event .content strong{color:var(--ink)}
+@media(orientation:portrait) and (max-height:745px){
+ #couple .verses p,#invitation .verses p{font-size:clamp(14px,2.4svh,16px);line-height:1.16;margin-top:.35em}
+ #couple .lead,#invitation .lead{font-size:clamp(16px,2.6svh,18px)}
+ #couple .verses,#invitation .verses{margin-top:.4em}
+ #letter .content{width:min(97vw,53.6svh)}
+ .event .content .verses p.lead{margin-block:.29em;line-height:1.06}
+}
+@media(orientation:portrait) and (max-height:610px){
+ .event,.painting,#wedding,.painting.wedding{--art-height:46.5dvh}
+ .event .content .actions .line{min-height:32px;gap:4px;font-size:14px}
+ .event .actions{gap:13px;margin:0}
+ .event .line:after{bottom:3px}
+ .event .content time{margin-top:.3em}
+ .event .content .prelude{font-size:8.5px}
+ .event .content .verses p{line-height:1.1}
+ .event .content .hour{margin-top:.13em}
+ .event .content strong{margin-block:.15em}
+ .event,.dusk,#venue{padding-inline:3.7vw}
+ .dusk,#venue,.scene.venue{--dusk-size:42dvh}
+ #letter{padding-block:48px 2px}
+ #letter .content{width:min(99vw,55svh)}
+}
+@media(orientation:landscape) and (max-height:580px){
+ .opened #invitation,#couple,.event,.dusk,#venue{padding-block:48px 5px}
+ header{padding-top:3px}
+ #invitation .landing{width:46%;padding-inline:2%}
+ #couple .content{width:48%}
+ .scene.couple{--shade:linear-gradient(90deg,transparent 23%,#240c0512 34%,#230e0aca 51%,#230e0a 62%,#200d0c 100%)}
+ .scene.walk{--shade:linear-gradient(90deg,#241308f2,#281908ce 37%,transparent 65%)}
+ #couple .verses p,#invitation .verses p{font-size:clamp(14px,3.5svh,16px);line-height:1.13;margin-top:.32em;text-wrap:pretty}
+ #couple .lead,#invitation .lead{font-size:clamp(15px,3.8svh,18px);line-height:1.06;margin-top:.16em}
+ #couple .verses,#invitation .verses{margin-top:.22em}
+ #invitation .landing .occasion{font-size:15px;margin-block:.15em}
+ #invitation .landing h1,#couple .names{font-size:8.3svh;line-height:1.05;margin-block:.15em}
+ #invitation .landing .city,#couple small{font-size:9px}
+ #couple .thread{margin:.6svh auto}
+ #letter .content{width:min(57vw,91svh)}
+ #letter .ivory{min-height:101cqw;gap:.81cqw;padding:15.7cqw 11cqw}
+ #letter .ivory p{font-size:3.32cqw;line-height:1.05}
+ #letter .ivory p.blessing{font-size:3.48cqw;max-width:90%}
+ #letter .ivory h2{font-size:8cqw;margin:0}
+ #letter .parents{font-size:4.15cqw}
+ #letter .parents span,#letter .family-date{font-size:3.6cqw}
+ .event,.painting.haldi,.painting.mehendi,.painting.sangeet,.painting.bangles,.painting.wedding{--art-width:min(54vw,103dvh)}
+ .event .content time{margin:.3em auto .11em}
+ .event .content .day,.event .content .hour{display:inline;font-size:inherit;font-family:Arial,sans-serif;font-style:normal}
+ .event .content .hour:before{content:"·";width:auto;height:auto;background:none;margin:0 .5em;vertical-align:baseline;opacity:1}
+ .event .content .hour:after{display:none}
+ .event .content .day{letter-spacing:.04em;text-transform:capitalize}
+ .event .content time{font-size:clamp(11px,2.76svh,14px);letter-spacing:0}
+ .event .content .prelude{font-size:9px;letter-spacing:.1em;margin-bottom:.15em}
+ .event .content .prelude:before,.event .content .prelude:after{width:1em}
+ .event .content .verses{max-width:26em}
+ .event .content .verses p,.event .content .verses p.lead{margin-block:.3em 0;line-height:1.1}
+ .event .content .actions{gap:15px;margin:0}
+ .event .content .line{font-size:14px;min-height:33px;gap:5px}
+ .event .content .line:after{bottom:4px}
+ .event .content strong{margin:.1em auto .17em}
+ .event .content h2,#bangles .content h2,#wedding .content h2,#sangeet .content h2{font-size:min(5vw,8.4svh)}
+ .dusk:not(#venue){padding-inline:48% 2%}
+ .dusk,.scene.venue,#venue{--dusk-width:55vw}
+}
+@media(orientation:landscape) and (max-height:359px){
+ .opened #invitation,#couple,.event,.dusk,#venue{padding-block:42px 3px}
+ .event,.painting.haldi,.painting.mehendi,.painting.sangeet,.painting.bangles,.painting.wedding{--art-width:49.8vw}
+ #invitation .landing{width:51%}
+ #couple .content{width:51%}
+ #couple .verses p,#invitation .verses p,.event,.dusk{--reading:13px;font-size:13px}
+ .event .content .prelude{font-size:8px}
+ .event .content .verses p,.event .content .verses p.lead{line-height:1.06;margin-top:.19em}
+ .event .content .hour{margin-top:.1em}
+ .event .content .actions .line{min-height:29px}
+ .event .content time{font-size:10px}
+}
+/* Extra breathing room for phone home indicators. */
+@media(orientation:portrait){
+ .event,.painting,#wedding,.painting.wedding{--chin:max(0px,env(safe-area-inset-bottom) - 1svh)}
+ .painting .lens{margin-top:calc(0px - var(--chin) * .5)}
+ .event{padding-top:calc(var(--start) - var(--chin) * .78)}
+}
+
+/* The shorter messages leave room for the brushwork and the time. */
+.event .content .hour{font-size:calc(var(--reading) * 1.22);line-height:1.18;letter-spacing:.01em}
+.event .content .verses p{text-wrap:balance}
+.event .content .verses{max-width:21em}
+.event .content .verses p.lead{margin-block:.74em .39em}
+.event .content .actions{margin-top:1.2svh}
+#letter .ivory{gap:3.3cqw}
+#letter .ivory p{font-size:4.63cqw;line-height:1.2}
+#letter .ivory p.blessing{font-size:5cqw}
+#letter .ivory h2{font-size:10.9cqw}
+#letter .family-date{font-size:4.55cqw}
+#invitation .verses,#couple .verses{max-width:38ch}
+@media(orientation:portrait){
+ #invitation .landing{padding-bottom:max(6.8svh,env(safe-area-inset-bottom))}
+ #couple{padding-bottom:max(5.2svh,env(safe-area-inset-bottom))}
+ .scene.couple .lens{bottom:10%}
+ .event .content .verses p:not(.lead){line-height:1.25}
+}
+@media(min-height:746px) and (orientation:portrait){
+ .event .content .verses p{font-size:calc(var(--reading) * 1.06)}
+ .event .content .verses p.lead{font-size:calc(var(--reading) * 1.23)}
+ .event .content time{margin-top:1em}
+}
+@media(orientation:landscape) and (max-height:580px){
+ #letter .ivory{gap:1.75cqw}
+ #letter .ivory p,#letter .family-date{font-size:3.88cqw;line-height:1.08}
+ #letter .ivory p.blessing{font-size:4.2cqw}
+ #letter .ivory h2{font-size:9cqw}
+ .event .content .hour{font-size:1.11em}
+ .event .content .verses{max-width:25em}
+ .event .content .verses p.lead{margin-block:.55em .32em}
+ .event .content .actions{margin-top:.65svh}
+}
+@media(max-height:610px) and (orientation:portrait){
+ .event .content .verses p.lead{margin-block:.39em .25em}
+ .event .content .actions{margin-top:.5svh}
+}
+
+/* One shared centre line for the farewell, signatures and links. */
+#closing footer{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;
+  margin:auto;max-width:48rem;text-align:center;
+  color:#fff4e0;font:500 clamp(17px,var(--reading),28px)/1.25 var(--face)
+}
+#closing .signoff{width:100%;text-wrap:balance}
+#closing h2{
+  color:#f8dbab;font:italic 1.46em/1.16 var(--face);margin:0
+}
+#closing p{
+  font:inherit;color:inherit;margin:.44em auto 0
+}
+#closing .yours{
+  font:italic .98em/1.2 var(--face);margin:1em auto .2em;color:#fff0d7
+}
+#closing .names{
+  font:400 min(10.8vw,5.7svh,74px)/1.18 var(--pen);
+  color:#ffdfa5;margin-inline:auto;white-space:nowrap
+}
+#closing.here .names{animation:inked 1.16s .61s ease-in-out backwards}
+#closing footer a{
+  margin:0;padding:0 .5rem;min-height:44px;gap:.4em;
+  white-space:nowrap;align-items:center;transition:color .23s ease
+}
+#closing .return{
+  font:italic clamp(17px,var(--reading),22px)/1.2 var(--face);
+  letter-spacing:.01em;color:#ffe6bc;margin-top:clamp(8px,2svh,24px);
+  opacity:1;--delay:1.06s!important
+}
+#closing .return svg{width:.93em;height:.93em;stroke-width:1.6}
+#closing .credit{
+  color:#f4e2d5;font:400 clamp(12px,1.48svh,14px)/1.35 Arial,sans-serif;
+  letter-spacing:.035em;--delay:1.19s!important
+}
+#closing .credit span{margin:0;color:inherit}
+#closing .credit b{color:#ffdda5;font-weight:600}
+#closing .credit svg{width:1em;height:1em;stroke-width:1.8;color:#ffdda5}
+#closing a:hover,#closing a:focus-visible{color:#fff}
+@media(orientation:landscape){
+  #closing{padding-block:max(46px,env(safe-area-inset-top)) max(34px,env(safe-area-inset-bottom))}
+  #closing .names{font-size:min(4.85vw,6.65svh,86px)}
+}
+@media(orientation:landscape) and (max-height:580px){
+  #closing{padding-block:46px max(6px,env(safe-area-inset-bottom))}
+  #closing footer{font-size:clamp(15px,3.9svh,18px)}
+  #closing h2{font-size:1.32em}
+  #closing p{margin-top:.3em}
+  #closing .yours{margin:.53em auto .12em}
+  #closing .names{font-size:min(5.55vw,8.7svh)}
+  #closing .return{margin-top:5px;font-size:16px}
+  #closing footer a{min-height:38px}
+}
+@media(orientation:portrait) and (max-height:700px){
+  #closing footer{font-size:16px}
+  #closing .yours{margin:.7em auto .18em}
+  #closing .return{margin-top:6px}
+  #closing footer a{min-height:40px}
 }

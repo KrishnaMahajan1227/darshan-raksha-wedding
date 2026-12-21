@@ -41,15 +41,40 @@ const journey=fs.readFileSync(folder+'journey.js','utf8');
 assert.deepEqual(Array.from(data.events,e=>e.id),['haldi','mehendi','bangles','sangeet','wedding']);
 for(const e of data.events){
   assert(manifest.includes('assets/'+e.id+'.webp'));
-  assert.equal(e.paragraphs.length,3,e.id);
-  assert(e.paragraphs.every(p=>typeof p==='string'&&p.trim().length>0));
   assert(data.timing[e.id]>0);
 }
-assert.equal(data.events.at(-1).muhurtham.length,4);
-assert(scene.includes('textBlock(e.paragraphs)')&&scene.includes('textBlock(e.muhurtham)'));
+const ids=['invitation','letter','date','couple','haldi','mehendi','bangles','sangeet','wedding','venue','closing'];
+const chapters=[...html.matchAll(/<section id="([a-z]+)"[^>]*>[\s\S]*?<\/section>/g)];
+assert.deepEqual(chapters.map(m=>m[1]),ids);
+for(const [section,id] of chapters){
+  if(id!=='closing')assert(data.timing[id]>0,'Missing reading time for '+id);
+  if(!section.includes('class="event"'))continue;
+  const event=data.events.find(e=>e.id===id);
+  assert(section.includes('data-event="'+event.id+'"'));
+  assert(section.includes('data-save="'+event.id+'"'));
+  assert(section.includes('<time datetime=')&&section.includes('class="day"')&&section.includes('class="hour"'));
+  assert(section.includes('class="prelude ruling"')&&section.includes('class="lead"'));
+  assert.equal((section.match(/<p[ >]/g)||[]).length,2,id);
+  assert(!/<[^>]+\s(?:hidden|inert)(?:[\s=>])/.test(section));
+}
+assert(scene.includes('time.dateTime=')&&scene.includes('clockLabel(e.start)'));
+assert(!/turnWords|composeStops|passageFrame/.test(journey));
+assert(!/overflow-y:\s*(?:auto|scroll)/.test(fs.readFileSync(folder+'edition.css','utf8')));
+for(const line of ['Nisha &amp; Deelip Suryawanshi','Dr. Meenakshi &amp; Dr. Parthasarathy'])assert(html.includes(line));
+assert.equal(chapters.filter(([s])=>s.includes('data-event="wedding"')).length,1);
+assert(!html.includes('Time to be announced'));
+assert.equal((html.match(/ onwards<\/span>/g)||[]).length,4);
+assert.equal((html.match(/Muhurtham ·/g)||[]).length,1);
+assert(data.events.every(e=>/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(e.start)));
+assert(data.events.every(e=>!!e.onwards===(e.id!=='wedding')));
 assert(!/id="menu"|<dialog|letterbook|full invitation|showModal|balani|reception/i.test(html+scene+journey+cfg));
 assert(html.includes('id="clock"')&&html.includes('id="parchment"'));
-assert(html.includes('Your presence is our greatest gift.')&&html.includes('Some celebrations end.'));
+assert(html.includes('Your presence is our greatest gift.')&&html.includes('Come as guests, leave as family.'));
+assert(!/rsvp|will you be joining us|let our families know/i.test(html+scene+journey+cfg));
+assert.deepEqual(Object.keys(data.timing),['opening',...ids.slice(0,-1)]);
+const closing=chapters.at(-1)[0];
+assert(closing.includes('class="credit" href="https://alottt.com"') && closing.includes('Designed by <b>Alottt</b>'));
+assert(closing.includes('href="#invitation" class="return"'));
 assert(fs.statSync(folder+data.audio).size>1000000);
 assert(data.maps.startsWith('https://'));
 console.log('Verified inline ceremony texts, closing messages, calendar controls, music and map.');

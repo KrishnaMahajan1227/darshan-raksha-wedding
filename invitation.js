@@ -19,19 +19,15 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2||navigator.connection?.saveData)body.classList.add('economy');
 const simple=()=>reduced.matches;
 
-$('.landing h1').textContent=c.venue;
-$('.landing .city').textContent=c.city;
+$('.landing h1').textContent=names;
+$('.landing .city').textContent=place;
 document.title=names+' · A Celebration of Love, Family & Forever';
 document.querySelectorAll('.names').forEach(el=>el.textContent=names);
 $('.signature').innerHTML=`<span>${c.groom}</span><i>&amp;</i><span>${c.bride}</span>`;
 $('.cover-date').textContent=range;
 $('.cover-place').textContent=c.city;
-$('.ivory').innerHTML=`
- <p>With the blessings of our beloved elders</p>
- <div class="parents">Nisha &amp; Deelip Suryawanshi<span>along with the family of</span>Dr. Meenakshi &amp; Dr. Parthasarathy</div>
- <p>joyfully invite you and your family<br>to celebrate the wedding of</p>
- <h2>${c.groom} <i>&amp;</i> ${c.bride}</h2>
- <div class="family-date">${range} · ${c.city}</div>`;
+$('.ivory h2').innerHTML=`${c.groom} <i>&amp;</i> ${c.bride}`;
+$('.family-date').textContent=range.replace(' & ',' – ')+' · '+c.city;
 $('#date h2').textContent=range;
 
 // One schedule drives the event times and calendar downloads.
@@ -39,41 +35,38 @@ function clockLabel(time){
  const [hour,minute]=time.split(':');
  return (+hour%12||12)+':'+minute+(+hour<12?' AM':' PM');
 }
+function eventTime(e){
+ if(!e.start)return "Time to be confirmed";
+ const at=clockLabel(e.start);
+ if(e.end)return at+' – '+clockLabel(e.end)+' IST';
+ return e.onwards ? at+' onwards' : at+' IST';
+}
 for(const e of events){
  const valid=value=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
  if(!valid(e.start))e.start='';
  if(!e.start||!valid(e.end)||e.end===e.start)e.end='';
- const s=document.createElement('section');
- s.id=e.id;s.dataset.name=e.title;s.className='event';
- s.setAttribute('aria-labelledby',e.id+'Title');
- const when=format(e.date,true).replace(' ',' · ');
- const hours=e.start?clockLabel(e.start)+(e.end?' – '+clockLabel(e.end):'')+' IST':c.pendingTime;
- const starts=e.date+(e.start?'T'+e.start+':00+05:30':'');
- const textBlock=lines=>lines.map((line,i)=>`<p${i?'':' class="lead"'}>${line}</p>`).join('');
- const vow=e===wedding?`
-   <div class="vows">
-    <small class="prelude ruling">The auspicious moment</small>
-    <h3>Muhurtham</h3>
-    ${textBlock(e.muhurtham)}
-   </div>`:'';
- s.innerHTML=`<div class="content">
-  <small class="prelude ruling">${e.prelude}</small>
-  <h2 id="${e.id}Title">${e.title}</h2>
-  <time datetime="${starts}">${when}<span class="hour">${e===wedding?'Muhurtham · ':''}${hours}</span></time>
-  <strong>${place}</strong>
-  <div class="verses">${textBlock(e.paragraphs)}</div>
-  ${vow}
-  <div class="actions"><button class="line" data-save="${e.id}">Add to calendar</button>${e===wedding?directions:''}</div>
- </div>`;
+}
+// The invitation itself is printed in each scene in index.html.
+// Mirror any schedule edits in both the painting and the calendar download.
+for(const s of document.querySelectorAll('main .event')){
+ const e=events.find(item=>item.id===s.dataset.event);
+ const when=format(e.date,true).replace(/^(\w+),? /,'$1, ');
+ const hours=eventTime(e);
+ const time=s.querySelector('time');
+ time.dateTime=e.date+(e.start?'T'+e.start+':00+05:30':'');
+ time.querySelector('.day').textContent=when;
+ time.querySelector('.hour').textContent=(s.id==='wedding'?'Muhurtham · ':'')+hours;
+ s.querySelector('strong').textContent=place;
+ if(e===wedding)s.querySelector('.actions').insertAdjacentHTML('beforeend',directions);
  // A single pass of foil catches the light after the calligraphy settles.
  const heading=s.querySelector('h2'),foil=document.createElement('span');
  foil.className='foil';foil.setAttribute('aria-hidden','true');
  foil.textContent=heading.textContent;
  heading.append(foil);
- $('#venue').before(s);
 }
 $('.destination h2').innerHTML=c.venue.replace(' Tree',' <em>Tree</em>');
-$('.destination address').textContent=c.address;
+$('.destination .town').textContent=c.city;
+$('.destination address').textContent=c.address.replace(/\.?$/,'.');
 $('.location').insertAdjacentHTML('afterbegin',directions);
 document.querySelectorAll('[data-save]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon('calendar')));
 const sections=[...document.querySelectorAll('main section')];
@@ -215,7 +208,11 @@ function calendar(id){
       lines.push('DTSTART;VALUE=DATE:'+e.date.replaceAll('-',''),
         'DTEND;VALUE=DATE:'+stamp(new Date(Date.parse(e.date)+86400000)).slice(0,8));
     }
-    if(e===wedding&&e.start)lines.push('DESCRIPTION:Muhurtham at '+clockLabel(e.start)+' IST');
+    if(e.start){
+      const description=e===wedding?'Muhurtham at '+eventTime(e):
+        eventTime(e)+(e.onwards&&!e.end?' (IST)':'');
+      lines.push('DESCRIPTION:'+escape(description));
+    }
     lines.push('LOCATION:'+escape(c.venue+', '+c.address),'URL:'+c.maps);
     lines.push('END:VEVENT');
   }
@@ -254,7 +251,7 @@ $('#share').onclick=async()=>{
 
 // The delay is set on each element, never on a container that blocks its controls.
 for(const group of document.querySelectorAll('.ivory,.event .content,.destination,.date-text,footer')){
- const introDelay=group.matches('.ivory')?680:group.matches('footer')?1140:group.matches('.date-text')?130:group.classList.contains('content')?380:215;
+ const introDelay=group.matches('.ivory')?680:group.matches('footer')?370:group.matches('.date-text')?130:group.classList.contains('content')?380:215;
  [...group.children].forEach((el,i)=>el.style.setProperty('--delay',introDelay+i*140+'ms'));
 }
 document.querySelectorAll('#couple .content>*').forEach((el,i)=>el.style.setProperty('--delay',440+195*i+'ms'));
