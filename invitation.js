@@ -3,6 +3,8 @@
 const asset = path => path;
 const $ = selector => document.querySelector(selector);
 const c=invitation,events=c.events,wedding=events.find(e=>e.id==='wedding');
+const reception=events.find(e=>e.id==='reception');
+const venueFor=e=>e.venue?e:c;
 const names=c.groom+' & '+c.bride,place=c.venue+', '+c.city;
 const format=(date,long=false)=>new Date(date+'T12:00:00').toLocaleDateString('en-GB',{
  day:'numeric',month:'long',year:'numeric',weekday:long?'long':undefined
@@ -12,7 +14,7 @@ const range=events[0].date.slice(0,7)===wedding.date.slice(0,7)
  ? day(events[0].date)+' & '+format(wedding.date)
  : format(events[0].date)+' – '+format(wedding.date);
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-const directions=`<a class="action line" href="${c.maps}" target="_blank" rel="noopener">Get directions${icon('ne')}</a>`;
+const directions=venue=>`<a class="action line" href="${venue.maps}" target="_blank" rel="noopener">Get directions${icon('ne')}</a>`;
 const body=document.body,cover=$('#cover');
 const pull=$('#pull'),parchment=$('.scroll'), intro=$('#invitation');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,8 +58,11 @@ for(const s of document.querySelectorAll('main .event')){
  time.dateTime=e.date+(e.start?'T'+e.start+':00+05:30':'');
  time.querySelector('.day').textContent=when;
  time.querySelector('.hour').textContent=(s.id==='wedding'?'Muhurtham · ':'')+hours;
- s.querySelector('strong').textContent=place;
- if(e===wedding)s.querySelector('.actions').insertAdjacentHTML('beforeend',directions);
+ const venue=venueFor(e);
+ const address=s.querySelector('address');
+ s.querySelector('strong').textContent=address?venue.venue:place;
+ if(address)address.textContent=venue.address;
+ if(e===wedding||address)s.querySelector('.actions').insertAdjacentHTML('beforeend',directions(venue));
  // A single pass of foil catches the light after the calligraphy settles.
  const heading=s.querySelector('h2'),foil=document.createElement('span');
  foil.className='foil';foil.setAttribute('aria-hidden','true');
@@ -67,7 +72,7 @@ for(const s of document.querySelectorAll('main .event')){
 $('.destination h2').innerHTML=c.venue.replace(' Tree',' <em>Tree</em>');
 $('.destination .town').textContent=c.city;
 $('.destination address').textContent=c.address.replace(/\.?$/,'.');
-$('.location').insertAdjacentHTML('afterbegin',directions);
+$('.location').insertAdjacentHTML('afterbegin',directions(c));
 document.querySelectorAll('[data-save]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon('calendar')));
 const sections=[...document.querySelectorAll('main section')];
 // Use one native audio element. A pause is a persistent choice for this visit.
@@ -112,20 +117,20 @@ function setupSong(){
  if(!c.audio){fallback();return ()=>{}}
  button.hidden=false;
  audio.onerror=fallback;
- audio.onplaying=()=>{indicate(true);fadeIn()};
+ audio.onplaying=()=>{audio.autoplay=false;indicate(true);fadeIn()};
  audio.onpause=()=>{clearInterval(fadeTimer);indicate(false)};
  audio.onended=()=>{rewind();play()};
  audio.loop=!Number(c.localStartSeconds);
  if(!audio.loop)audio.onloadedmetadata=rewind;
  button.onclick=()=>{
    paused=!audio.paused;
-   if(paused)audio.pause();else play();
+   if(paused){audio.autoplay=false;audio.pause()}else play();
  };
  document.addEventListener('click',e=>{
    if(!e.target.closest('.tune'))play();
  },true);
  document.addEventListener('keydown',e=>{
-   if(!e.repeat&&!e.target.closest('.tune')&&['Enter',' ','ArrowDown','PageDown'].includes(e.key))play();
+   if(!e.repeat&&!e.target.closest('.tune')&&['Enter',' ','ArrowDown','ArrowUp','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))play();
  },true);
  document.addEventListener('touchend',e=>{
    if(!e.target.closest('.tune'))play();
@@ -135,7 +140,12 @@ function setupSong(){
  const gesture=e=>{if(!e.target.closest('.tune'))play()};
  document.addEventListener('pointerdown',gesture,{capture:true,passive:true});
  document.addEventListener('pointerup',gesture,{capture:true,passive:true});
- audio.volume=.08;audio.preload='auto';audio.src=asset(c.audio);play();
+ audio.autoplay=true;
+ audio.preload='auto';
+ audio.setAttribute('playsinline','');
+ audio.volume=.14;
+ audio.src=asset(c.audio);
+ play();
  return ()=>{
    if(unavailable)return;
    rewind();
@@ -209,11 +219,11 @@ function calendar(id){
         'DTEND;VALUE=DATE:'+stamp(new Date(Date.parse(e.date)+86400000)).slice(0,8));
     }
     if(e.start){
-      const description=e===wedding?'Muhurtham at '+eventTime(e):
-        eventTime(e)+(e.onwards&&!e.end?' (IST)':'');
+      const description=(e===wedding?'Muhurtham · ':'')+eventTime(e)+(e.onwards&&!e.end?' (IST)':'');
       lines.push('DESCRIPTION:'+escape(description));
     }
-    lines.push('LOCATION:'+escape(c.venue+', '+c.address),'URL:'+c.maps);
+    const venue=venueFor(e);
+    lines.push('LOCATION:'+escape(venue.venue+', '+venue.address),'URL:'+venue.maps);
     lines.push('END:VEVENT');
   }
   lines.push('END:VCALENDAR','');
@@ -244,9 +254,9 @@ async function copy(text,message){
 $('#copy').onclick=()=>copy(c.venue+', '+c.address,'Address copied');
 $('#share').onclick=async()=>{
   const url=c.siteUrl||(/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'');
-  const text=names+' · '+range+' · '+place;
+  const text=names+'\nWedding · '+range+' · '+place+'\nReception · '+format(reception.date)+' · '+reception.venue+', '+reception.city;
   if(navigator.share)try{await navigator.share({text,...(url?{url}:{})});return}catch(err){if(err.name==='AbortError')return}
-  copy(url||text+' '+c.maps,url?'Invitation link copied':'Invitation details copied');
+  copy(url||text+'\nWedding map · '+c.maps+'\nReception map · '+reception.maps,url?'Invitation link copied':'Invitation details copied');
 };
 
 // The delay is set on each element, never on a container that blocks its controls.

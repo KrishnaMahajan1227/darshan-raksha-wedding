@@ -373,3 +373,44 @@
   #closing .return{margin-top:6px}
   #closing footer a{min-height:40px}
 }
+
+/* Reception shares the last painting and its candlelight through to the signatures. */
+#reception{
+  --ink:#ffebc8;--ochre:#ffda9b;
+  color:var(--ink);text-shadow:0 1px 8px #2c11185e
+}
+#reception .content h2{font-size:min(15.8vw,8.35svh,98px);margin:.03em auto 0;color:#ffdfa5;line-height:1.12}
+#reception .content time{color:#fff4e4;margin-top:.75em}
+#reception .content strong{font-size:calc(1.38 * var(--reading));margin:.61em 0 .21em;color:#ffdfa5}
+#reception address{
+  max-width:min(100%,19em);font:500 var(--reading)/1.28 var(--face);
+  color:#fff6e8;text-wrap:pretty
+}
+#reception .actions{gap:clamp(14px,4vw,34px);margin-top:1.62svh;flex-wrap:wrap;row-gap:.1em}
+#reception .line{font-size:clamp(15px,var(--reading),22px);gap:6px}
+#reception .line svg{width:1em;height:1em}
+#reception .line:hover{color:#fff}
+#reception .prelude{color:#f8d8ad}
+#reception .prelude:before,#reception .prelude:after{background:currentColor}
+#reception .content .hour{color:#ffda9b}
+#wedding .content .hour{white-space:nowrap}
+#wedding .content .hour:before,#wedding .content .hour:after{width:.94em}
+@media(orientation:portrait){
+  #wedding .content .hour{font-size:clamp(16px,min(5.25vw,2.55svh),30px)}
+}
+@media(orientation:landscape){
+  #reception .content h2{font-size:min(7vw,10svh,122px)}
+}
+@media(orientation:landscape) and (max-height:580px){
+  #reception .content h2{font-size:min(6.7vw,10.6svh)}
+  #reception .content .hour{margin:0 auto;font-size:inherit;color:#fff1d8}
+  #reception .content strong{margin:.34em auto .17em;font-size:calc(1.29 * var(--reading))}
+  #reception address{line-height:1.15}
+  #reception .actions{margin-top:1.15svh;gap:12px}
+  #reception .line{min-height:33px;font-size:14px;gap:4px}
+  #wedding .content .hour{font-size:inherit}
+  #wedding .content .hour:before{width:auto}
+}
+@media(max-width:360px){
+  #reception .line{font-size:14.5px;gap:4px}
+}

@@ -200,7 +200,7 @@ function show(index,focus=false){
  page.layer.classList.remove('approach');
  active=index;
  elapsed=0;last=performance.now();pending=null;switching=false;
- completeAt=simple()?0:!opened?2210:({invitation:3600,letter:2540,date:2020,couple:2100,venue:2360,wedding:2540,haldi:2520,mehendi:2630,bangles:2620,sangeet:2630}[page.id]||1940);
+ completeAt=simple()?0:!opened?2210:({invitation:3600,letter:2540,date:2020,couple:2100,venue:2360,reception:2410,wedding:2540,haldi:2520,mehendi:2630,bangles:2620,sangeet:2630}[page.id]||1940);
  page.section.hidden=false;
  page.section.scrollTop=0;
  if(page.id==='date'){

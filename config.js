@@ -12,14 +12,18 @@ const invitation = {
   timing:{
     opening:6.7, invitation:12, letter:17, date:7.5, couple:13, haldi:14,
     mehendi:14, bangles:14, sangeet:14, wedding:16,
-    venue:15
+    venue:15, reception:14
   },
-  // Start times are local to Bengaluru. Only the wedding has an exact muhurtham.
+  // Times are in IST. The first five events share the wedding venue.
   events:[
     {id:"haldi", title:"Haldi Ceremony", date:"2027-02-21", start:"09:00", end:"", onwards:true},
     {id:"mehendi", title:"Mehendi Ceremony", date:"2027-02-21", start:"12:00", end:"", onwards:true},
     {id:"bangles", title:"Bangle Ceremony", date:"2027-02-21", start:"15:00", end:"", onwards:true},
     {id:"sangeet", title:"Sangeet Night", date:"2027-02-21", start:"18:30", end:"", onwards:true},
-    {id:"wedding", title:"Vedic Vivaha", date:"2027-02-22", start:"10:00", end:""}
+    {id:"wedding", title:"Vedic Vivaha", date:"2027-02-22", start:"10:00", end:"", onwards:true},
+    {id:"reception", title:"Wedding Reception", date:"2027-02-26", start:"18:00", end:"", onwards:true,
+      venue:"Balani Resorts", city:"Jalgaon",
+      address:"Near Raymond Square, Behind Sakal Press, Jalgaon, Maharashtra 425003",
+      maps:"https://maps.app.goo.gl/wx5HK21AbNDCwCNu8"}
   ]
 };

@@ -1,12 +1,12 @@
-# Darshan & Raksha · The Painted Courtyard 7.4
+# Darshan & Raksha · The Painted Courtyard 7.5
 
 Extract the ZIP and open `index.html`. Images, fonts, music and animations are included. The website runs without external libraries. Directions and the optional YouTube Music fallback need an internet connection.
 
 ## The invitation
 
-Darshan and Raksha are celebrating at The Tamarind Tree in Bengaluru on 21 and 22 February 2027. Each ceremony screen includes the invitation, date, time, venue and a calendar link. The Muhurtham appears on the Vedic Vivaha screen. Earlier links to `#muhurtham` open that screen.
+Darshan and Raksha will celebrate their wedding at The Tamarind Tree, Bengaluru, on 21 and 22 February 2027. Their reception is on 26 February 2027 at Balani Resorts, Near Raymond Square, Behind Sakal Press, Jalgaon, Maharashtra 425003. Each ceremony screen includes the invitation, date, time, venue and a calendar link. The Muhurtham appears on the Vedic Vivaha screen. Earlier links to `#muhurtham` open that screen.
 
-The venue shows the address, directions, calendar and sharing controls. It leads straight to a single farewell with the couple’s names, a replay link and the design credit. The closing stays on screen until a guest navigates or replays.
+The wedding venue screen leads to the reception, followed by a short farewell with the couple’s names, a replay link and the design credit. Guests can open directions for either venue and save all six events or just one. The closing stays on screen until a guest navigates or replays.
 
 The invitation advances automatically. Swipe vertically, use the mouse wheel or press an arrow key to change chapters. Use the playback control to pause or resume automatic changes. The music control is independent. With reduced motion enabled, guests start in manual mode. The monogram and replay link restart the invitation. Enlarged text can be read by scrolling the page.
 
@@ -14,7 +14,7 @@ The original MP3 starts at its 20-second cue with a short fade. The site asks fo
 
 ## Schedule and text
 
-All five celebrations take place at The Tamarind Tree in Bengaluru. Times use IST.
+The first five events take place in Bengaluru. The reception takes place in Jalgaon. All times use IST.
 
 | Date | Celebration | Start |
 | --- | --- | --- |
@@ -22,7 +22,8 @@ All five celebrations take place at The Tamarind Tree in Bengaluru. Times use IS
 | Sunday, 21 February 2027 | Mehendi | 12:00 PM onwards |
 | Sunday, 21 February 2027 | Bangle Ceremony | 3:00 PM onwards |
 | Sunday, 21 February 2027 | Sangeet | 6:30 PM onwards |
-| Monday, 22 February 2027 | Vedic Vivaha | Muhurtham at 10:00 AM |
+| Monday, 22 February 2027 | Vedic Vivaha | Muhurtham at 10:00 AM onwards |
+| Friday, 26 February 2027 | Reception | 6:00 PM onwards |
 
 - Each event in `config.js` supplies a date and start in 24-hour India time. Leave `end` blank unless the family confirms an end time. Set `onwards` to true for an open-ended start. The calendar uses the equivalent UTC start so guests see the time in their calendar’s time zone.
 - Edit the invitation copy in `index.html`. Keep the dates and times there in sync with `config.js` for the first paint. A downloaded calendar or standalone HTML preview keeps the details it had when it was generated.
@@ -32,8 +33,8 @@ All five celebrations take place at The Tamarind Tree in Bengaluru. Times use IS
 
 1. Copy the extracted files into the folder serving as the Vercel project root. That folder must contain `index.html`, `vercel.json`, `package.json` and `assets/` side by side.
 2. After each local rebuild, refresh any open preview tabs so they load the new release. Run `npm test` with Node.js 20 or newer. Run `npm run preview` to inspect the production output at http://127.0.0.1:4173/. Use `npm run dev` to rebuild and start the local server after changes.
-3. Commit the extracted source files, including all media, script files and styles. Push to the production branch connected to the project. The supplied Vercel configuration builds with `node build.cjs` and serves `invitation-dist`. Use the Other framework setting and clear any dashboard override pointing to an older output directory.
-4. Check `/version.json` on the deployed URL and on the shared domain. The edition should read “The Painted Courtyard 7.4”. For this package, the release is `46249df8b2bb8e9d`. The release changes whenever published content changes. Where available, the commit should match the Git commit you pushed.
+3. Keep ZIP archives outside the repository. Commit the extracted source files, including all media, script files and styles. Push to the production branch connected to the project. The supplied Vercel configuration builds with `node build.cjs` and serves `invitation-dist`. Use the Other framework setting and clear any dashboard override pointing to an older output directory.
+4. Check `/version.json` on the deployed URL and on the shared domain. The edition should read “The Painted Courtyard 7.5”. For this package, the release is `d45eb1a732aedf39`. The release changes whenever published content changes. Where available, the commit should match the Git commit you pushed.
 5. If the two URLs return different releases, check the project linked to the custom domain and the production deployment. If both are old, check the production branch, root directory, build log and output directory.
 
 The build uses the source index and only the files listed in `publish.json`. Each build places its assets in a content-versioned directory. The HTML is revalidated on load. For a different static host, publish the contents of `invitation-dist` after running `npm run build`.

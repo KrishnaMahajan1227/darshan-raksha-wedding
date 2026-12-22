@@ -38,23 +38,32 @@ console.log('Verified entry page, CSS links and '+manifest.length+' published fi
 const data=require('node:vm').runInNewContext(cfg+'\ninvitation');
 const scene=fs.readFileSync(folder+'invitation.js','utf8');
 const journey=fs.readFileSync(folder+'journey.js','utf8');
-assert.deepEqual(Array.from(data.events,e=>e.id),['haldi','mehendi','bangles','sangeet','wedding']);
+assert.deepEqual(Array.from(data.events,e=>e.id),['haldi','mehendi','bangles','sangeet','wedding','reception']);
 for(const e of data.events){
-  assert(manifest.includes('assets/'+e.id+'.webp'));
+  if(e.id!=='reception')assert(manifest.includes('assets/'+e.id+'.webp'));
   assert(data.timing[e.id]>0);
 }
-const ids=['invitation','letter','date','couple','haldi','mehendi','bangles','sangeet','wedding','venue','closing'];
+const ids=['invitation','letter','date','couple','haldi','mehendi','bangles','sangeet','wedding','venue','reception','closing'];
 const chapters=[...html.matchAll(/<section id="([a-z]+)"[^>]*>[\s\S]*?<\/section>/g)];
 assert.deepEqual(chapters.map(m=>m[1]),ids);
 for(const [section,id] of chapters){
   if(id!=='closing')assert(data.timing[id]>0,'Missing reading time for '+id);
-  if(!section.includes('class="event"'))continue;
+  if(!section.includes('data-event='))continue;
   const event=data.events.find(e=>e.id===id);
   assert(section.includes('data-event="'+event.id+'"'));
   assert(section.includes('data-save="'+event.id+'"'));
   assert(section.includes('<time datetime=')&&section.includes('class="day"')&&section.includes('class="hour"'));
-  assert(section.includes('class="prelude ruling"')&&section.includes('class="lead"'));
-  assert.equal((section.match(/<p[ >]/g)||[]).length,2,id);
+  assert(section.includes('class="prelude ruling"'));
+  if(id==='reception'){
+    assert(section.includes('data-art="venue"') && section.includes(event.address));
+    assert(section.includes(event.venue) && section.includes('6:00 PM onwards'));
+    assert.equal(event.maps,'https://maps.app.goo.gl/wx5HK21AbNDCwCNu8');
+    assert.equal(event.date+'T'+event.start,'2027-02-26T18:00');
+    assert(!section.includes(data.venue));
+  }else{
+    assert(section.includes('class="lead"'));
+    assert.equal((section.match(/<p[ >]/g)||[]).length,2,id);
+  }
   assert(!/<[^>]+\s(?:hidden|inert)(?:[\s=>])/.test(section));
 }
 assert(scene.includes('time.dateTime=')&&scene.includes('clockLabel(e.start)'));
@@ -63,11 +72,14 @@ assert(!/overflow-y:\s*(?:auto|scroll)/.test(fs.readFileSync(folder+'edition.css
 for(const line of ['Nisha &amp; Deelip Suryawanshi','Dr. Meenakshi &amp; Dr. Parthasarathy'])assert(html.includes(line));
 assert.equal(chapters.filter(([s])=>s.includes('data-event="wedding"')).length,1);
 assert(!html.includes('Time to be announced'));
-assert.equal((html.match(/ onwards<\/span>/g)||[]).length,4);
+assert.equal((html.match(/ onwards<\/span>/g)||[]).length,6);
 assert.equal((html.match(/Muhurtham ·/g)||[]).length,1);
 assert(data.events.every(e=>/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(e.start)));
-assert(data.events.every(e=>!!e.onwards===(e.id!=='wedding')));
-assert(!/id="menu"|<dialog|letterbook|full invitation|showModal|balani|reception/i.test(html+scene+journey+cfg));
+assert(data.events.every(e=>e.onwards));
+assert(html.includes('Muhurtham · 10:00 AM onwards'));
+assert.equal(data.events.find(e=>e.id==='wedding').start,'10:00');
+assert(!/Save both dates|All five celebrations/.test(html));
+assert(!/id="menu"|<dialog|letterbook|full invitation|showModal/i.test(html+scene+journey+cfg));
 assert(html.includes('id="clock"')&&html.includes('id="parchment"'));
 assert(html.includes('Your presence is our greatest gift.')&&html.includes('Come as guests, leave as family.'));
 assert(!/rsvp|will you be joining us|let our families know/i.test(html+scene+journey+cfg));
