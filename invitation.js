@@ -25,7 +25,7 @@ $('.landing h1').textContent=names;
 $('.landing .city').textContent=place;
 document.title=names+' · A Celebration of Love, Family & Forever';
 document.querySelectorAll('.names').forEach(el=>el.textContent=names);
-$('.signature').innerHTML=`<span>${c.groom}</span><i>&amp;</i><span>${c.bride}</span>`;
+if($('.signature').textContent!==c.groom+'&'+c.bride)$('.signature').innerHTML=`<span>${c.groom}</span><i>&amp;</i><span>${c.bride}</span>`;
 $('.cover-date').textContent=range;
 $('.cover-place').textContent=c.city;
 $('.ivory h2').innerHTML=`${c.groom} <i>&amp;</i> ${c.bride}`;
@@ -76,7 +76,7 @@ $('.location').insertAdjacentHTML('afterbegin',directions(c));
 document.querySelectorAll('[data-save]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon('calendar')));
 const sections=[...document.querySelectorAll('main section')];
 // Use one native audio element. A pause is a persistent choice for this visit.
-let musicPosition=()=>null;
+let musicPosition=()=>null,startMusic=()=>{};
 function setupSong(){
  const link=new URL(c.song),song=$('#song'),button=$('#music');
  link.searchParams.set('t',c.startSeconds+'s');
@@ -135,17 +135,15 @@ function setupSong(){
  document.addEventListener('touchend',e=>{
    if(!e.target.closest('.tune'))play();
  },{passive:true});
- // Preserve the supplied musical cue. Start now and use the first
- // permitted gesture if this browser refuses audible autoplay.
+ // A real gesture may start playback even before the cover finishes loading.
  const gesture=e=>{if(!e.target.closest('.tune'))play()};
  document.addEventListener('pointerdown',gesture,{capture:true,passive:true});
  document.addEventListener('pointerup',gesture,{capture:true,passive:true});
- audio.autoplay=true;
- audio.preload='auto';
+ audio.preload='none';
  audio.setAttribute('playsinline','');
  audio.volume=.14;
  audio.src=asset(c.audio);
- play();
+ startMusic=play;
  return ()=>{
    if(unavailable)return;
    rewind();

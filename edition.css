@@ -26,7 +26,7 @@
 /* One continuous photograph. Light blooms from the space between them. */
 .scene.couple{--shade:linear-gradient(180deg,#41190933,transparent 33% 54%,#3514034d 66%,#210e0be8 89%,#1a0a0a 100%);background:#1a0a0a}
 .scene.couple .lens{transform:none}
-.scene.couple.developed.ready .image{animation:portraitLight 8.1s cubic-bezier(.19,.58,.32,1) both;transform-origin:49% 43%}
+.scene.couple.developed.primed .image{animation:portraitLight 8.1s cubic-bezier(.19,.58,.32,1) both;transform-origin:49% 43%}
 @keyframes portraitLight{from{transform:scale(1.082) translateY(1.3%)}to{transform:scale(1)}}
 .scene.couple .image:after{
  background:radial-gradient(ellipse 43% 30% at 43% 38%,#fffbeaa6,#ffd88444 24%,#df7e2217 62%,transparent);

@@ -15,7 +15,11 @@ for(const mask of ['wash','foreedge','margin']){
 }
 for(const f of manifest){
   assert(fs.statSync(folder+f).size>0,f);
-  if(!f.startsWith('assets/'))assert(html.includes(info.release+'/'+f),f);
+  if(f.endsWith('.js')){
+    assert(html.includes('<script data-entry="'+f+'">'),f+' is missing');
+    const js=fs.readFileSync(folder+f,'utf8');
+    assert(html.includes(js.replace(/<\/script/gi,'<\\/script')),f+' inline bundle is stale');
+  }
   if(f.endsWith('.css')){
     const css=fs.readFileSync(folder+f,'utf8');
     for(const m of css.matchAll(/url\((assets\/[^)]+)\)/g))assert(manifest.includes(m[1]),m[1]);
@@ -25,7 +29,9 @@ const start=fs.readFileSync(folder+'first-paint.css','utf8');
 assert.equal((start.match(/data:image\/webp;base64,/g)||[]).length,4,'Expected both orientations of the two opening images');
 for(const title of ['overture','overture-wide','walk','walk-wide']){
  const name='assets/'+title+'.webp';
- assert(manifest.includes(name)&&html.includes('href="'+folder.slice('invitation-dist/'.length)+name+'"'),name+' must be preloaded');
+ assert(manifest.includes(name),name);
+ assert(manifest.includes('assets/fast/'+title+'.avif'));
+ if(title.startsWith('overture'))assert(html.includes('srcset="releases/'+info.release+'/assets/fast/'+title+'.avif"'));
 }
 assert(manifest.includes('assets/dusk.webp'));
 for(const name of ['overture','overture-wide','walk','walk-wide','haldi','mehendi','bangles','sangeet','wedding','dusk']){
@@ -64,7 +70,8 @@ for(const [section,id] of chapters){
     assert(section.includes('class="lead"'));
     assert.equal((section.match(/<p[ >]/g)||[]).length,2,id);
   }
-  assert(!/<[^>]+\s(?:hidden|inert)(?:[\s=>])/.test(section));
+  assert(/^<section [^>]+ hidden>/.test(section));
+  assert(!/<[^>]+\s(?:hidden|inert)(?:[\s=>])/.test(section.slice(section.indexOf('>')+1)));
 }
 assert(scene.includes('time.dateTime=')&&scene.includes('clockLabel(e.start)'));
 assert(!/turnWords|composeStops|passageFrame/.test(journey));
@@ -73,7 +80,7 @@ for(const line of ['Nisha &amp; Deelip Suryawanshi','Dr. Meenakshi &amp; Dr. Par
 assert.equal(chapters.filter(([s])=>s.includes('data-event="wedding"')).length,1);
 assert(!html.includes('Time to be announced'));
 assert.equal((html.match(/ onwards<\/span>/g)||[]).length,6);
-assert.equal((html.match(/Muhurtham ·/g)||[]).length,1);
+assert.equal((chapters.map(m=>m[0]).join('').match(/Muhurtham ·/g)||[]).length,1);
 assert(data.events.every(e=>/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(e.start)));
 assert(data.events.every(e=>e.onwards));
 assert(html.includes('Muhurtham · 10:00 AM onwards'));
@@ -90,3 +97,24 @@ assert(closing.includes('href="#invitation" class="return"'));
 assert(fs.statSync(folder+data.audio).size>1000000);
 assert(data.maps.startsWith('https://'));
 console.log('Verified inline ceremony texts, closing messages, calendar controls, music and map.');
+
+// Loading checks exercise the generated deployment, including the fallback path.
+assert(!/<link rel="stylesheet"|<script defer src=/.test(html));
+assert((html.match(/data:image\/webp;base64,/g)||[]).length>=12);
+assert(html.includes('data:font/woff2;base64,')&&html.includes('data:image/svg+xml;base64,'));
+assert(!html.includes('wait(11500)')&&!html.includes('wait(3500)'));
+assert(fs.statSync(folder+'mattes.css').size>0);
+assert(scene.includes("audio.preload='none'"));
+assert(!html.includes('href="releases/'+info.release+'/assets/walk.webp"'));
+for(const file of manifest.filter(f=>f.endsWith('.avif'))){
+ const bytes=fs.readFileSync(folder+file);
+ assert.equal(bytes.toString('ascii',4,12),'ftypavif',file);
+}
+for(const file of ['overture','walk','haldi','mehendi','bangles','sangeet','wedding','couple']){
+ assert(manifest.includes('assets/fast/'+file+'-small.avif'));
+}
+const settings=require('./vercel.json');
+assert.equal(settings.outputDirectory,'invitation-dist');
+assert(settings.headers.some(h=>h.source==='/releases/(.*)'&&h.headers[0].value.includes('immutable')));
+assert(!settings.headers.some(h=>h.source==='/'&&h.headers[0].value.includes('immutable')));
+console.log('Verified the inline cover, fallbacks, responsive assets and cache policy.');

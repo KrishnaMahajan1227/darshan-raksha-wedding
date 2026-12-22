@@ -29,93 +29,155 @@ const pages=sections.map((section,i)=>{
  art.set(id,page);
  return page;
 });
-function prepare(page){
- if(page.original)return prepare(page.original);
- if(page.loaded)return page.loaded;
- const {id,layer}=page, [portraitFile,wideFile]=scenes[id];
- const picture=layer.querySelector('picture');
- const photo=new Image();
+// Only request the selected orientation and size. Each original remains available
+// to browsers without AVIF support, and as a retry for failed optimized images.
+const smallScreen='(max-width: 480px) and (max-height: 940px) and (max-resolution: 2.25dppx)';
+const wideScreen='(orientation: landscape)';
+function sourceFor(picture,file,media,type){
+ const source=document.createElement('source');
+ if(type)source.type=type;
+ if(media)source.media=media;
+ source.srcset=asset(file);
+ picture.append(source);
+}
+function prepare(entry,urgent=false){
+ const page=entry.original||entry;
+ if(page.loaded){
+   if(urgent)page.photo.fetchPriority='high';
+   return page.loaded;
+ }
+ const {id,layer}=page,[portrait,wide]=scenes[id];
+ const name=id==='couple'?'couple':portrait;
+ const picture=layer.querySelector('picture'),photo=new Image();
+ const custom=id==='couple'&&c.photo!=='assets/couple.jpg';
+ const fallback=id==='couple'?(c.photo||'assets/swing.webp'):'assets/'+name+'.webp';
+ if(!custom&&studies[name]){
+   const study=new Image();
+   study.alt='';study.className='study';
+   if(id==='couple')study.style.objectPosition=c.position;
+   study.src=studies[name];
+   picture.before(study);
+ }
+ layer.classList.add('primed');
  page.photo=photo;
- photo.decoding='async';photo.alt='';photo.fetchPriority=page.i===0?'auto':'low';
- if(wideFile){
-   const source=document.createElement('source');
-   source.media='(orientation: landscape)';
-   source.srcset=asset('assets/'+wideFile+'.webp');
-   picture.append(source);
+ photo.alt='';photo.decoding='async';photo.fetchPriority=urgent?'high':'low';
+ if(id==='couple')photo.style.objectPosition=c.position;
+ if(!custom){
+   if(wide)sourceFor(picture,'assets/fast/'+wide+'.avif',wideScreen,'image/avif');
+   if(!['veranda','dusk'].includes(name))sourceFor(picture,'assets/fast/'+name+'-small.avif',smallScreen,'image/avif');
+   sourceFor(picture,'assets/fast/'+name+'.avif',null,'image/avif');
+   if(wide)sourceFor(picture,'assets/'+wide+'.webp',wideScreen);
  }
  page.loaded=new Promise(resolve=>{
    photo.onload=async()=>{
+     const current=photo.currentSrc;
      try{await photo.decode()}catch{}
+     if(current!==photo.currentSrc)return;
      if(photo.naturalWidth)layer.classList.add('ready');
-     // Assemble the next scene while its photo is offscreen.
      if(page.i!==active)atmosphere.warm(page);
      resolve();
    };
+   let lastResort=false;
    photo.onerror=()=>{
-     if(picture.querySelector('source')){
-       picture.querySelector('source').remove();
-       photo.src=asset('assets/'+portraitFile+'.webp');
-     }else{
-       photo.hidden=true;
-       // Leave the embedded, matching courtyard study on screen on a failed connection.
-       resolve();
-     }
+     const avif=picture.querySelectorAll('source[type="image/avif"]');
+     if(avif.length){avif.forEach(el=>el.remove());return}
+     const landscape=picture.querySelector('source');
+     if(landscape){landscape.remove();return}
+     if(id==='couple'&&!lastResort){lastResort=true;photo.src=asset('assets/swing.webp');return}
+     // Keep the matching embedded image visible even if every network request failed.
+     photo.hidden=true;layer.classList.remove('ready');resolve();
    };
  });
  picture.append(photo);
- if(id==='couple'){
-   photo.style.objectPosition=c.position;
-   const failed=photo.onerror;
-   photo.onerror=()=>{photo.onerror=failed;photo.src=asset('assets/swing.webp')};
-   photo.src=asset(c.photo||'assets/swing.webp');
- }else photo.src=asset('assets/'+portraitFile+'.webp');
+ photo.src=asset(fallback);
  return page.loaded;
+}
+
+// Fetch in reading order, keeping at most two future independent paintings warm.
+// A new manual destination always wins over work queued by an earlier chapter.
+let batch=0,extrasStarted=false;
+const ornaments=[];
+function extras(){
+ if(extrasStarted)return;
+ extrasStarted=true;
+ body.classList.add('secondary');
+ if(document.querySelector('meta[name="release"]')){
+   const link=document.createElement('link');
+   link.rel='stylesheet';link.href=asset('mattes.css');link.fetchPriority='low';
+   document.head.append(link);
+ }
+ atmosphere.load();
+}
+function ahead(){
+ const job=++batch;
+ if(document.hidden)return;
+ const index=active;
+ const current=prepare(pages[index],true);
+ if(index<=2){
+   const files=['assets/rod.webp','assets/tassel.webp'];
+   const count=index>0?files.length:0;
+   while(ornaments.length<count){
+     const image=new Image();image.fetchPriority='low';
+     image.src=asset(files[ornaments.length]);ornaments.push(image);
+   }
+ }
+ if(!opened)return;
+ const limit=navigator.connection?.saveData?1:2;
+ let seen=new Set([pages[index].layer]);
+ let chain=Promise.race([current,wait(850)]);
+ for(let i=index+1;i<pages.length&&seen.size<=limit;i++){
+   const next=pages[i];
+   if(seen.has(next.layer))continue;
+   seen.add(next.layer);
+   chain=chain.then(()=>{
+     if(job===batch&&!document.hidden)return prepare(next);
+   });
+ }
 }
 
 // A single clock owns the current chapter, its reveal and the optional continuous journey.
 const flow=$('#flow');
-let active=0, elapsed=0, auto=c.autoplay&&!reduced.matches, pending=null, switching=false;
+let active=0, elapsed=0, auto=c.autoplay&&!reduced.matches, pending=null, switching=false, queued=0;
 let opened=false, frame=0, last=0, ticket=0, held=false, completeAt=0;
 const atmosphere=createAtmosphere();
 const veil=$(".honey");
 const firstPainting=$('.swing-view img');
-// The swing, lettering and courtyard have distinct readiness gates.
-// Never begin a crossfade into a picture the browser is still decoding.
-let coverReady=false,enterRequested=false,courtyardReady=false;
-function settle(el){
- if(!el.complete)return new Promise(resolve=>{
-   el.addEventListener('load',resolve,{once:true});
-   el.addEventListener('error',resolve,{once:true});
- }).then(()=>settle(el));
- if(!el.naturalWidth){el.hidden=true;return Promise.resolve()}
- return el.decode?el.decode().catch(()=>{}):Promise.resolve();
-}
+// The same swing and walk are embedded in the page. Never block a tap or
+// the cover animation on network, font, decode or autoplay promises.
+let coverReady=false;
 function startOverture(){
- const hero=settle(firstPainting).then(()=>{
-   if(firstPainting.naturalWidth)body.classList.add('focused');
- });
- const type=document.fonts?Promise.allSettled([
-   document.fonts.load('50px Script'),document.fonts.load('italic 20px Book')
- ]):Promise.resolve();
- // If offline or stalled, keep the inline low-resolution artwork available.
- Promise.race([Promise.all([hero,type]),wait(3500)]).then(()=>{
-   requestAnimationFrame(()=>{
-     coverReady=true;
-     body.classList.remove('binding');
-     if(opened)return;
-     elapsed=0;last=performance.now();
-     assessMotion();resume();
-   });
- });
- Promise.race([prepare(pages[0]),wait(11500)]).then(()=>{
-   // The next two frames let the browser paint behind the cover.
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-     courtyardReady=true;
-     // Build the registered lighting in advance, without starting its animation.
-     if(!opened)atmosphere.warm(pages[0]);
-     if(!opened){account();resume()}
-   }));
- });
+ const picture=firstPainting.parentNode;
+ let began=false;
+ function beginMedia(){
+   if(began)return;
+   began=true;
+   if(!opened)ahead();
+   extras();
+   startMusic();
+ }
+ async function sharpen(){
+   if(!firstPainting.naturalWidth){
+     const avif=picture.querySelectorAll('source[type="image/avif"]');
+     if(avif.length){avif.forEach(s=>s.remove());return}
+     const landscape=picture.querySelector('source');
+     if(landscape){landscape.remove();return}
+     firstPainting.hidden=true;body.classList.remove('focused');
+   }else{
+     const src=firstPainting.currentSrc;
+     try{await firstPainting.decode()}catch{}
+     if(firstPainting.currentSrc!==src)return;
+     if(firstPainting.naturalWidth)body.classList.add('focused');
+   }
+   beginMedia();
+ }
+ firstPainting.onload=sharpen;firstPainting.onerror=sharpen;
+ if(firstPainting.complete)sharpen();
+ coverReady=true;
+ body.classList.remove('binding');
+ elapsed=0;last=performance.now();
+ assessMotion();resume();
+ // If an image request stalls, keep the music and the journey working.
+ setTimeout(beginMedia,1600);
 }
 function state(){
  flow.classList.toggle('stopped',!auto);
@@ -154,8 +216,8 @@ function schedule(){
  clearTimeout(frame);frame=0;
  if(held||switching||document.hidden)return;
  const duration=1000*(c.timing[opened?pages[active].id:'opening']||9);
- if(!opened&&(!coverReady||!courtyardReady))return;
- let deadline=!opened&&enterRequested?completeAt:pending!==null?completeAt:auto&&active<pages.length-1?Math.max(completeAt,duration):Infinity;
+ if(!coverReady)return;
+ let deadline=pending!==null?completeAt:auto&&active<pages.length-1?Math.max(completeAt,duration):Infinity;
  if(active===2&&!parchment.classList.contains('unrolled')&&!drag)deadline=Math.min(deadline,490);
  if(isFinite(deadline))frame=setTimeout(advance,Math.max(1,deadline-elapsed));
 }
@@ -164,7 +226,6 @@ function advance(){
  if(held||switching||document.hidden)return;
  if(active===2&&elapsed>=489&&!drag&&!parchment.classList.contains('unrolled'))reveal();
  const duration=1000*(c.timing[opened?pages[active].id:'opening']||9);
- if(!opened&&enterRequested&&elapsed>=completeAt){unveil();return}
  if(elapsed>=completeAt&&pending!==null){
    const index=pending;pending=null;visit(index,true);return;
  }
@@ -180,14 +241,14 @@ function advance(){
 }
 function updateMotionMode(){
  body.classList.toggle('quiet',simple());
- if(simple()){auto=false;atmosphere.stop();completeAt=active===2?600:0}
- else atmosphere.start(opened?(pages[active].original||pages[active]):null)
+ if(simple()){auto=false;atmosphere.stop();completeAt=0}
+ else {atmosphere.load();atmosphere.start(opened?(pages[active].original||pages[active]):null)}
  state();resume();
 }
 function show(index,focus=false){
  
  const old=pages[active],page=pages[index];
- old.section.hidden=true;
+ if(old.section!==page.section)old.section.hidden=true;
  old.section.classList.remove('here','leaving');
  const shared=old.layer===page.layer;
  if(!shared){
@@ -200,7 +261,8 @@ function show(index,focus=false){
  page.layer.classList.remove('approach');
  active=index;
  elapsed=0;last=performance.now();pending=null;switching=false;
- completeAt=simple()?0:!opened?2210:({invitation:3600,letter:2540,date:2020,couple:2100,venue:2360,reception:2410,wedding:2540,haldi:2520,mehendi:2630,bangles:2620,sangeet:2630}[page.id]||1940);
+ // A separate gesture can skip a reveal. Automatic reading times stay unchanged.
+ completeAt=simple()||!opened?0:380;
  page.section.hidden=false;
  page.section.scrollTop=0;
  if(page.id==='date'){
@@ -214,10 +276,8 @@ function show(index,focus=false){
  page.layer.style.zIndex=2;
  page.layer.classList.add('live','developed');
  body.dataset.view=page.id;
- prepare(page);
- if(index>0&&index+1<pages.length){
-   setTimeout(()=>{if(index===active)prepare(pages[index+1])},pages[index+1].layer.classList.contains('painting')||page.id==='date'?1310:2450);
- }
+ if(opened){extras();ahead()}
+ else if(coverReady)ahead();
  scrollTo(0,0);
  if(focus){page.section.tabIndex=-1;page.section.focus({preventScroll:true})}
  if(simple())atmosphere.stop();
@@ -241,22 +301,19 @@ function assessMotion(){
  requestAnimationFrame(sample);
 }
 function requestEntry(){
- if(opened)return;
- account();
- if(coverReady&&courtyardReady&&(simple()||elapsed>=completeAt)){unveil();return}
- enterRequested=true;resume();
+ if(!opened&&!switching)unveil();
 }
 function unveil(instant=false){
  if(opened)return;
- opened=true;enterRequested=false;
+ opened=true;
  body.classList.remove('returning');
  body.classList.toggle('instant',instant);
  body.classList.add('opened');
  if(!instant&&!simple())veil.className='honey orchard';
  cover.inert=true;landing.inert=false;
  if(document.activeElement===cover){landing.tabIndex=-1;landing.focus({preventScroll:true})}
- if(!instant)setTimeout(()=>{if(opened&&active===0)prepare(pages[1])},1730);
- elapsed=0;last=performance.now();completeAt=instant||simple()?0:3600;
+ if(!instant){extras();ahead()}
+ elapsed=0;last=performance.now();completeAt=instant||simple()?0:1000;
  if(!instant&&!simple()){atmosphere.start(pages[0]);atmosphere.breeze(1)}
  resume();
 }
@@ -266,7 +323,7 @@ function reset(){
  const entry=pages[0].layer;
  entry.querySelectorAll('.illumination,.air').forEach(n=>n.remove());
  delete entry.dataset.lit;
- opened=false;enterRequested=false;
+ opened=false;queued=0;
  body.classList.remove('opened','instant');
  body.classList.add('returning');
  cover.inert=false;landing.inert=true;auto=c.autoplay&&!reduced.matches;
@@ -287,7 +344,9 @@ async function visit(index,focus=false){
  const token=++ticket;
  switching=true;
  const old=pages[active], page=pages[index];
- await Promise.race([prepare(page),wait(index===1?8500:page.id==='date'?2400:6500)]);
+ ++batch;queued=0;
+ prepare(page,true);
+ // The small study is always local. Let the outgoing dissolve cover the full decode.
  if(token!==ticket)return;
  // Direct links from the swing go directly to the requested page.
  const direct=!opened;
@@ -302,17 +361,18 @@ async function visit(index,focus=false){
  if(!simple()&&!direct)await wait(entering?805:old.layer===page.layer?320:210);
  if(token!==ticket)return;
  show(index,focus||old.section.contains(document.activeElement));
+ if(queued){const dir=queued;queued=0;step(dir)}
 }
 function step(dir){
  account();
- if(switching)return;
+ if(switching){queued=dir;return}
  if(!opened){if(dir>0)requestEntry();return}
  if(active===0&&dir<0){reset();return}
  const index=Math.max(0,active+dir);
  if(!pages[index])return;
  if(elapsed<completeAt){
    pending=index;
-   if(index>0)prepare(pages[index]);
+   if(index>0)prepare(pages[index],true);
    resume();return
  }
  visit(index);
@@ -321,7 +381,7 @@ cover.onclick=requestEntry;
 flow.onclick=()=>{
  account();
  
- auto=!auto;pending=null;enterRequested=false;
+ auto=!auto;pending=null;queued=0;
  if(auto&&elapsed>completeAt)elapsed=completeAt;
  state();resume();
 };
@@ -335,7 +395,7 @@ document.addEventListener('click',e=>{
  }
 });
 
-let start, wheelEnd=0,total=0,spent=false;
+let start,wheelEnd=0,wheelStep=0,total=0,spent=false;
 window.addEventListener('touchstart',e=>{
  account();held=true;clearTimeout(frame);
  start=e.touches.length===1&&!e.target.closest('#pull,header')?
@@ -355,12 +415,16 @@ window.addEventListener('touchend',e=>{
 window.addEventListener('wheel',e=>{
  if(e.ctrlKey||!e.deltaY)return;
  const now=performance.now();
- if(now-wheelEnd>170){spent=false;total=0}
+ const delta=e.deltaY*(e.deltaMode?20:1);
+ // A continuous mouse wheel must be able to move on. Ignore the weak
+ // momentum tail of a trackpad swipe and allow deliberate reversals.
+ const continuous=spent&&now-wheelStep>740&&Math.abs(delta)>=54;
+ if(now-wheelEnd>170||continuous||(total*delta<0&&Math.abs(delta)>8)){spent=false;total=0}
  wheelEnd=now;
  if(spent)return;
- if(!edge(e.deltaY)){spent=true;manualScroll();return}
- total+=e.deltaY*(e.deltaMode?20:1);
- if(Math.abs(total)>35){spent=true;step(Math.sign(total))}
+ if(!edge(e.deltaY)){spent=true;wheelStep=now;manualScroll();return}
+ total+=delta;
+ if(Math.abs(total)>35){spent=true;wheelStep=now;step(Math.sign(total))}
 },{passive:true});
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
@@ -378,20 +442,22 @@ document.addEventListener('keydown',e=>{
    }
  }
 });
-document.onvisibilitychange=()=>{held=false;if(document.hidden)freeze();else resume()};
+document.onvisibilitychange=()=>{held=false;if(document.hidden)freeze();else{resume();if(opened)ahead()}};
 reduced.addEventListener('change',updateMotionMode);
-pages.forEach(p=>p.section.hidden=true);
+pages.forEach(p=>p.section.hidden=p.i!==0);
 // Older links to the wedding time now open the single Vivaha scene.
 function linkedPage(hash){
  const target=hash==='#muhurtham'?'#wedding':hash;
  return pages.findIndex(p=>'#'+p.id===target);
 }
+const earlyOpen=cover.endStartup?.();
 const initial=linkedPage(location.hash);
 body.classList.remove('warming');
 body.classList.toggle('quiet',simple());
 show(0);
 startOverture();
 if(initial>0){auto=false;visit(initial)}
+else if(earlyOpen){startMusic();requestEntry()}
 // A guest may open a direct link while this same tab is already showing another scene.
 window.addEventListener('hashchange',()=>{
  const target=location.hash?linkedPage(location.hash):0;

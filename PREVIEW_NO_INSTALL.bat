@@ -1,4 +1,5 @@
 @echo off
 cd /d "%~dp0"
-node scripts\serve.mjs
+if not exist invitation-dist\index.html node build.cjs
+node preview.cjs
 pause

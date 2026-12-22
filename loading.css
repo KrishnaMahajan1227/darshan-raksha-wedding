@@ -1,0 +1,23 @@
+/* Keep cover lettering in the supplied typefaces without waiting for other chapters' fonts. */
+@font-face{font-family:CoverScript;src:url(assets/fast/cover-script.woff2) format('woff2');font-display:swap}
+@font-face{font-family:CoverItalic;src:url(assets/fast/cover-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+.signature{font-family:CoverScript,var(--pen)}
+.signature i,.cover-place{font-family:CoverItalic,var(--face)}
+/* Inactive scenes need neither layout nor compositor layers. Retain the outgoing scene
+   for its original dissolve. Avoid hiding a new layer during the first frame. */
+.scene:not(.developed,.live){content-visibility:hidden}
+.scene{contain:layout paint}
+.scene .study{position:absolute;inset:0;display:block;pointer-events:none}
+.scene .image picture{z-index:0}
+.scene .image .study{opacity:1}
+.scene.ready .study{opacity:0;transition:opacity 0s .36s}
+.scene:not(.live) .illumination .accent{will-change:auto}
+body:not(.opened) .walk:not(.approach){visibility:hidden}
+body.paused *:before{animation-play-state:paused!important}
+#flowers{contain:strict}
+
+/* Nothing below the cover should compete with its artwork. Restore the regular
+   chapter faces as soon as the opening is decoded or the guest enters. */
+body:not(.opened,.secondary){--face:"Times New Roman",serif;--pen:cursive;font-family:serif}
+body:not(.opened,.secondary) .landing *{font-family:serif!important}
+body:not(.opened,.secondary) .folio:after{background-image:none}

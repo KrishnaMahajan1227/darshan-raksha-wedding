@@ -3,7 +3,7 @@
 // projection of a curved petal from one of 48 angles (see BUILD_PETALS.js).
 function createFlowers(){
  const plane=$('#flowers'),brush=plane.getContext('2d',{alpha:true});
- if(!brush)return {set(){},breeze(){},stop(){}};
+ if(!brush)return {set(){},breeze(){},stop(){},load(){}};
  const sheet=new Image();
  const {sin,cos,min,max,round}=Math;
  let w,h,pixel,last=0,queue=0,clock=0,view='cover',air=[],gusts=[];
@@ -21,7 +21,8 @@ function createFlowers(){
  function size(){
    const ratio=min(devicePixelRatio||1,budget()?1:1.45,1200/Math.max(innerWidth,innerHeight));
    w=innerWidth;h=innerHeight;pixel=ratio;
-   plane.width=round(w*pixel);plane.height=round(h*pixel);
+   const width=round(w*pixel),height=round(h*pixel);
+   if(plane.width!==width||plane.height!==height){plane.width=width;plane.height=height}
  }
  const limit=x=>max(0,min(1,x));
  const band=(x,a,b,s)=>limit((x-a)/s)*limit((b-x)/s);
@@ -155,11 +156,19 @@ function createFlowers(){
    for(let i=0;i<n;i++)gusts.push({...flake(i,n,true),d,start:clock+rand()*.48,life:1.33+rand()*.99});
  }
  sheet.onload=()=>{loaded=true;run()};
- sheet.src=asset('assets/petals.webp');
- window.addEventListener('resize',()=>{if(enabled)size()});
+ function load(){
+   if(simple()||sheet.src)return;
+   sheet.fetchPriority='low';
+   sheet.onerror=()=>{sheet.onerror=null;sheet.src=asset('assets/petals.webp')};
+   sheet.src=asset('assets/fast/petals.webp');
+ }
+ let resizing=0;
+ window.addEventListener('resize',()=>{
+   if(enabled&&!resizing)resizing=requestAnimationFrame(()=>{resizing=0;if(enabled)size()});
+ },{passive:true});
  document.addEventListener('visibilitychange',()=>{last=0;run()});
  new MutationObserver(run).observe(body,{attributeFilter:['class']});
- return {set,breeze,stop};
+ return {set,breeze,stop,load};
 }
 
 // Strong musical attacks in the supplied recording, in hundredths of a second.
@@ -331,5 +340,5 @@ function createAtmosphere(){
    if(air.childElementCount)layer.append(air);
  }
  landscape.addEventListener('change',()=>{if(current)start(current)});
- return {start,stop,warm,breeze:flowers.breeze};
+ return {start,stop,warm,breeze:flowers.breeze,load:flowers.load};
 }

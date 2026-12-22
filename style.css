@@ -267,7 +267,7 @@ html{overscroll-behavior-y:none}
 .sun,.folio:after,.painting:before{position:absolute;inset:0;pointer-events:none}
 .stage{position:fixed;height:100dvh;overflow:hidden;isolation:isolate;background:var(--sheet)}
 .front,.scene{overflow:hidden;background-color:var(--sheet);isolation:isolate}
-.folio:after,.painting:before{content:"";background:url(assets/fibre.png);opacity:.59}
+.folio:after,.painting:before{content:"";background:url(assets/fast/fibre.webp);opacity:.59}
 .front{z-index:3}
 .folio:after{z-index:-1;position:absolute;inset:0}
 .scene{opacity:0;visibility:hidden;transition:opacity .14s 1s,visibility 0s 1.16s}
@@ -502,7 +502,7 @@ body.economy .developed:not(.walk) .image{animation:none}
 
 /* Sweep a deckled edge of paper off the new plate as the pigment appears.
    The static mask moves as one layer, never redrawn by a JavaScript loop. */
-body:not(.quiet,.economy) .painting.live.ready .lens:after{
+body:not(.quiet,.economy) .painting.live.primed .lens:after{
  content:"";position:absolute;inset:-32% 0 0;background:var(--sheet);
  -webkit-mask:var(--wash,url(assets/wash.png)) center/100% 100%;mask:var(--wash,url(assets/wash.png)) center/100% 100%;
  transform:translateY(101%) rotate(180deg);

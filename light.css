@@ -210,7 +210,7 @@ body:not(.binding,.opened) .seal{animation:sealIn 1.15s var(--ease) backwards}
  .painting.mehendi .image .plate{mask-image:linear-gradient(90deg,transparent,black 13% 87%,transparent)}
 }
 /* No paper-coloured flash when the song starts. */
-body:not(.quiet,.economy) .painting.sangeet.live.ready .lens:after{background:#13172e;animation-duration:1.62s}
+body:not(.quiet,.economy) .painting.sangeet.live.primed .lens:after{background:#13172e;animation-duration:1.62s}
 .developed :is(.ray,.halo){
  animation:var(--effect) var(--speed) var(--delay) ease-in-out infinite both;
 }

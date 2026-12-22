@@ -57,7 +57,7 @@
  to{opacity:0;transform:translate(8px,-123%) scale(1.06)}
 }
 /* Reveal plates under a changing wash of light. No opaque panel edges. */
-body:not(.quiet) .scene.painting.live.ready .lens:after{
+body:not(.quiet) .scene.painting.live.primed .lens:after{
  content:"";position:absolute;pointer-events:none;
  inset:-20%;mask:none;transform:none;
  background:var(--spill);animation:var(--reveal) 1.88s .02s cubic-bezier(.28,.4,.21,1) both;

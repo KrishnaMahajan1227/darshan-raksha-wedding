@@ -7,21 +7,18 @@
 <meta name="description" content="Join Darshan and Raksha in Bengaluru on 21 and 22 February 2027 and at their reception in Jalgaon on 26 February.">
 <meta name="invitation-edition" content="The Painted Courtyard 7.5">
 <title>Darshan &amp; Raksha · A Celebration of Love, Family &amp; Forever</title>
-<link rel="preload" as="image" href="assets/darshan-raksha-mark.webp" fetchpriority="high">
-<link rel="icon" href="assets/darshan-raksha-mark.webp">
-<link rel="preload" as="image" media="(orientation: portrait)" href="assets/overture.webp" fetchpriority="high">
-<link rel="preload" as="image" media="(orientation: landscape)" href="assets/overture-wide.webp" fetchpriority="high">
-<link rel="preload" as="image" media="(orientation: portrait)" href="assets/walk.webp">
-<link rel="preload" as="image" media="(orientation: landscape)" href="assets/walk-wide.webp">
+<link rel="icon" href="assets/fast/mark.webp">
 <link rel="stylesheet" href="local.css">
 <link rel="stylesheet" href="first-paint.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="light.css">
 <link rel="stylesheet" href="ceremonies.css">
 <link rel="stylesheet" href="edition.css">
+<link rel="stylesheet" href="loading.css">
 <script defer src="config.js"></script>
 <script defer src="invitation.js"></script>
 <script defer src="atmosphere.js"></script>
+<script defer src="studies.js"></script>
 <script defer src="journey.js"></script>
 </head>
 <body class="warming binding">
@@ -36,6 +33,9 @@
   <div class="front">
     <div class="folio"><div class="swing-view">
       <picture>
+        <source type="image/avif" media="(orientation: landscape)" srcset="assets/fast/overture-wide.avif">
+        <source type="image/avif" media="(max-width: 480px) and (max-height: 940px) and (max-resolution: 2.25dppx)" srcset="assets/fast/overture-small.avif">
+        <source type="image/avif" srcset="assets/fast/overture.avif">
         <source media="(orientation: landscape)" srcset="assets/overture-wide.webp">
         <img alt="" decoding="async" src="assets/overture.webp" fetchpriority="high">
       </picture>
@@ -47,7 +47,7 @@
 </div>
 <canvas id="flowers" aria-hidden="true"></canvas>
 <header>
-  <a class="mark" href="#invitation" aria-label="Return to the beginning"><img src="assets/darshan-raksha-mark.webp" alt=""></a>
+  <a class="mark" href="#invitation" aria-label="Return to the beginning"><img src="assets/fast/mark.webp" alt=""></a>
   <div class="tools">
     <button id="flow" aria-label="Pause automatic chapters">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5V19M16 5V19"/><path class="play" d="M6 4L19 12L6 20Z"/></svg>
@@ -71,14 +71,44 @@
     </div>
     <button id="cover" aria-label="Open Darshan and Raksha’s invitation">
       <span class="lettering" aria-hidden="true">
-        <img fetchpriority="high" class="seal" width="650" height="452" src="assets/darshan-raksha-mark.webp" alt="">
+        <img fetchpriority="high" class="seal" width="650" height="452" src="assets/fast/mark.webp" alt="">
         <small class="ruling"><span lang="sa">॥ श्री गणेशाय नमः ॥</span></small>
-        <span class="signature"></span>
-        <span class="cover-date"></span><span class="cover-place"></span>
+        <span class="signature"><span>Darshan</span><i>&amp;</i><span>Raksha</span></span>
+        <span class="cover-date">21 &amp; 22 February 2027</span><span class="cover-place">Bengaluru</span>
       </span>
     </button>
+    <script>
+    // A slow connection can paint the cover while the rest of this page is
+    // still arriving. Remember the first gesture until navigation takes over.
+    (function(){
+      const el=document.getElementById('cover');
+      const request=()=>{el.dataset.openRequested='true'};
+      let touchY;
+      function start(e){touchY=e.touches.length===1?e.touches[0].clientY:null}
+      function finish(e){if(touchY!=null&&touchY-e.changedTouches[0].clientY>42)request()}
+      function wheel(e){if(!e.ctrlKey&&e.deltaY>0)request()}
+      function key(e){if(!e.repeat&&['ArrowDown','ArrowRight','PageDown'].includes(e.key))request()}
+      el.addEventListener('click',request);
+      el.addEventListener('touchstart',start,{passive:true});
+      el.addEventListener('touchend',finish,{passive:true});
+      window.addEventListener('wheel',wheel,{passive:true});
+      window.addEventListener('keydown',key);
+      el.endStartup=()=>{
+        el.removeEventListener('click',request);
+        el.removeEventListener('touchstart',start);
+        el.removeEventListener('touchend',finish);
+        window.removeEventListener('wheel',wheel);
+        window.removeEventListener('keydown',key);
+        const requested=el.dataset.openRequested==='true';
+        delete el.dataset.openRequested;
+        delete el.endStartup;
+        return requested;
+      };
+      document.body.classList.remove('binding');
+    })();
+    </script>
   </section>
-  <section id="letter" data-name="Our invitation" aria-label="Invitation">
+  <section id="letter" data-name="Our invitation" aria-label="Invitation" hidden>
     <div class="content"><article class="ivory">
         <p class="blessing">With the blessings of our elders,</p>
         <div class="parents">Nisha &amp; Deelip Suryawanshi<span>along with the family of</span>Dr. Meenakshi &amp; Dr. Parthasarathy</div>
@@ -88,7 +118,7 @@
         <div class="family-date">21 – 22 February 2027 · Bengaluru</div>
       </article></div>
   </section>
-  <section id="date" data-name="Save the date" aria-label="Save the date">
+  <section id="date" data-name="Save the date" aria-label="Save the date" hidden>
     <div class="content">
       <div class="scroll">
         <div class="rod"></div>
@@ -106,7 +136,7 @@
       </div>
     </div>
   </section>
-  <section id="couple" data-name="Darshan &amp; Raksha" aria-label="Darshan and Raksha">
+  <section id="couple" data-name="Darshan &amp; Raksha" aria-label="Darshan and Raksha" hidden>
     <div class="content">
       <small>The Celebrations</small>
       <h2 class="names"></h2>
@@ -118,7 +148,7 @@
       </div>
     </div>
   </section>
-  <section id="haldi" class="event" data-event="haldi" aria-labelledby="haldiTitle">
+  <section id="haldi" class="event" data-event="haldi" aria-labelledby="haldiTitle" hidden>
     <div class="content">
       <small class="prelude ruling">A GOLDEN BEGINNING</small>
       <h2 id="haldiTitle">Haldi Ceremony</h2>
@@ -131,7 +161,7 @@
       <div class="actions"><button class="line" data-save="haldi">Add to calendar</button></div>
     </div>
   </section>
-  <section id="mehendi" class="event" data-event="mehendi" aria-labelledby="mehendiTitle">
+  <section id="mehendi" class="event" data-event="mehendi" aria-labelledby="mehendiTitle" hidden>
     <div class="content">
       <small class="prelude ruling">WHERE ART MEETS TRADITION</small>
       <h2 id="mehendiTitle">Mehendi Ceremony</h2>
@@ -144,7 +174,7 @@
       <div class="actions"><button class="line" data-save="mehendi">Add to calendar</button></div>
     </div>
   </section>
-  <section id="bangles" class="event" data-event="bangles" aria-labelledby="banglesTitle">
+  <section id="bangles" class="event" data-event="bangles" aria-labelledby="banglesTitle" hidden>
     <div class="content">
       <small class="prelude ruling">A CIRCLE OF LOVE &amp; BLESSINGS</small>
       <h2 id="banglesTitle">Bangle Ceremony</h2>
@@ -157,7 +187,7 @@
       <div class="actions"><button class="line" data-save="bangles">Add to calendar</button></div>
     </div>
   </section>
-  <section id="sangeet" class="event" data-event="sangeet" aria-labelledby="sangeetTitle">
+  <section id="sangeet" class="event" data-event="sangeet" aria-labelledby="sangeetTitle" hidden>
     <div class="content">
       <small class="prelude ruling">AN EVENING OF MUSIC &amp; DANCE</small>
       <h2 id="sangeetTitle">Sangeet Night</h2>
@@ -170,7 +200,7 @@
       <div class="actions"><button class="line" data-save="sangeet">Add to calendar</button></div>
     </div>
   </section>
-  <section id="wedding" class="event" data-event="wedding" aria-labelledby="weddingTitle">
+  <section id="wedding" class="event" data-event="wedding" aria-labelledby="weddingTitle" hidden>
     <div class="content">
       <small class="prelude ruling">A SACRED PROMISE</small>
       <h2 id="weddingTitle">The Vedic Vivaha</h2>
@@ -183,7 +213,7 @@
       <div class="actions"><button class="line" data-save="wedding">Add to calendar</button></div>
     </div>
   </section>
-  <section id="venue" class="dusk" data-name="The venue" aria-label="The venue">
+  <section id="venue" class="dusk" data-name="The venue" aria-label="The venue" hidden>
     <div class="content destination">
       <small>Our Wedding Venue</small>
       <h2>The Tamarind <em>Tree</em></h2>
@@ -194,7 +224,7 @@
       <div class="utilities"><button data-save="all">Save all events</button><button id="share"><svg aria-hidden="true"><use href="#shareIcon"/></svg>Share invitation</button></div>
     </div>
   </section>
-  <section id="reception" class="event dusk" data-name="Reception" data-event="reception" data-art="venue" aria-labelledby="receptionTitle">
+  <section id="reception" class="event dusk" data-name="Reception" data-event="reception" data-art="venue" aria-labelledby="receptionTitle" hidden>
     <div class="content">
       <small class="prelude ruling">Please join us for our</small>
       <h2 id="receptionTitle">Reception</h2>
@@ -204,7 +234,7 @@
       <div class="actions"><button class="line" data-save="reception">Add to calendar</button></div>
     </div>
   </section>
-  <section id="closing" class="dusk" data-art="venue" aria-labelledby="farewell">
+  <section id="closing" class="dusk" data-art="venue" aria-labelledby="farewell" hidden>
     <footer>
       <div class="signoff">
         <h2 id="farewell">Come as guests, leave as family.</h2>
