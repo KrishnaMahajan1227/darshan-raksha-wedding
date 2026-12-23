@@ -1,6 +1,4 @@
 'use strict';
-// This resolver is replaced with an embedded asset table only for the single-file preview.
-const asset = path => path;
 const $ = selector => document.querySelector(selector);
 const c=invitation,events=c.events,wedding=events.find(e=>e.id==='wedding');
 const reception=events.find(e=>e.id==='reception');
@@ -75,82 +73,7 @@ $('.destination address').textContent=c.address.replace(/\.?$/,'.');
 $('.location').insertAdjacentHTML('afterbegin',directions(c));
 document.querySelectorAll('[data-save]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon('calendar')));
 const sections=[...document.querySelectorAll('main section')];
-// Use one native audio element. A pause is a persistent choice for this visit.
-let musicPosition=()=>null,startMusic=()=>{};
-function setupSong(){
- const link=new URL(c.song),song=$('#song'),button=$('#music');
- link.searchParams.set('t',c.startSeconds+'s');
- song.href=link.href;
- let paused=false,unavailable=false,fadeTimer;
- const audio=new Audio();
- musicPosition=()=>audio.paused||audio.readyState<2||unavailable?null:audio.currentTime;
- function fallback(){
-   clearInterval(fadeTimer);unavailable=true;
-   button.hidden=true;song.hidden=false;
- }
- function indicate(playing){
-   button.classList.toggle('playing',playing);
-   const label=playing?'Pause music':'Play music';
-   button.setAttribute('aria-label',label);
-   $('#musicLabel').textContent=label;
- }
- function rewind(){
-   const start=Number(c.localStartSeconds)||0;
-   if(audio.readyState)audio.currentTime=start>0&&start<audio.duration?start:0;
- }
- function fadeIn(){
-   clearInterval(fadeTimer);
-   const initial=audio.volume;
-   let n=0;
-   if(initial<.76)fadeTimer=setInterval(()=>{
-     audio.volume=initial+(.76-initial)*(++n/20);
-     if(n>=20)clearInterval(fadeTimer);
-   },50);
- }
- function play(){
-   if(paused||unavailable||!audio.paused)return;
-   audio.play().catch(error=>{
-     if(error.name==='NotSupportedError')fallback();
-     if(audio.paused)indicate(false);
-   });
- }
- if(!c.audio){fallback();return ()=>{}}
- button.hidden=false;
- audio.onerror=fallback;
- audio.onplaying=()=>{audio.autoplay=false;indicate(true);fadeIn()};
- audio.onpause=()=>{clearInterval(fadeTimer);indicate(false)};
- audio.onended=()=>{rewind();play()};
- audio.loop=!Number(c.localStartSeconds);
- if(!audio.loop)audio.onloadedmetadata=rewind;
- button.onclick=()=>{
-   paused=!audio.paused;
-   if(paused){audio.autoplay=false;audio.pause()}else play();
- };
- document.addEventListener('click',e=>{
-   if(!e.target.closest('.tune'))play();
- },true);
- document.addEventListener('keydown',e=>{
-   if(!e.repeat&&!e.target.closest('.tune')&&['Enter',' ','ArrowDown','ArrowUp','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))play();
- },true);
- document.addEventListener('touchend',e=>{
-   if(!e.target.closest('.tune'))play();
- },{passive:true});
- // A real gesture may start playback even before the cover finishes loading.
- const gesture=e=>{if(!e.target.closest('.tune'))play()};
- document.addEventListener('pointerdown',gesture,{capture:true,passive:true});
- document.addEventListener('pointerup',gesture,{capture:true,passive:true});
- audio.preload='none';
- audio.setAttribute('playsinline','');
- audio.volume=.14;
- audio.src=asset(c.audio);
- startMusic=play;
- return ()=>{
-   if(unavailable)return;
-   rewind();
-   if(!paused){audio.volume=.08;if(audio.paused)play();else fadeIn()}
- };
-}
-const restartSound=setupSong();
+// The player is initialized by sound.js while the cover is streaming.
 // The roller follows the finger. Releasing it finishes the same motion as a tap.
 let drag=null;
 function finishDrag(){

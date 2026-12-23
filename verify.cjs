@@ -104,7 +104,17 @@ assert((html.match(/data:image\/webp;base64,/g)||[]).length>=12);
 assert(html.includes('data:font/woff2;base64,')&&html.includes('data:image/svg+xml;base64,'));
 assert(!html.includes('wait(11500)')&&!html.includes('wait(3500)'));
 assert(fs.statSync(folder+'mattes.css').size>0);
-assert(scene.includes("audio.preload='none'"));
+const sound=fs.readFileSync(folder+'sound.js','utf8');
+assert(sound.includes("audio.preload='none'"));
+assert(html.indexOf('data-entry="sound.js"')<html.indexOf('el.endStartup='),'Audio hooks must be ready at the first tap');
+assert(html.indexOf('data-entry="config.js"')<html.indexOf('data-entry="sound.js"'));
+assert(html.indexOf('data-entry="sound.js"')>html.indexOf('id="music"'));
+assert(sound.includes("assets/audio/entry.mp3") && fs.statSync(folder+'assets/audio/entry.mp3').size>1000000);
+assert(!journey.includes('setTimeout(beginMedia,1600)'));
+for(const variant of ['overture','overture-wide','overture-small']){
+  const link='href="releases/'+info.release+'/assets/fast/'+variant+'.avif"';
+  assert(html.indexOf(link)>0 && html.indexOf(link)<html.indexOf('</head>'),'Preload in document head for '+variant);
+}
 assert(!html.includes('href="releases/'+info.release+'/assets/walk.webp"'));
 for(const file of manifest.filter(f=>f.endsWith('.avif'))){
  const bytes=fs.readFileSync(folder+file);

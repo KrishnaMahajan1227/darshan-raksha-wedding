@@ -31,7 +31,7 @@ const pages=sections.map((section,i)=>{
 });
 // Only request the selected orientation and size. Each original remains available
 // to browsers without AVIF support, and as a retry for failed optimized images.
-const smallScreen='(max-width: 480px) and (max-height: 940px) and (max-resolution: 2.25dppx)';
+const smallScreen='(orientation: portrait) and (max-width: 480px)';
 const wideScreen='(orientation: landscape)';
 function sourceFor(picture,file,media,type){
  const source=document.createElement('source');
@@ -95,24 +95,29 @@ function prepare(entry,urgent=false){
 
 // Fetch in reading order, keeping at most two future independent paintings warm.
 // A new manual destination always wins over work queued by an earlier chapter.
-let batch=0,extrasStarted=false;
+let batch=0,extrasStarted=false,profilesStarted=false;
 const ornaments=[];
 function extras(){
  if(extrasStarted)return;
  extrasStarted=true;
  body.classList.add('secondary');
+ atmosphere.load();
+}
+function loadProfiles(){
+ if(profilesStarted)return;
+ profilesStarted=true;
  if(document.querySelector('meta[name="release"]')){
    const link=document.createElement('link');
    link.rel='stylesheet';link.href=asset('mattes.css');link.fetchPriority='low';
    document.head.append(link);
  }
- atmosphere.load();
 }
 function ahead(){
  const job=++batch;
  if(document.hidden)return;
  const index=active;
  const current=prepare(pages[index],true);
+ if(index>0)loadProfiles();
  if(index<=2){
    const files=['assets/rod.webp','assets/tassel.webp'];
    const count=index>0?files.length:0;
@@ -121,10 +126,19 @@ function ahead(){
      image.src=asset(files[ornaments.length]);ornaments.push(image);
    }
  }
- if(!opened)return;
+ // Warm the next illustration during the cover, before a guest swipes.
+ if(!opened){
+   current.then(()=>{
+     if(job!==batch||document.hidden)return;
+     extras();
+     if(!navigator.connection?.saveData)prepare(pages[1]);
+   });
+   return;
+ }
  const limit=navigator.connection?.saveData?1:2;
  let seen=new Set([pages[index].layer]);
  let chain=Promise.race([current,wait(850)]);
+ if(index===0)chain.then(loadProfiles);
  for(let i=index+1;i<pages.length&&seen.size<=limit;i++){
    const next=pages[i];
    if(seen.has(next.layer))continue;
@@ -146,38 +160,18 @@ const firstPainting=$('.swing-view img');
 // the cover animation on network, font, decode or autoplay promises.
 let coverReady=false;
 function startOverture(){
- const picture=firstPainting.parentNode;
- let began=false;
- function beginMedia(){
-   if(began)return;
-   began=true;
-   if(!opened)ahead();
-   extras();
-   startMusic();
+ // The inline cover handler starts sharpening as soon as the image decodes.
+ // Start loading the next chapter as soon as the cover is ready. If the
+ // request stalls, the embedded paintings still allow immediate navigation.
+ function warmNext(){
+   if(!opened&&!document.hidden)ahead();
  }
- async function sharpen(){
-   if(!firstPainting.naturalWidth){
-     const avif=picture.querySelectorAll('source[type="image/avif"]');
-     if(avif.length){avif.forEach(s=>s.remove());return}
-     const landscape=picture.querySelector('source');
-     if(landscape){landscape.remove();return}
-     firstPainting.hidden=true;body.classList.remove('focused');
-   }else{
-     const src=firstPainting.currentSrc;
-     try{await firstPainting.decode()}catch{}
-     if(firstPainting.currentSrc!==src)return;
-     if(firstPainting.naturalWidth)body.classList.add('focused');
-   }
-   beginMedia();
- }
- firstPainting.onload=sharpen;firstPainting.onerror=sharpen;
- if(firstPainting.complete)sharpen();
+ Promise.race([firstPainting.coverDecoded,wait(850)]).then(warmNext);
  coverReady=true;
  body.classList.remove('binding');
  elapsed=0;last=performance.now();
  assessMotion();resume();
- // If an image request stalls, keep the music and the journey working.
- setTimeout(beginMedia,1600);
+
 }
 function state(){
  flow.classList.toggle('stopped',!auto);
@@ -442,7 +436,7 @@ document.addEventListener('keydown',e=>{
    }
  }
 });
-document.onvisibilitychange=()=>{held=false;if(document.hidden)freeze();else{resume();if(opened)ahead()}};
+document.onvisibilitychange=()=>{held=false;if(document.hidden)freeze();else{resume();ahead()}};
 reduced.addEventListener('change',updateMotionMode);
 pages.forEach(p=>p.section.hidden=p.i!==0);
 // Older links to the wedding time now open the single Vivaha scene.

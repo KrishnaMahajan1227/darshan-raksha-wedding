@@ -7,6 +7,10 @@
 <meta name="description" content="Join Darshan and Raksha in Bengaluru on 21 and 22 February 2027 and at their reception in Jalgaon on 26 February.">
 <meta name="invitation-edition" content="The Painted Courtyard 7.5">
 <title>Darshan &amp; Raksha · A Celebration of Love, Family &amp; Forever</title>
+<link rel="preload" as="image" type="image/avif" href="assets/fast/overture-wide.avif" media="(orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="assets/fast/overture-small.avif" media="(orientation: portrait) and (max-width: 480px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="assets/fast/overture.avif" media="(orientation: portrait) and (min-width: 480.01px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/fast/mark.webp" fetchpriority="high">
 <link rel="icon" href="assets/fast/mark.webp">
 <link rel="stylesheet" href="local.css">
 <link rel="stylesheet" href="first-paint.css">
@@ -16,6 +20,7 @@
 <link rel="stylesheet" href="edition.css">
 <link rel="stylesheet" href="loading.css">
 <script defer src="config.js"></script>
+<script defer src="sound.js"></script>
 <script defer src="invitation.js"></script>
 <script defer src="atmosphere.js"></script>
 <script defer src="studies.js"></script>
@@ -34,7 +39,7 @@
     <div class="folio"><div class="swing-view">
       <picture>
         <source type="image/avif" media="(orientation: landscape)" srcset="assets/fast/overture-wide.avif">
-        <source type="image/avif" media="(max-width: 480px) and (max-height: 940px) and (max-resolution: 2.25dppx)" srcset="assets/fast/overture-small.avif">
+        <source type="image/avif" media="(orientation: portrait) and (max-width: 480px)" srcset="assets/fast/overture-small.avif">
         <source type="image/avif" srcset="assets/fast/overture.avif">
         <source media="(orientation: landscape)" srcset="assets/overture-wide.webp">
         <img alt="" decoding="async" src="assets/overture.webp" fetchpriority="high">
@@ -77,11 +82,35 @@
         <span class="cover-date">21 &amp; 22 February 2027</span><span class="cover-place">Bengaluru</span>
       </span>
     </button>
+    <!-- cover-scripts -->
     <script>
     // A slow connection can paint the cover while the rest of this page is
     // still arriving. Remember the first gesture until navigation takes over.
     (function(){
       const el=document.getElementById('cover');
+      const image=document.querySelector('.swing-view img');
+      const picture=image.parentElement;
+      image.coverDecoded=new Promise(resolve=>{
+        async function sharpen(){
+          if(!image.naturalWidth){
+            const avif=picture.querySelectorAll('source[type="image/avif"]');
+            if(avif.length){avif.forEach(source=>source.remove());return}
+            const landscape=picture.querySelector('source');
+            if(landscape){landscape.remove();return}
+            image.hidden=true;
+            document.body.classList.remove('focused');
+          }else{
+            const current=image.currentSrc;
+            try{await image.decode()}catch{}
+            if(image.currentSrc!==current)return;
+            if(image.naturalWidth)document.body.classList.add('focused');
+          }
+          resolve();
+        }
+        image.onload=sharpen;
+        image.onerror=sharpen;
+        if(image.complete)sharpen();
+      });
       const request=()=>{el.dataset.openRequested='true'};
       let touchY;
       function start(e){touchY=e.touches.length===1?e.touches[0].clientY:null}
