@@ -107,8 +107,8 @@ body:not(.opened) .scene.walk :is(.illumination,.air,.air i,.illumination i){ani
 }
 /* The seal is printed between the original swing and the calligraphy.
    Its space is reserved even when the image is arriving over a slow link. */
-.lettering{inset:53.8% 0 1.7%;gap:.74svh}
-.seal{display:block;width:min(26vw,11.65svh);height:auto;aspect-ratio:650/452;
+.lettering{inset:51.8% 0 1.7%;gap:.74svh}
+.seal{display:block;width:min(41vw,18svh);height:auto;aspect-ratio:319/222;
  flex:none;filter:drop-shadow(0 1px 6px #fff3cf)}
 body:not(.binding,.opened) .seal{animation:sealIn 1.15s var(--ease) backwards}
 @keyframes sealIn{
@@ -123,20 +123,20 @@ body:not(.binding,.opened) .seal{animation:sealIn 1.15s var(--ease) backwards}
  .swing-view{bottom:28%}
 }
 @media(orientation:portrait) and (max-height:660px){
- .lettering{inset:54.2% 0 1.1%;gap:.6svh}
+ .lettering{inset:52.5% 0 1.1%;gap:.6svh}
  .lettering .signature{font-size:8.43svh}
- .seal{width:10.3svh}
+ .seal{width:min(39vw,15.5svh)}
  .cover-date{font-size:10.5px}
  .cover-place{font-size:16px}
 }
 @media(orientation:landscape){
  .lettering{inset:8% 57% 5% 3%;gap:1.67svh}
- .seal{width:min(11.15vw,17.4svh)}
+ .seal{width:min(17vw,26svh)}
  .signature{font-size:min(8.42vw,13.34svh)}
 }
 @media(orientation:landscape) and (max-height:530px){
  .lettering{gap:1.35svh}
- .seal{width:15.8svh}
+ .seal{width:min(17vw,23svh)}
 }
 @media(orientation:landscape) and (max-aspect-ratio:1.5){
  .lettering{inset-inline:1.5% 58.5%}
