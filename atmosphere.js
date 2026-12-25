@@ -326,6 +326,12 @@ function createAtmosphere(){
        const ember=spot('ember',x,.814+random()*.10,.008+.021*random(),-random()*4,2.7+random()*2.5);
        ember.style.setProperty('--scatter',((x-.5)*27).toFixed(1)+'vmin');
      }
+   }else if(id==='reception'){
+     // Keep the dusk light on the chandeliers and jewellery in this portrait.
+     [[.22,.30,.088],[.917,.37,.065],[.793,.32,.05],[.920,.101,.12]].forEach(
+       ([x,y,r],j)=>spot('candle',x,y,r,-j*.41,2.2+j*.23));
+     spot('sunlight',.916,.09,.33,-1.5,5.5);
+     gleam([[.339,.483,.046],[.406,.573,.039],[.45,.478,.047],[.766,.529,.036]],.38,6.52,1.13);
    }else if(id==='venue'){
      // Only the lanterns, setting sun, and jewellery catch the last light.
      [[.432,.451,.061],[.461,.433,.047],[.971,.403,.079],[.991,.587,.082]].forEach(

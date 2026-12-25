@@ -17,7 +17,9 @@ const pages=sections.map((section,i)=>{
  layer.className='scene '+id;
  layer.innerHTML=`<div class="lens"><div class="image"><picture></picture></div></div>`;
  if(events.some(e=>e.id===id)||id==='venue'){
-   if(id!=='venue')layer.classList.add('painting');
+   // The reception has its own portrait within the same dusk frame.
+   if(section.classList.contains('dusk'))layer.classList.add('venue');
+   else layer.classList.add('painting');
    const plate=document.createElement('div');
    plate.className='plate';
    const picture=layer.querySelector('picture');
@@ -439,7 +441,7 @@ document.addEventListener('keydown',e=>{
 document.onvisibilitychange=()=>{held=false;if(document.hidden)freeze();else{resume();ahead()}};
 reduced.addEventListener('change',updateMotionMode);
 pages.forEach(p=>p.section.hidden=p.i!==0);
-// Older links to the wedding time now open the single Vivaha scene.
+// Older links to the wedding time open the Muhurtham scene.
 function linkedPage(hash){
  const target=hash==='#muhurtham'?'#wedding':hash;
  return pages.findIndex(p=>'#'+p.id===target);

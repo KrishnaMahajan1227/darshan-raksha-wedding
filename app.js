@@ -429,7 +429,7 @@ function calendar(id){
   }).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));
-  a.download='Darshan-Raksha-'+id+'.ics';a.click();
+  a.download=c.groom+'-'+c.bride+'-'+id+'.ics';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>calendar(b.dataset.save));

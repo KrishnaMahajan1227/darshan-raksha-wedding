@@ -374,7 +374,7 @@
   #closing footer a{min-height:40px}
 }
 
-/* Reception shares the last painting and its candlelight through to the signatures. */
+/* Reception keeps the dusk palette and candlelight. */
 #reception{
   --ink:#ffebc8;--ochre:#ffda9b;
   color:var(--ink);text-shadow:0 1px 8px #2c11185e
@@ -413,4 +413,56 @@
 }
 @media(max-width:360px){
   #reception .line{font-size:14.5px;gap:4px}
+}
+
+/* Keep each qualification and its name together, including during the ink reveal. */
+.qualified{display:flex;align-items:flex-end;justify-content:center;gap:.21em}
+.qualified .person{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.qualified .degree{
+  font:500 .36em/1.2 var(--face);letter-spacing:.018em;
+  margin-bottom:.28em;color:#805021
+}
+#letter .ivory h2.qualified{font-size:9.05cqw;line-height:1.1}
+#letter .qualified i{margin-bottom:.22em}
+#couple .names{font-size:min(9.65vw,6.8svh);margin-top:1.12svh}
+#closing .names{font-size:min(9.5vw,5.7svh,74px)}
+#invitation .landing h1{font-size:min(9.65vw,7.05svh);white-space:nowrap}
+.lettering .signature{white-space:nowrap}
+@media(orientation:portrait){
+  .lettering .signature{font-size:min(16.95vw,8.75svh)}
+}
+@media(orientation:landscape){
+  .lettering .signature{font-size:min(6.75vw,13.34svh)}
+  #invitation .landing h1{font-size:min(4vw,8svh)}
+  #couple .names{font-size:min(4.37vw,10.8svh)}
+  #closing .names{font-size:min(4.15vw,6.65svh,86px)}
+}
+@media(orientation:landscape) and (max-aspect-ratio:1.24){
+  .lettering .signature{font-size:6.25vw}
+}
+@media(orientation:landscape) and (max-height:580px){
+  #letter .ivory h2.qualified{font-size:8.6cqw}
+  #couple .names{font-size:min(4.8vw,8.3svh)}
+  #closing .names{font-size:min(5.15vw,8.7svh)}
+}
+/* Compact phone and foldable displays. */
+@media(orientation:portrait) and (max-width:310px){
+  #venue :is(.location,.utilities){gap:8px;width:100%}
+  #venue .destination :is(a,button){font-size:14px;gap:4px}
+}
+@media(orientation:landscape) and (max-height:310px){
+  #date .paper{padding-block:18px}
+  #venue .venue-line{margin-block:.42em}
+}
+/* Frame the cake and both faces within the reception artwork. */
+@media(orientation:portrait){
+  .scene.reception .image .plate{width:max(100cqw,113cqh);left:38%;top:0;translate:-38% 0;
+    -webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+}
+@media(orientation:portrait) and (min-aspect-ratio:4/5){
+  .scene.reception .lens{min-height:49dvh;-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
+}
+@media(orientation:landscape) and (max-aspect-ratio:8/5){
+  .scene.reception .image .plate{left:54%;translate:-54% -45%}
+  .scene.reception .lens{-webkit-mask-image:linear-gradient(90deg,#000 69%,transparent 99%);mask-image:linear-gradient(90deg,#000 69%,transparent 99%)}
 }

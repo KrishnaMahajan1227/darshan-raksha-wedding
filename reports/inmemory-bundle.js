@@ -30,7 +30,7 @@ React.createElement=function(type,props,...children){
 
 
 const invitation = {
-    couple: { brideName: 'Raksha', groomName: 'Darshan', displayOrder: 'bride-first', brideNativeName: '', groomNativeName: '', brideFamily: '', groomFamily: '', parents: { bride: '', groom: '' }, blessing: '', sacredInvocation: '' },
+    couple: { brideName: 'Dr. Raksha', groomName: 'Darshan', displayOrder: 'bride-first', brideNativeName: '', groomNativeName: '', brideFamily: '', groomFamily: '', parents: { bride: '', groom: '' }, blessing: '', sacredInvocation: '' },
     wedding: { weddingDate: '2027-02-22', weddingStartTime: '', weddingEndTime: '', weddingVenue: 'The Tamarind Tree', weddingAddress: '88, Avalahalli, Anjanapura Post, JP Nagar 9th Phase, Kanakapura Road, Bengaluru, Karnataka 560108', weddingCity: 'Bengaluru, Karnataka', weddingMapsUrl: 'https://www.google.com/maps/search/?api=1&query=The%20Tamarind%20Tree%2C%20Kanakapura%20Road%2C%20Bengaluru', timeZone: 'Asia/Kolkata' },
     events: [
         { id: 'haldi', title: 'Haldi', alternateTitle: '', subtitle: 'The Turmeric Invitation', date: '2027-02-21', startTime: '', endTime: '', venue: 'The Tamarind Tree', address: 'Bengaluru, Karnataka', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The%20Tamarind%20Tree%2C%20Kanakapura%20Road%2C%20Bengaluru', dressCode: '', dressCodeColors: [], note: 'Join us for a joyful gathering of turmeric, blessings, laughter and the warmth of family.', accentTheme: 'turmeric', icon: 'sun', order: 1, optionalLivestreamUrl: '' },
@@ -164,7 +164,7 @@ const sub = {
     sangeet: { eyebrow: 'THE MUSICAL EVENING', line: 'An evening in rhythm', copy: 'An evening of melody, movement and celebration as loved ones come together in music and festive spirit.', detail: 'Music · rhythm · lamps', mark: '♫' },
     wedding: { eyebrow: 'THE SACRED CEREMONY', line: 'The beginning of forever', copy: 'With the blessings of our families, we invite you to witness our wedding and the beginning of a new chapter together.', detail: 'Family · vows · togetherness', mark: '✥' }
 };
-const bride = invitation.couple.brideName || 'Raksha';
+const bride = invitation.couple.brideName || 'Dr. Raksha';
 const groom = invitation.couple.groomName || 'Darshan';
 const leadName = groom;
 const partnerName = bride;
@@ -331,7 +331,7 @@ function Film() {
             React.createElement("span", { className: "eyebrow" }, "A MOMENT IN MOTION"),
             React.createElement("h2", null, "Our film"),
             React.createElement("p", null, "A little story of us, told in moments worth keeping.")),
-        React.createElement("div", { className: "film-screen" }, embed ? React.createElement("iframe", { title: "Darshan and Raksha pre-wedding film", src: embed, allow: "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share", allowFullScreen: true }) : invitation.media.coupleFilm ? React.createElement("video", { controls: true, playsInline: true, preload: "metadata", poster: invitation.media.coupleFilmPoster || undefined, src: invitation.media.coupleFilm }) : React.createElement("div", { className: "film-poster" },
+        React.createElement("div", { className: "film-screen" }, embed ? React.createElement("iframe", { title: "Darshan and Dr. Raksha pre-wedding film", src: embed, allow: "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share", allowFullScreen: true }) : invitation.media.coupleFilm ? React.createElement("video", { controls: true, playsInline: true, preload: "metadata", poster: invitation.media.coupleFilmPoster || undefined, src: invitation.media.coupleFilm }) : React.createElement("div", { className: "film-poster" },
             React.createElement("span", { className: "film-play" }, "\u25B7"),
             React.createElement("strong", null, "Our story, coming to the screen."),
             React.createElement("small", null, "Ready for the couple's YouTube or pre-wedding film."))));
@@ -410,7 +410,7 @@ function App() {
         const url = invitation.website.siteUrl || location.origin + location.pathname;
         try {
             if (navigator.share) {
-                await navigator.share({ title: 'Darshan & Raksha · Wedding Invitation', text: '21–22 February 2027 · The Tamarind Tree, Bengaluru', url });
+                await navigator.share({ title: 'Darshan & Dr. Raksha · Wedding Invitation', text: '21–22 February 2027 · The Tamarind Tree, Bengaluru', url });
                 return;
             }
             await navigator.clipboard.writeText(url);

@@ -1,4 +1,3 @@
 invitation-dist/
 node_modules/
 .vercel/
-*.zip

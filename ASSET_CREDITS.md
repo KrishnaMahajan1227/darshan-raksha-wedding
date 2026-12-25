@@ -8,6 +8,7 @@ The new illustrations are AI-assisted painted interpretations of the couple’s 
 | --- | --- | --- |
 | Mehendi | SRS01610.JPG | Henna, a raised hand and a glance beneath jasmine |
 | Sangeet | CBP_3854.jpeg | A laughing dance lift under chandeliers |
+| Reception | CBP_3544.jpeg and the supplied portrait references | Sharing a laugh over the pink flowered cake |
 | Closing | CBP_2939.jpeg | A playful tug on the angavastram |
 
 The new source photographs are excluded from the public build. The original couple photograph and music are part of the website, and can be downloaded by guests with access to it.

@@ -1,7 +1,7 @@
-# Darshan & Raksha — premium invitation revision
+# Darshan & Dr. Raksha — premium invitation revision
 
 ## Updated
-- Supplied Darshan Raksha logo integrated in hero, top brand and invitation folio.
+- Supplied Darshan Dr. Raksha logo integrated in hero, top brand and invitation folio.
 - Invitation folio now uses a bespoke scalloped ivory/gold silhouette based on supplied reference card.
 - Entire 'Our Film' chapter removed (no couple video/player section).
 - Venue remains the final chapter; custom 'Designed by Alottt' strip links to https://alottt.com.

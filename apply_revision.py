@@ -11,11 +11,11 @@ const musicVideoId=(()=>{try{const u=new URL(backgroundSongUrl);return u.searchP
 const musicEmbed=musicVideoId ? `https://www.youtube-nocookie.com/embed/${musicVideoId}?autoplay=1&start=${backgroundSongStart}&playsinline=1&rel=0&controls=0&loop=1&playlist=${musicVideoId}` : '';
 
 '''+s[end:]
-s=s.replace('<div className="monogram" aria-label="D and R">D <span>✧</span> R</div>', '<img className="hero-logo" src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Raksha" fetchPriority="high"/>')
-s=s.replace('<div className="small-seal">✥</div>', '<img className="paper-seal" src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Raksha"/>')
+s=s.replace('<div className="monogram" aria-label="D and R">D <span>✧</span> R</div>', '<img className="hero-logo" src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Dr. Raksha" fetchPriority="high"/>')
+s=s.replace('<div className="small-seal">✥</div>', '<img className="paper-seal" src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Dr. Raksha"/>')
 start=s.index('function Film(){');end=s.index('function Venue(',start);s=s[:start]+s[end:]
 s=s.replace("    current==='film'?<Film/>:\n",'')
-s=s.replace('<button className="brand" onClick={()=>change(0)} title="Back to beginning">D <span>·</span> R</button>', '<button className="brand" onClick={()=>change(0)} title="Back to beginning"><img src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Raksha"/></button>')
+s=s.replace('<button className="brand" onClick={()=>change(0)} title="Back to beginning">D <span>·</span> R</button>', '<button className="brand" onClick={()=>change(0)} title="Back to beginning"><img src="/media/brand/darshan-raksha-mark.webp" alt="Darshan Dr. Raksha"/></button>')
 s=s.replace('    <BackgroundMusic enabled={musicEnabled}/>', '''    {scene==='venue'&&<a className="alottt-credit" href="https://alottt.com" target="_blank" rel="noopener noreferrer"><span>CRAFTED WITH CARE</span><strong>Designed by <b>Alottt</b></strong><span aria-hidden="true">↗</span></a>}
     <BackgroundMusic enabled={musicEnabled}/>''')
 s=s.replace("  useEffect(()=>{if(autoPaused)return;const timer=setTimeout(()=>change(index===scenes.length-1?0:index+1,'forward'),5800);return()=>clearTimeout(timer)},[autoPaused,index,change]);",'')

@@ -15,7 +15,7 @@ const sub:Record<'haldi'|'mehendi'|'bangles'|'sangeet'|'wedding',{eyebrow:string
   sangeet:{eyebrow:'THE MUSICAL EVENING',line:'An evening in rhythm',copy:'An evening of melody, movement and celebration as loved ones come together in music and festive spirit.',detail:'Music · rhythm · lamps',mark:'♫'},
   wedding:{eyebrow:'THE SACRED CEREMONY',line:'The beginning of forever',copy:'With the blessings of our families, we invite you to witness our wedding and the beginning of a new chapter together.',detail:'Family · vows · togetherness',mark:'✥'}
 };
-const bride=invitation.couple.brideName||'Raksha';
+const bride=invitation.couple.brideName||'Dr. Raksha';
 const groom=invitation.couple.groomName||'Darshan';
 const leadName=groom;
 const partnerName=bride;
@@ -44,7 +44,7 @@ function Ceremony({scene}:{scene:'haldi'|'mehendi'|'bangles'|'sangeet'|'wedding'
 }
 
 function Arrive({next}:{next:()=>void}){
-  return <div className="act arrival-act"><img className="hero-logo" src={asset("/media/brand/darshan-raksha-mark.webp")} alt="Darshan Raksha" fetchPriority="high"/><p className="eyebrow">THE WEDDING CELEBRATION OF</p><h1>{leadName} <em>&amp;</em> {partnerName}</h1><div className="filigree">— ✥ —</div><p className="arrival-copy">Together with their families invite you to celebrate a beautiful new beginning.</p><div className="date-pair"><span><small>THE CELEBRATIONS</small><strong>21 FEB 2027</strong></span><i/><span><small>THE WEDDING</small><strong>22 FEB 2027</strong></span></div><p className="arrival-venue">{venue} <b>·</b> Bengaluru</p><button className="invitation-cta" onClick={next}>Open invitation <span>→</span></button></div>;
+  return <div className="act arrival-act"><img className="hero-logo" src={asset("/media/brand/darshan-raksha-mark.webp")} alt="Darshan Dr. Raksha" fetchPriority="high"/><p className="eyebrow">THE WEDDING CELEBRATION OF</p><h1>{leadName} <em>&amp;</em> {partnerName}</h1><div className="filigree">— ✥ —</div><p className="arrival-copy">Together with their families invite you to celebrate a beautiful new beginning.</p><div className="date-pair"><span><small>THE CELEBRATIONS</small><strong>21 FEB 2027</strong></span><i/><span><small>THE WEDDING</small><strong>22 FEB 2027</strong></span></div><p className="arrival-venue">{venue} <b>·</b> Bengaluru</p><button className="invitation-cta" onClick={next}>Open invitation <span>→</span></button></div>;
 }
 
 function Family(){
@@ -143,7 +143,7 @@ export default function App(){
   const share=useCallback(async()=>{
     const url=invitation.website.siteUrl || location.origin+location.pathname;
     try{
-      if(navigator.share){await navigator.share({title:'Darshan & Raksha · Wedding Invitation',text:'21–22 February 2027 · The Tamarind Tree, Bengaluru',url});return}
+      if(navigator.share){await navigator.share({title:'Darshan & Dr. Raksha · Wedding Invitation',text:'21–22 February 2027 · The Tamarind Tree, Bengaluru',url});return}
       await navigator.clipboard.writeText(url);setMessage('Invitation link copied');
     }catch{setMessage('Share this invitation using your browser')}
   },[]);
@@ -198,7 +198,7 @@ export default function App(){
       </section>
       <RoyalAtmosphere/>
     </main>
-    <header className="topline"><button className="brand" onClick={()=>change(0)} title="Back to beginning"><img src={asset("/media/brand/darshan-raksha-mark.webp")} alt="Darshan Raksha"/></button><span className="top-caption">A WEDDING INVITATION</span><div className="top-actions"><button className="sound-link" onClick={toggleMusic} aria-label={musicEnabled?'Mute wedding song':'Play wedding song from 20 seconds'}>{musicEnabled?'MUSIC ON':'MUSIC OFF'}</button><button className="share-link" onClick={share}>SHARE ↗</button></div></header>
+    <header className="topline"><button className="brand" onClick={()=>change(0)} title="Back to beginning"><img src={asset("/media/brand/darshan-raksha-mark.webp")} alt="Darshan Dr. Raksha"/></button><span className="top-caption">A WEDDING INVITATION</span><div className="top-actions"><button className="sound-link" onClick={toggleMusic} aria-label={musicEnabled?'Mute wedding song':'Play wedding song from 20 seconds'}>{musicEnabled?'MUSIC ON':'MUSIC OFF'}</button><button className="share-link" onClick={share}>SHARE ↗</button></div></header>
     <nav className="chapter-nav" aria-label="Wedding invitation chapters"><button className="nav-arrow" disabled={index===0} onClick={()=>change(index-1)} aria-label="Previous chapter">‹</button><div className="chapter-items">{scenes.map((s,i)=><button key={s} onClick={()=>change(i)} className={scene===s?'selected':''} aria-label={'Go to '+titles[s]} aria-current={scene===s?'step':undefined}><Glyph type={s}/><span>{titles[s]}</span></button>)}</div><button className="nav-arrow" disabled={index===scenes.length-1} onClick={()=>change(index+1)} aria-label="Next chapter">›</button></nav>
     {scene==='venue'&&<a className="alottt-credit" href="https://alottt.com" target="_blank" rel="noopener noreferrer"><span className="credit-line"></span><strong>DESIGNED BY <b>Alottt</b><small>alottt.com ↗</small></strong><span className="credit-line"></span></a>}
     <BackgroundMusic enabled={musicEnabled}/>

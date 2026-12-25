@@ -12,7 +12,7 @@ const sub = {
     sangeet: { eyebrow: 'THE MUSICAL EVENING', line: 'An evening in rhythm', copy: 'An evening of melody, movement and celebration as loved ones come together in music and festive spirit.', detail: 'Music · rhythm · lamps', mark: '♫' },
     wedding: { eyebrow: 'THE SACRED CEREMONY', line: 'The beginning of forever', copy: 'With the blessings of our families, we invite you to witness our wedding and the beginning of a new chapter together.', detail: 'Family · vows · togetherness', mark: '✥' }
 };
-const bride = invitation.couple.brideName || 'Raksha';
+const bride = invitation.couple.brideName || 'Dr. Raksha';
 const groom = invitation.couple.groomName || 'Darshan';
 const leadName = groom;
 const partnerName = bride;
@@ -76,7 +76,7 @@ function Ceremony({ scene }) {
 }
 function Arrive({ next }) {
     return React.createElement("div", { className: "act arrival-act" },
-        React.createElement("img", { className: "hero-logo", src: asset("/media/brand/darshan-raksha-mark.webp"), alt: "Darshan Raksha", fetchPriority: "high" }),
+        React.createElement("img", { className: "hero-logo", src: asset("/media/brand/darshan-raksha-mark.webp"), alt: "Darshan Dr. Raksha", fetchPriority: "high" }),
         React.createElement("p", { className: "eyebrow" }, "THE WEDDING CELEBRATION OF"),
         React.createElement("h1", null,
             leadName,
@@ -273,7 +273,7 @@ export default function App() {
         const url = invitation.website.siteUrl || location.origin + location.pathname;
         try {
             if (navigator.share) {
-                await navigator.share({ title: 'Darshan & Raksha · Wedding Invitation', text: '21–22 February 2027 · The Tamarind Tree, Bengaluru', url });
+                await navigator.share({ title: 'Darshan & Dr. Raksha · Wedding Invitation', text: '21–22 February 2027 · The Tamarind Tree, Bengaluru', url });
                 return;
             }
             await navigator.clipboard.writeText(url);
@@ -362,7 +362,7 @@ export default function App() {
             React.createElement(RoyalAtmosphere, null)),
         React.createElement("header", { className: "topline" },
             React.createElement("button", { className: "brand", onClick: () => change(0), title: "Back to beginning" },
-                React.createElement("img", { src: asset("/media/brand/darshan-raksha-mark.webp"), alt: "Darshan Raksha" })),
+                React.createElement("img", { src: asset("/media/brand/darshan-raksha-mark.webp"), alt: "Darshan Dr. Raksha" })),
             React.createElement("span", { className: "top-caption" }, "A WEDDING INVITATION"),
             React.createElement("div", { className: "top-actions" },
                 React.createElement("button", { className: "sound-link", onClick: toggleMusic, "aria-label": musicEnabled ? 'Mute wedding song' : 'Play wedding song from 20 seconds' }, musicEnabled ? 'MUSIC ON' : 'MUSIC OFF'),

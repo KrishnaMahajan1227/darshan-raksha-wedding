@@ -1,4 +1,4 @@
-# Darshan & Raksha — Atelier Edition
+# Darshan & Dr. Raksha — Atelier Edition
 
 ## Revisions
 1. Original scalloped outer card silhouette is unchanged; enlarged to use available viewport height instead of being constrained to a narrow fixed card.

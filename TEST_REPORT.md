@@ -1,18 +1,19 @@
-# Darshan & Raksha · The Painted Courtyard 7.5
+# Darshan & Dr. Raksha · The Painted Courtyard 7.5
 
-Release `d45eb1a732aedf39` was checked in local Chromium. Run `npm test` in the project root to rebuild and verify the package.
+Production release `8cc12e92952c74b2` passed `npm run build`, `npm test`, and the source content checks. The active production directory is `invitation-dist`.
 
-## Schedule, directions and calendar
+## Invitation and reception
 
-- Checked all six times on the event screens, including a single Vedic Vivaha on 22 February at 10:00 AM onwards. The Muhurtham link opens this screen.
-- Verified the reception appears between the wedding venue and the farewell on 26 February at 6:00 PM onwards, with the supplied Balani Resorts map link and the Jalgaon address.
-- Checked the combined calendar and reception download on the local server and from the extracted source. The first five events use The Tamarind Tree. Only the reception uses Balani Resorts. The wedding and reception start at 04:30 UTC and 12:30 UTC on their respective dates.
+- The family invitation card is the third screen, counting the cover. B.Des Product Design sits above Darshan and MD Radiologist above Dr. Raksha. Each degree appears once.
+- The wedding heading and calendar summary use Muhurtham. The #muhurtham link still opens the wedding chapter.
+- The reception has a separate painting with mobile and full-size AVIF images, a WebP fallback and an embedded preview. The venue and farewell keep their original painting.
+- The six individual calendar downloads and the combined download were checked in the production preview and local source. The wedding starts on 22 February 2027 at 10:00 AM IST and the reception on 26 February 2027 at 6:00 PM IST.
+- The invitation share text was checked with a simulated share action. Both directions links retain their original destinations.
 
-## Navigation and sound
+## Local Chromium checks
 
-- Checked the 12 chapters at 14 simulated viewport sizes from 320 × 568 to 1920 × 1080 with reduced motion enabled. The tested text and controls fit the screens.
-- With motion enabled, tested keyboard navigation from the venue through reception to closing and back on 390 × 844 and 1366 × 768. The music continued across these changes.
-- With a controlled clock and autoplay allowed, checked the cover and all 12 chapters in order, one active painting at a time. Sound started on the cover. With autoplay blocked, the first tap started the music. Checked pause, resume and replay.
-- Checked the images, fonts and song against the previous ZIP. They are unchanged.
+- Checked the cover and all 12 chapters at 77 simulated viewport sizes with reduced motion enabled. All 1,001 checks passed for text and control bounds. The checks also covered the degree and name alignment on the card.
+- Checked the automatic sequence with a simulated clock and the final hold. Checked replay, manual navigation, music continuity and pause and resume. Motion checks used 390 × 844 and 1366 × 768 viewports.
+- Checked the reception light effects and responsive image selection after orientation changes. Tested the WebP and embedded preview by simulating image request failures.
 
-These checks used a local browser. They do not cover physical devices, native calendar applications or the live domain.
+These tests used local browser previews. Physical devices, native calendar apps and live hosting were outside the test environment.

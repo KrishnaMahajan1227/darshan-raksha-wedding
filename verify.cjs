@@ -34,7 +34,7 @@ for(const title of ['overture','overture-wide','walk','walk-wide']){
  if(title.startsWith('overture'))assert(html.includes('srcset="releases/'+info.release+'/assets/fast/'+title+'.avif"'));
 }
 assert(manifest.includes('assets/dusk.webp'));
-for(const name of ['overture','overture-wide','walk','walk-wide','haldi','mehendi','bangles','sangeet','wedding','dusk']){
+for(const name of ['overture','overture-wide','walk','walk-wide','haldi','mehendi','bangles','sangeet','wedding','reception','dusk']){
  const file=fs.readFileSync(folder+'assets/'+name+'.webp');
  assert.equal(file.toString('ascii',8,12),'WEBP');
 }
@@ -46,12 +46,17 @@ const scene=fs.readFileSync(folder+'invitation.js','utf8');
 const journey=fs.readFileSync(folder+'journey.js','utf8');
 assert.deepEqual(Array.from(data.events,e=>e.id),['haldi','mehendi','bangles','sangeet','wedding','reception']);
 for(const e of data.events){
-  if(e.id!=='reception')assert(manifest.includes('assets/'+e.id+'.webp'));
+  assert(manifest.includes('assets/'+e.id+'.webp'));
   assert(data.timing[e.id]>0);
 }
 const ids=['invitation','letter','date','couple','haldi','mehendi','bangles','sangeet','wedding','venue','reception','closing'];
 const chapters=[...html.matchAll(/<section id="([a-z]+)"[^>]*>[\s\S]*?<\/section>/g)];
 assert.deepEqual(chapters.map(m=>m[1]),ids);
+const letter=chapters.find(m=>m[1]==='letter')[0];
+for(const [person,degree] of [['groom','B.Des Product Design'],['bride','MD Radiologist']]){
+  assert(letter.includes('<span class="degree">'+degree+'</span><span data-person="'+person+'">'+data[person]+'</span>'));
+  assert.equal(html.split(degree).length,2,'Show each degree once, on the family invitation');
+}
 for(const [section,id] of chapters){
   if(id!=='closing')assert(data.timing[id]>0,'Missing reading time for '+id);
   if(!section.includes('data-event='))continue;
@@ -61,7 +66,10 @@ for(const [section,id] of chapters){
   assert(section.includes('<time datetime=')&&section.includes('class="day"')&&section.includes('class="hour"'));
   assert(section.includes('class="prelude ruling"'));
   if(id==='reception'){
-    assert(section.includes('data-art="venue"') && section.includes(event.address));
+    assert(!section.includes('data-art=') && section.includes(event.address));
+    assert(manifest.includes('assets/fast/reception.avif'));
+    assert(html.includes('"reception": "data:image/webp;base64,'));
+    assert(!fs.readFileSync(folder+'assets/reception.webp').equals(fs.readFileSync(folder+'assets/dusk.webp')));
     assert(section.includes(event.venue) && section.includes('6:00 PM onwards'));
     assert.equal(event.maps,'https://maps.app.goo.gl/wx5HK21AbNDCwCNu8');
     assert.equal(event.date+'T'+event.start,'2027-02-26T18:00');
@@ -85,6 +93,10 @@ assert(data.events.every(e=>/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(e.start)));
 assert(data.events.every(e=>e.onwards));
 assert(html.includes('Muhurtham · 10:00 AM onwards'));
 assert.equal(data.events.find(e=>e.id==='wedding').start,'10:00');
+assert.equal(data.events.find(e=>e.id==='wedding').title,'Muhurtham');
+assert(html.includes('<h2 id="weddingTitle">Muhurtham</h2>'));
+assert.equal(data.bride,'Dr. Raksha');
+assert(!/(?<!Dr\. )\bRaksha\b|Dr\.\s+Dr\./.test(html),'Check the bride’s title');
 assert(!/Save both dates|All five celebrations/.test(html));
 assert(!/id="menu"|<dialog|letterbook|full invitation|showModal/i.test(html+scene+journey+cfg));
 assert(html.includes('id="clock"')&&html.includes('id="parchment"'));
@@ -92,6 +104,7 @@ assert(html.includes('Your presence is our greatest gift.')&&html.includes('Come
 assert(!/rsvp|will you be joining us|let our families know/i.test(html+scene+journey+cfg));
 assert.deepEqual(Object.keys(data.timing),['opening',...ids.slice(0,-1)]);
 const closing=chapters.at(-1)[0];
+assert(closing.includes('data-art="venue"'));
 assert(closing.includes('class="credit" href="https://alottt.com"') && closing.includes('Designed by <b>Alottt</b>'));
 assert(closing.includes('href="#invitation" class="return"'));
 assert(fs.statSync(folder+data.audio).size>1000000);
@@ -120,7 +133,7 @@ for(const file of manifest.filter(f=>f.endsWith('.avif'))){
  const bytes=fs.readFileSync(folder+file);
  assert.equal(bytes.toString('ascii',4,12),'ftypavif',file);
 }
-for(const file of ['overture','walk','haldi','mehendi','bangles','sangeet','wedding','couple']){
+for(const file of ['overture','walk','haldi','mehendi','bangles','sangeet','wedding','couple','reception']){
  assert(manifest.includes('assets/fast/'+file+'-small.avif'));
 }
 const settings=require('./vercel.json');

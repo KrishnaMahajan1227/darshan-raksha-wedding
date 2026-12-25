@@ -23,10 +23,10 @@ $('.landing h1').textContent=names;
 $('.landing .city').textContent=place;
 document.title=names+' · A Celebration of Love, Family & Forever';
 document.querySelectorAll('.names').forEach(el=>el.textContent=names);
+document.querySelectorAll('[data-person]').forEach(el=>el.textContent=c[el.dataset.person]);
 if($('.signature').textContent!==c.groom+'&'+c.bride)$('.signature').innerHTML=`<span>${c.groom}</span><i>&amp;</i><span>${c.bride}</span>`;
 $('.cover-date').textContent=range;
 $('.cover-place').textContent=c.city;
-$('.ivory h2').innerHTML=`${c.groom} <i>&amp;</i> ${c.bride}`;
 $('.family-date').textContent=range.replace(' & ',' – ')+' · '+c.city;
 $('#date h2').textContent=range;
 
@@ -160,7 +160,7 @@ function calendar(id){
   }).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));
-  a.download='Darshan-Raksha-'+id+'.ics';a.click();
+  a.download=c.groom+'-'+c.bride+'-'+id+'.ics';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>calendar(b.dataset.save));

@@ -1,7 +1,7 @@
 # Royal Heritage / Performance Revision — 4 December 2026
 
 ### Preserved
-The Darshan–Raksha mark, the reference scalloped invitation card's shape, the event sequence, wedding details, one navigation bar, calendar links, venue last, and clickable Alottt website credit.
+The Darshan–Dr. Raksha mark, the reference scalloped invitation card's shape, the event sequence, wedding details, one navigation bar, calendar links, venue last, and clickable Alottt website credit.
 
 ### Performance architecture
 - Background transitions: 430ms opacity-only crossfade; old scene rendered briefly for continuity and promptly released.

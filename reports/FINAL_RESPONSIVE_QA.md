@@ -1,4 +1,4 @@
-# Final responsive alignment QA — Darshan & Raksha
+# Final responsive alignment QA — Darshan & Dr. Raksha
 
 ## Changes made (only requested)
 - Updated initial order to **D · R** across header, opening, favicon and social artwork.
