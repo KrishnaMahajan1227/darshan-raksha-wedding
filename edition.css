@@ -415,21 +415,43 @@
   #reception .line{font-size:14.5px;gap:4px}
 }
 
-/* Keep each qualification and its name together, including during the ink reveal. */
-.qualified{display:flex;align-items:flex-end;justify-content:center;gap:.21em}
+/* Family letter. Keep the ampersand on the names' line and give each
+   qualification its own centred line, including during the reveal. */
+#letter .ivory{gap:4.05cqw;padding-inline:8.8cqw}
+#letter .ivory p{font-size:4.08cqw;line-height:1.25}
+#letter .ivory p.blessing{font-size:4.4cqw;line-height:1.15;max-width:53%}
+#letter .parents{font-size:4.48cqw;line-height:1.23;letter-spacing:-.01em}
+#letter .parents span{font-size:3.84cqw;margin-block:.24em;line-height:1.18}
+#letter .family-date{font-size:4.02cqw;line-height:1.2;margin:0}
+#letter .ivory h2.qualified{
+  display:flex;align-items:flex-start;justify-content:center;gap:.28em;
+  font-size:8.12cqw;line-height:1.15;margin:.65cqw auto
+}
 .qualified .person{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
 .qualified .degree{
-  font:500 .36em/1.2 var(--face);letter-spacing:.018em;
-  margin-bottom:.28em;color:#805021
+  font:500 3cqw/1.25 var(--face);letter-spacing:.012em;
+  margin-top:.32em;color:#784821
 }
-#letter .ivory h2.qualified{font-size:9.05cqw;line-height:1.1}
-#letter .qualified i{margin-bottom:.22em}
+#letter .ivory h2.qualified i{line-height:1.92}
+@media(orientation:portrait) and (max-width:430px){
+  #letter .ivory p{font-size:max(4.08cqw,min(15px,4.42cqw))}
+  #letter .qualified .degree{font-size:clamp(3cqw,12px,3.5cqw)}
+}
+@media(orientation:landscape) and (max-height:580px){
+  #letter .ivory{gap:1.95cqw;padding-block:15.2cqw}
+  #letter .ivory p,#letter .family-date{font-size:3.6cqw;line-height:1.1}
+  #letter .ivory p.blessing{font-size:3.85cqw;max-width:90%}
+  #letter .parents{font-size:3.94cqw;line-height:1.15}
+  #letter .parents span{font-size:3.38cqw;margin-block:.14em}
+  #letter .ivory h2.qualified{font-size:7.65cqw;margin:0}
+  #letter .qualified .degree{font-size:2.9cqw;margin-top:.15em}
+}
 #couple .names{font-size:min(9.65vw,6.8svh);margin-top:1.12svh}
 #closing .names{font-size:min(9.5vw,5.7svh,74px)}
 #invitation .landing h1{font-size:min(9.65vw,7.05svh);white-space:nowrap}
 .lettering .signature{white-space:nowrap}
 @media(orientation:portrait){
-  .lettering .signature{font-size:min(16.95vw,8.75svh)}
+  .lettering .signature{font-size:min(16.95vw,8.75svh);right:.26em}
 }
 @media(orientation:landscape){
   .lettering .signature{font-size:min(6.75vw,13.34svh)}
@@ -441,7 +463,6 @@
   .lettering .signature{font-size:6.25vw}
 }
 @media(orientation:landscape) and (max-height:580px){
-  #letter .ivory h2.qualified{font-size:8.6cqw}
   #couple .names{font-size:min(4.8vw,8.3svh)}
   #closing .names{font-size:min(5.15vw,8.7svh)}
 }
@@ -465,4 +486,37 @@
 @media(orientation:landscape) and (max-aspect-ratio:8/5){
   .scene.reception .image .plate{left:54%;translate:-54% -45%}
   .scene.reception .lens{-webkit-mask-image:linear-gradient(90deg,#000 69%,transparent 99%);mask-image:linear-gradient(90deg,#000 69%,transparent 99%)}
+}
+
+/* The back-pose painting has different crops for wide and upright screens.
+   Anchor the height adjustment at the joined hands and fade into the trees.
+   Both layers use the browser's selected photo and the same local preview. */
+@supports (width:1cqw) and (mask-image:linear-gradient(black,transparent)){
+  .scene.walk .image{container-type:size;background-image:none}
+  .walk-art{
+    --x:55%;--y:25%;--hand:70%;--edge:linear-gradient(to right,transparent 53%,black 57.5%);
+    --blend-y:linear-gradient(transparent 5%,black 15% 61%,transparent 70%);
+    position:absolute;width:max(100cqw,100cqh * 2 / 3);aspect-ratio:2/3;
+    left:var(--x);top:var(--y);translate:calc(-1 * var(--x)) calc(-1 * var(--y));
+    background:var(--courtyard) center/100% 100% no-repeat;
+  }
+  .walk-inset{
+    position:absolute;inset:0;pointer-events:none;
+    background:var(--courtyard) center/100% 100% no-repeat;
+    transform-origin:center var(--hand);transform:scaleY(.91);
+    -webkit-mask-image:var(--edge),var(--blend-y);-webkit-mask-composite:source-in;
+    mask-image:var(--edge),var(--blend-y);mask-composite:intersect
+  }
+  @media(orientation:portrait) and (min-aspect-ratio:2/3){
+    .walk-art{--x:50%;--y:18%}
+  }
+  @media(orientation:landscape){
+    .walk-art{
+      width:max(100cqw,100cqh * 1672 / 941);aspect-ratio:1672/941;
+      --x:50%;--y:8%;--hand:73%;--edge:linear-gradient(to right,transparent 74.2%,black 76.8%);
+      --blend-y:linear-gradient(transparent 0%,black 5.5% 64%,transparent 73%);
+    }
+  }
+  @media(orientation:landscape) and (max-aspect-ratio:3/2){.walk-art{--x:85%}}
+  @media(min-aspect-ratio:2/1){.walk-art{--y:0%}}
 }

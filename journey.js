@@ -75,7 +75,10 @@ function prepare(entry,urgent=false){
      const current=photo.currentSrc;
      try{await photo.decode()}catch{}
      if(current!==photo.currentSrc)return;
-     if(photo.naturalWidth)layer.classList.add('ready');
+     if(photo.naturalWidth){
+       if(page.inset)page.inset.style.backgroundImage='url("'+current+'")';
+       layer.classList.add('ready');
+     }
      if(page.i!==active)atmosphere.warm(page);
      resolve();
    };
@@ -92,6 +95,16 @@ function prepare(entry,urgent=false){
  });
  picture.append(photo);
  photo.src=asset(fallback);
+ if(id==='invitation'){
+   // Keep the painted couple registered to the full source, even when cropped.
+   const scene=document.createElement('div');
+   scene.className='walk-art';
+   picture.before(scene);
+   const inset=document.createElement('div');
+   inset.className='walk-inset';
+   scene.append(picture,inset);
+   page.inset=inset;
+ }
  return page.loaded;
 }
 
@@ -170,7 +183,6 @@ function startOverture(){
  }
  Promise.race([firstPainting.coverDecoded,wait(850)]).then(warmNext);
  coverReady=true;
- body.classList.remove('binding');
  elapsed=0;last=performance.now();
  assessMotion();resume();
 
@@ -322,6 +334,10 @@ function reset(){
  opened=false;queued=0;
  body.classList.remove('opened','instant');
  body.classList.add('returning');
+ // A tap during lettering should fade the current frame. Replay starts it anew.
+ for(const a of cover.getAnimations({subtree:true})){
+   if(a.animationName)a.currentTime=0;
+ }
  cover.inert=false;landing.inert=true;auto=c.autoplay&&!reduced.matches;
  finishDrag();parchment.classList.remove('unrolled');pull.setAttribute('aria-expanded','false');
  $('.paper').inert=true;

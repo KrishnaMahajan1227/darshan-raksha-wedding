@@ -134,7 +134,16 @@
         delete el.endStartup;
         return requested;
       };
-      document.body.classList.remove('binding');
+      // Start the lettering on stable font metrics, independently of the painting.
+      const ready=()=>document.body.classList.remove('binding');
+      if(document.fonts){
+        Promise.race([
+          Promise.all([document.fonts.load('64px CoverScript','Darshan & Dr. Raksha'),
+                       document.fonts.load('italic 24px CoverItalic','& Bengaluru'),
+                       document.fonts.load('18px Mantra','श्री')]),
+          new Promise(resolve=>setTimeout(resolve,600))
+        ]).then(ready,ready);
+      }else ready();
     })();
     </script>
   </section>
@@ -144,9 +153,9 @@
         <div class="parents">Nisha &amp; Deelip Suryawanshi<span>along with the family of</span>Dr. Meenakshi &amp; Dr. Parthasarathy</div>
         <p>joyfully invite you and your family<br>to celebrate the wedding of</p>
         <h2 class="qualified">
-          <span class="person"><span class="degree">B.Des Product Design</span><span data-person="groom">Darshan</span></span>
+          <span class="person"><span data-person="groom">Darshan</span><span class="degree">(B.Des Product Design)</span></span>
           <i>&amp;</i>
-          <span class="person"><span class="degree">MD Radiologist</span><span data-person="bride">Dr. Raksha</span></span>
+          <span class="person"><span data-person="bride">Dr. Raksha</span><span class="degree">(MD Radiologist)</span></span>
         </h2>
         <p>It would mean so much to have you with us as our two families become one.</p>
         <div class="family-date">21 – 22 February 2027 · Bengaluru</div>

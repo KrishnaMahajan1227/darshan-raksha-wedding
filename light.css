@@ -110,7 +110,7 @@ body:not(.opened) .scene.walk :is(.illumination,.air,.air i,.illumination i){ani
 .lettering{inset:51.8% 0 1.7%;gap:.74svh}
 .seal{display:block;width:min(41vw,18svh);height:auto;aspect-ratio:319/222;
  flex:none;filter:drop-shadow(0 1px 6px #fff3cf)}
-body:not(.binding,.opened) .seal{animation:sealIn 1.15s var(--ease) backwards}
+body:not(.binding) .seal{animation:sealIn 1.15s var(--ease) both}
 @keyframes sealIn{
  from{opacity:0;transform:translateY(-6px) scale(.86)}
  to{opacity:1;transform:none}

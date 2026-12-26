@@ -54,7 +54,7 @@ const chapters=[...html.matchAll(/<section id="([a-z]+)"[^>]*>[\s\S]*?<\/section
 assert.deepEqual(chapters.map(m=>m[1]),ids);
 const letter=chapters.find(m=>m[1]==='letter')[0];
 for(const [person,degree] of [['groom','B.Des Product Design'],['bride','MD Radiologist']]){
-  assert(letter.includes('<span class="degree">'+degree+'</span><span data-person="'+person+'">'+data[person]+'</span>'));
+  assert(letter.includes('<span data-person="'+person+'">'+data[person]+'</span><span class="degree">('+degree+')</span>'));
   assert.equal(html.split(degree).length,2,'Show each degree once, on the family invitation');
 }
 for(const [section,id] of chapters){

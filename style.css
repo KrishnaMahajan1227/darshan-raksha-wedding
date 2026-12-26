@@ -312,13 +312,13 @@ body[data-view]:not([data-view="invitation"]) .front{display:none}
 .ruling:after{transform:scaleX(-1)}
 .cover-date{font:500 clamp(12px,1.47svh,20px)/1.18 Arial,sans-serif;letter-spacing:.18em}
 .cover-place{font:italic clamp(18px,2.46svh,34px)/1.02 var(--face);color:#744220}
-body:not(.opened,.binding) .lettering :is(small,.cover-date,.cover-place),body:not(.opened,.binding) .signature>*{
- animation:write .79s var(--ease) backwards}
-body:not(.opened,.binding) .signature span{animation:inked 1.29s .12s cubic-bezier(.28,.45,.21,1) backwards}
-body:not(.opened,.binding) .signature i{animation-delay:.43s}
-body:not(.opened,.binding) .signature span:last-child{animation-delay:.72s}
-body:not(.opened) .cover-date{animation-delay:1.14s}
-body:not(.opened) .cover-place{animation-delay:1.31s}
+body:not(.binding) .lettering :is(small,.cover-date,.cover-place),body:not(.binding) .signature>*{
+ animation:write .79s var(--ease) both}
+body:not(.binding) .signature span{animation:inked 1.29s .12s cubic-bezier(.28,.45,.21,1) both}
+body:not(.binding) .signature i{animation-delay:.43s}
+body:not(.binding) .signature span:last-child{animation-delay:.72s}
+body:not(.binding) .lettering .cover-date{animation-delay:1.14s}
+body:not(.binding) .lettering .cover-place{animation-delay:1.31s}
 @keyframes inked{from{opacity:.08;clip-path:inset(-40% 103% -40% -35%)}to{opacity:1;clip-path:inset(-40% -35% -40% -35%)}}
 .opened #cover{visibility:hidden;pointer-events:none;transition-delay:.45s}
 .opened .lettering{opacity:0;transform:translateY(-5px);transition:opacity .33s,transform .42s}
@@ -693,7 +693,8 @@ body:not(.quiet,.instant) .front{
 @keyframes holdPainting{to{transform:translate3d(0,145dvh,0)}}
 body:not(.opened,.binding) .swing-view{animation:morning 1.8s ease-out both}
 @keyframes morning{from{opacity:.92}to{opacity:1}}
-.opened:not(.instant,.quiet) .landing h1{animation:inked 1.38s 1.72s cubic-bezier(.23,.4,.22,1) backwards}
+/* The name has one opacity timeline during the walk. */
+.opened:not(.instant,.quiet) .landing h1{transition:none;animation:inked 1.38s 1.72s cubic-bezier(.23,.4,.22,1) both}
 .honey{position:absolute;z-index:4;inset:0;opacity:0;pointer-events:none}
 .honey.orchard{
  background:radial-gradient(ellipse 82% 26% at 48% 50%,#fff7de99,#ffd1794a 54%,transparent);
