@@ -21,3 +21,31 @@ body.paused *:before{animation-play-state:paused!important}
 body:not(.opened,.secondary){--face:"Times New Roman",serif;--pen:cursive;font-family:serif}
 body:not(.opened,.secondary) .landing :not(h1){font-family:serif!important}
 body:not(.opened,.secondary) .folio:after{background-image:none}
+
+/* The cover accepts taps anywhere. The next cue uses the same chapter step as a swipe. */
+.guide-label{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #ffdf9a;border-radius:30px;background:#542518f5;color:#fff8e6;padding:8px 15px;white-space:nowrap;font:500 13px/1.25 system-ui,sans-serif;letter-spacing:.01em;text-transform:none;box-shadow:0 2px 10px #45190433}
+.guide-label:after{content:'';width:7px;height:7px;margin:-3px 1px 0 6px;border:solid #ffda91;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#cover .guide-label{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%)}
+#continueGuide{display:none;position:fixed;z-index:7;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:5px 0;pointer-events:auto}
+.opened[data-view="invitation"] #continueGuide{display:block}
+.guide-label .touch-tip{display:none}
+@media(pointer:coarse){
+ .guide-label .wheel-tip{display:none}
+ .guide-label .touch-tip{display:inline}
+ .guide-label:after{transform:rotate(225deg);margin-top:4px}
+}
+@media(orientation:landscape){
+ #cover .guide-label{top:auto;bottom:5%;left:72%;transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .guide-label:after{animation:guideMotion 1.4s ease-in-out infinite}
+ @keyframes guideMotion{50%{translate:0 3px}}
+}
+@media(orientation:portrait){
+ #continueGuide{top:max(11px,env(safe-area-inset-top));left:calc(50% - 20px);bottom:auto}
+ #continueGuide .guide-label{padding:7px 12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .opened #continueGuide{animation:guideIn .35s .8s both}
+ @keyframes guideIn{from{opacity:0}to{opacity:1}}
+}

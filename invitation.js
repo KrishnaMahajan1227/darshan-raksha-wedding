@@ -3,7 +3,8 @@ const $ = selector => document.querySelector(selector);
 const c=invitation,events=c.events,wedding=events.find(e=>e.id==='wedding');
 const reception=events.find(e=>e.id==='reception');
 const venueFor=e=>e.venue?e:c;
-const names=c.groom+' & '+c.bride,place=c.venue+', '+c.city;
+const shortBride=c.bride.replace(/^Dr[.] +/i,'');
+const names=c.groom+' & '+shortBride,place=c.venue+', '+c.city;
 const format=(date,long=false)=>new Date(date+'T12:00:00').toLocaleDateString('en-GB',{
  day:'numeric',month:'long',year:'numeric',weekday:long?'long':undefined
 });
@@ -160,7 +161,7 @@ function calendar(id){
   }).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));
-  a.download=c.groom+'-'+c.bride+'-'+id+'.ics';a.click();
+  a.download=c.groom+'-'+shortBride+'-'+id+'.ics';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>calendar(b.dataset.save));

@@ -390,6 +390,7 @@ function step(dir){
  visit(index);
 }
 cover.onclick=requestEntry;
+$('#continueGuide').onclick=()=>step(1);
 flow.onclick=()=>{
  account();
  
