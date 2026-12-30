@@ -22,30 +22,72 @@ body:not(.opened,.secondary){--face:"Times New Roman",serif;--pen:cursive;font-f
 body:not(.opened,.secondary) .landing :not(h1){font-family:serif!important}
 body:not(.opened,.secondary) .folio:after{background-image:none}
 
-/* The cover accepts taps anywhere. The next cue uses the same chapter step as a swipe. */
-.guide-label{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #ffdf9a;border-radius:30px;background:#542518f5;color:#fff8e6;padding:8px 15px;white-space:nowrap;font:500 13px/1.25 system-ui,sans-serif;letter-spacing:.01em;text-transform:none;box-shadow:0 2px 10px #45190433}
-.guide-label:after{content:'';width:7px;height:7px;margin:-3px 1px 0 6px;border:solid #ffda91;border-width:0 2px 2px 0;transform:rotate(45deg)}
-#cover .guide-label{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%)}
-#continueGuide{display:none;position:fixed;z-index:7;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:5px 0;pointer-events:auto}
-.opened[data-view="invitation"] #continueGuide{display:block}
+/* Gesture cues use the empty margins below the two opening compositions. */
+.guide-label{
+ display:inline-flex;align-items:center;justify-content:center;gap:.32em;
+ white-space:nowrap;font:500 clamp(12px,1.52svh,16px)/1.2 system-ui,sans-serif;
+ letter-spacing:.012em;color:#552315;opacity:.82
+}
+.guide-label:after{
+ content:"";width:.58em;height:.58em;margin:-.26em .15em 0 .32em;
+ border:solid currentColor;border-width:0 .15em .15em 0;transform:rotate(45deg)
+}
 .guide-label .touch-tip{display:none}
 @media(pointer:coarse){
  .guide-label .wheel-tip{display:none}
  .guide-label .touch-tip{display:inline}
- .guide-label:after{transform:rotate(225deg);margin-top:4px}
+ .guide-label:after{transform:rotate(225deg);margin-top:.26em}
 }
-@media(orientation:landscape){
- #cover .guide-label{top:auto;bottom:5%;left:72%;transform:translateX(-50%)}
+.cover-guide{
+ position:absolute;display:flex;justify-content:center;align-items:center;
+ left:0;right:0;bottom:env(safe-area-inset-bottom,0px);
+ height:max(0px,4.5svh - env(safe-area-inset-bottom,0px))
 }
-@media(prefers-reduced-motion:no-preference){
- .guide-label:after{animation:guideMotion 1.4s ease-in-out infinite}
- @keyframes guideMotion{50%{translate:0 3px}}
-}
+.binding .cover-guide{visibility:hidden}
+.opened .cover-guide{opacity:0;transition:opacity .2s}
+/* Use the right margin beside the city if the home indicator takes the last line. */
 @media(orientation:portrait){
- #continueGuide{top:max(11px,env(safe-area-inset-top));left:calc(50% - 20px);bottom:auto}
- #continueGuide .guide-label{padding:7px 12px}
+ .cover-guide{container:cover-hint / size}
+ @container cover-hint (max-height:24px){
+  .cover-guide .guide-label{position:absolute;right:4%;bottom:max(4px,3svh - env(safe-area-inset-bottom,0px))}
+  .cover-guide .tap-tip{display:none}
+ }
+}
+/* Keep a full tap target. Let it follow the text when the guest zooms in. */
+#continueGuide{
+ --space:max(44px,6.8svh);
+ display:none;position:relative;z-index:7;width:max-content;height:var(--space);
+ margin:calc(-1 * var(--space)) auto 0;padding:0 16px;
+ padding-top:max(0px,44px - 6.8svh);
+ padding-bottom:min(env(safe-area-inset-bottom,0px),max(0px,6.8svh - 27px));
+ pointer-events:auto
+}
+.opened[data-view="invitation"] #continueGuide{display:flex}
+#continueGuide .guide-label{color:#ffe1aa;opacity:.92;text-shadow:0 1px 4px #251005}
+@media(orientation:landscape){
+ .cover-guide{left:23%;right:auto;transform:translateX(-50%);height:auto;bottom:max(11.5svh,env(safe-area-inset-bottom))}
+ .cover-guide .tap-tip{display:none}
+ .cover-guide .guide-label{text-shadow:0 0 4px #fff2d6,0 1px 6px #fff2d6}
+ #continueGuide{--space:44px;transform:translate(-29vw,-9svh);padding-block:0}
+}
+@media(orientation:landscape) and (max-aspect-ratio:1.5){
+ .cover-guide{left:21.5%}
+}
+@media(orientation:landscape) and (max-aspect-ratio:1.24){
+ .cover-guide{left:19.5%}
+}
+@media(orientation:landscape) and (max-height:580px){
+ .cover-guide{bottom:max(9svh,env(safe-area-inset-bottom))}
+ #continueGuide{transform:translate(-27vw,-3svh)}
 }
 @media(prefers-reduced-motion:no-preference){
- .opened #continueGuide{animation:guideIn .35s .8s both}
- @keyframes guideIn{from{opacity:0}to{opacity:1}}
+ .guide-label:after{animation:guideMotion 1.65s ease-in-out infinite}
+ @keyframes guideMotion{50%{translate:0 2.5px}}
+ @media(pointer:coarse){.guide-label:after{animation-name:guideSwipe}}
+ @keyframes guideSwipe{50%{translate:0 -2.5px}}
+ /* Let each moving line settle before the hint appears beneath it. */
+ body:not(.binding) .cover-guide .guide-label{animation:guideIn .4s 1.75s backwards}
+ .opened #continueGuide{animation:guideIn .4s 3.1s backwards;transition:opacity .15s}
+ body:has(#invitation.leaving) #continueGuide{opacity:0;pointer-events:none}
+ @keyframes guideIn{from{opacity:0}}
 }
